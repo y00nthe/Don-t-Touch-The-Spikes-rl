@@ -83,6 +83,24 @@ describe("GamePanel – sterowanie", () => {
     expect(g.getBird().getY()).toBeLessThan(y0);
   });
 
+  it("start() uruchamia ruch bez skoku (tryb dla agenta RL)", () => {
+    const g = makeGame();
+    g.start();
+    expect(g.isStarted()).toBe(true);
+    expect(g.getBird().getVelocityY()).toBe(0);
+    const x0 = g.getBird().getX();
+    const y0 = g.getBird().getY();
+    g.update(1 / 60);
+    expect(g.getBird().getX()).toBeGreaterThan(x0);
+    expect(g.getBird().getY()).toBe(y0);
+    g.update(1 / 60);
+    expect(g.getBird().getY()).toBeGreaterThan(y0);
+  });
+
+  it("update() przed startem nie zgłasza zdarzeń", () => {
+    expect(makeGame().update(1 / 60)).toEqual({ bounced: false, coinCollected: false, died: false });
+  });
+
   it("tylko spacja skacze", () => {
     for (const key of ["ArrowUp", "KeyW", "KeyQ", "Enter"]) {
       const g = makeGame();
@@ -105,7 +123,7 @@ describe("GamePanel – zasady", () => {
     const g = makeGame();
     g.handleInput("Space");
     g.getBird().setY(WALL_MARGIN + 1);
-    g.update(0.016);
+    expect(g.update(0.016).died).toBe(true);
     expect(g.isGameOver()).toBe(true);
   });
 
@@ -117,7 +135,7 @@ describe("GamePanel – zasady", () => {
     const b = g.getBird();
     b.setX(WIDTH - 21);
     hover(g);
-    g.update(0.016);
+    expect(g.update(0.016).bounced).toBe(true);
 
     expect(g.getScore()).toBe(1);
     expect(b.getVelocityX()).toBeLessThan(0);
@@ -188,7 +206,9 @@ describe("GamePanel – zasady", () => {
     const coin = g.getCurrentCoin()!;
     g.getBird().setX(coin.getX() + 5);
     g.getBird().setY(coin.getY() + 5);
-    g.update(0.001);
+    const events = g.update(0.001);
+    expect(events.coinCollected).toBe(true);
+    expect(events.died).toBe(false);
     expect(g.getCoins()).toBe(1);
     expect(g.getCurrentCoin()).toBeNull();
     expect(storage.getItem(STORAGE_KEYS.coins)).toBe("1");

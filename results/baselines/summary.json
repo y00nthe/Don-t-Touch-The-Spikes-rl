@@ -1,0 +1,634 @@
+{
+  "env": {
+    "level": 2,
+    "dt": "1/60",
+    "max_episode_steps": 10000,
+    "reward": {
+      "death": -100,
+      "alive": 0.1,
+      "coin": 10
+    }
+  },
+  "protocol": {
+    "tune_seeds": [
+      10000,
+      10199
+    ],
+    "test_seeds": [
+      20000,
+      20199
+    ],
+    "random_p_grid": [
+      0.01,
+      0.02,
+      0.03,
+      0.04,
+      0.05,
+      0.06,
+      0.07,
+      0.08,
+      0.1,
+      0.12,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "selection_metric": "średni zwrot na seedach strojenia",
+    "success": "epizod obcięty po 10 000 krokach (przetrwanie)"
+  },
+  "random_best_p": 0.04,
+  "random_tuning": [
+    {
+      "p": 0.01,
+      "episodes": 200,
+      "return": {
+        "mean": -95.15799999999999,
+        "std": 3.507011784738033,
+        "median": -97.0,
+        "min": -97.0,
+        "max": -80.4
+      },
+      "length": {
+        "mean": 41.42,
+        "std": 19.374220036173078,
+        "median": 31.0,
+        "min": 31.0,
+        "max": 121.0
+      },
+      "score": {
+        "mean": 0.15,
+        "std": 0.3579674615346874,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "coins": {
+        "mean": 0.08,
+        "std": 0.2719739863410307,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.009536455818445196,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 20,
+        "ceiling": 0,
+        "floor": 180
+      }
+    },
+    {
+      "p": 0.02,
+      "episodes": 200,
+      "return": {
+        "mean": -93.31299999999999,
+        "std": 5.378454224890856,
+        "median": -94.7,
+        "min": -97.0,
+        "max": -63.8999999999999
+      },
+      "length": {
+        "mean": 56.37,
+        "std": 34.58400449390109,
+        "median": 54.0,
+        "min": 31.0,
+        "max": 262.0
+      },
+      "score": {
+        "mean": 0.31,
+        "std": 0.4848457248284469,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "coins": {
+        "mean": 0.115,
+        "std": 0.3198225010233083,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.022174915735320207,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 36,
+        "ceiling": 12,
+        "floor": 152
+      }
+    },
+    {
+      "p": 0.03,
+      "episodes": 200,
+      "return": {
+        "mean": -93.27,
+        "std": 5.385976579840754,
+        "median": -94.7,
+        "min": -97.0,
+        "max": -59.599999999999675
+      },
+      "length": {
+        "mean": 59.8,
+        "std": 37.31194050867112,
+        "median": 54.0,
+        "min": 31.0,
+        "max": 305.0
+      },
+      "score": {
+        "mean": 0.345,
+        "std": 0.5266515062593348,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 3.0
+      },
+      "coins": {
+        "mean": 0.085,
+        "std": 0.2795815250436421,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.03160535117056856,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 44,
+        "ceiling": 33,
+        "floor": 123
+      }
+    },
+    {
+      "p": 0.04,
+      "episodes": 200,
+      "return": {
+        "mean": -92.13900000000001,
+        "std": 5.701025121606286,
+        "median": -94.5,
+        "min": -97.0,
+        "max": -71.79999999999997
+      },
+      "length": {
+        "mean": 67.11,
+        "std": 40.19947623349384,
+        "median": 54.5,
+        "min": 31.0,
+        "max": 240.0
+      },
+      "score": {
+        "mean": 0.385,
+        "std": 0.5368575978804901,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "coins": {
+        "mean": 0.125,
+        "std": 0.3315488246330816,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.041797049620026824,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 55,
+        "ceiling": 58,
+        "floor": 87
+      }
+    },
+    {
+      "p": 0.05,
+      "episodes": 200,
+      "return": {
+        "mean": -92.19150000000002,
+        "std": 5.461494057186499,
+        "median": -94.5,
+        "min": -97.0,
+        "max": -66.5999999999998
+      },
+      "length": {
+        "mean": 68.585,
+        "std": 42.37203940829484,
+        "median": 54.5,
+        "min": 31.0,
+        "max": 335.0
+      },
+      "score": {
+        "mean": 0.395,
+        "std": 0.5661959814827691,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 3.0
+      },
+      "coins": {
+        "mean": 0.105,
+        "std": 0.30732269063787737,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.05059415324050448,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 48,
+        "ceiling": 86,
+        "floor": 66
+      }
+    },
+    {
+      "p": 0.06,
+      "episodes": 200,
+      "return": {
+        "mean": -92.46950000000001,
+        "std": 5.415594433238766,
+        "median": -94.7,
+        "min": -97.1,
+        "max": -66.59999999999985
+      },
+      "length": {
+        "mean": 65.805,
+        "std": 38.65004664327895,
+        "median": 54.0,
+        "min": 30.0,
+        "max": 238.0
+      },
+      "score": {
+        "mean": 0.34,
+        "std": 0.5251465457111585,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "coins": {
+        "mean": 0.105,
+        "std": 0.3073226906378774,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.06025378010789453,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 46,
+        "ceiling": 107,
+        "floor": 47
+      }
+    },
+    {
+      "p": 0.07,
+      "episodes": 200,
+      "return": {
+        "mean": -92.462,
+        "std": 5.742397727281838,
+        "median": -94.7,
+        "min": -97.2,
+        "max": -68.2999999999998
+      },
+      "length": {
+        "mean": 62.88,
+        "std": 36.506151474476006,
+        "median": 54.0,
+        "min": 29.0,
+        "max": 218.0
+      },
+      "score": {
+        "mean": 0.28,
+        "std": 0.5127519603710176,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "coins": {
+        "mean": 0.135,
+        "std": 0.3425810984938109,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.07228053435114504,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 54,
+        "ceiling": 122,
+        "floor": 24
+      }
+    },
+    {
+      "p": 0.08,
+      "episodes": 200,
+      "return": {
+        "mean": -92.7175,
+        "std": 5.359446059090589,
+        "median": -94.7,
+        "min": -97.2,
+        "max": -68.29999999999981
+      },
+      "length": {
+        "mean": 60.325,
+        "std": 35.31664909808953,
+        "median": 54.0,
+        "min": 29.0,
+        "max": 318.0
+      },
+      "score": {
+        "mean": 0.235,
+        "std": 0.4908970355354445,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 3.0
+      },
+      "coins": {
+        "mean": 0.135,
+        "std": 0.34258109849381085,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.08222130128470784,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 52,
+        "ceiling": 133,
+        "floor": 15
+      }
+    },
+    {
+      "p": 0.1,
+      "episodes": 200,
+      "return": {
+        "mean": -93.6225,
+        "std": 3.779173788358117,
+        "median": -94.75,
+        "min": -97.2,
+        "max": -80.19999999999999
+      },
+      "length": {
+        "mean": 51.275,
+        "std": 20.068960883782044,
+        "median": 48.0,
+        "min": 29.0,
+        "max": 181.0
+      },
+      "score": {
+        "mean": 0.135,
+        "std": 0.35694825997826013,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "coins": {
+        "mean": 0.135,
+        "std": 0.3425810984938109,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.09975621647976597,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 41,
+        "ceiling": 154,
+        "floor": 5
+      }
+    },
+    {
+      "p": 0.12,
+      "episodes": 200,
+      "return": {
+        "mean": -93.9825,
+        "std": 3.6076055548238584,
+        "median": -95.25,
+        "min": -97.2,
+        "max": -81.99999999999999
+      },
+      "length": {
+        "mean": 46.675,
+        "std": 13.292207828074448,
+        "median": 44.0,
+        "min": 28.0,
+        "max": 122.0
+      },
+      "score": {
+        "mean": 0.075,
+        "std": 0.2640523018086611,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "coins": {
+        "mean": 0.145,
+        "std": 0.3529844046834771,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.12040707016604178,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 37,
+        "ceiling": 162,
+        "floor": 1
+      }
+    },
+    {
+      "p": 0.15,
+      "episodes": 200,
+      "return": {
+        "mean": -94.32900000000001,
+        "std": 3.607579820434192,
+        "median": -95.85,
+        "min": -97.3,
+        "max": -83.70000000000002
+      },
+      "length": {
+        "mean": 42.21,
+        "std": 10.643416348042997,
+        "median": 40.0,
+        "min": 27.0,
+        "max": 84.0
+      },
+      "score": {
+        "mean": 0.045,
+        "std": 0.2078243363368914,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "coins": {
+        "mean": 0.155,
+        "std": 0.3628128523483501,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.14877990997393983,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 19,
+        "ceiling": 181,
+        "floor": 0
+      }
+    },
+    {
+      "p": 0.2,
+      "episodes": 200,
+      "return": {
+        "mean": -94.7595,
+        "std": 3.6513107373246796,
+        "median": -96.39999999999999,
+        "min": -97.3,
+        "max": -85.3
+      },
+      "length": {
+        "mean": 36.905,
+        "std": 7.064382670309049,
+        "median": 35.0,
+        "min": 27.0,
+        "max": 75.0
+      },
+      "score": {
+        "mean": 0.01,
+        "std": 0.09974842727441166,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "coins": {
+        "mean": 0.165,
+        "std": 0.37211199481260626,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.19360520254708033,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 1,
+        "ceiling": 199,
+        "floor": 0
+      }
+    },
+    {
+      "p": 0.3,
+      "episodes": 200,
+      "return": {
+        "mean": -95.35349999999998,
+        "std": 3.6604895394389114,
+        "median": -97.0,
+        "min": -97.4,
+        "max": -86.1
+      },
+      "length": {
+        "mean": 31.465,
+        "std": 3.8954650866367717,
+        "median": 30.0,
+        "min": 27.0,
+        "max": 48.0
+      },
+      "score": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "coins": {
+        "mean": 0.16,
+        "std": 0.3675260220507143,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.2982679167328778,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 0,
+        "ceiling": 200,
+        "floor": 0
+      }
+    }
+  ],
+  "test": {
+    "random": {
+      "episodes": 200,
+      "return": {
+        "mean": -90.781,
+        "std": 7.224124783977128,
+        "median": -94.4,
+        "min": -97.0,
+        "max": -57.39999999999975
+      },
+      "length": {
+        "mean": 74.69,
+        "std": 52.18332489392492,
+        "median": 55.0,
+        "min": 31.0,
+        "max": 327.0
+      },
+      "score": {
+        "mean": 0.445,
+        "std": 0.5989731581808199,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 3.0
+      },
+      "coins": {
+        "mean": 0.185,
+        "std": 0.3892719657470634,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.04063462310884991,
+      "success_rate": 0.0,
+      "death_causes": {
+        "spike": 58,
+        "ceiling": 54,
+        "floor": 88
+      },
+      "wall_time_s": 0.1
+    },
+    "heuristic": {
+      "episodes": 200,
+      "return": {
+        "mean": 494.4155000000534,
+        "std": 217.94669029100936,
+        "median": 465.0000000000505,
+        "min": -26.800000000000026,
+        "max": 1170.0000000000261
+      },
+      "length": {
+        "mean": 5153.625,
+        "std": 1821.0350760256042,
+        "median": 4943.5,
+        "min": 633.0,
+        "max": 10000.0
+      },
+      "score": {
+        "mean": 44.335,
+        "std": 15.880292612774385,
+        "median": 42.5,
+        "min": 5.0,
+        "max": 87.0
+      },
+      "coins": {
+        "mean": 7.615,
+        "std": 3.6569992091987658,
+        "median": 7.0,
+        "min": 0.0,
+        "max": 18.0
+      },
+      "jump_rate": 0.03201241844332872,
+      "success_rate": 0.03,
+      "death_causes": {
+        "spike": 194,
+        "ceiling": 0,
+        "floor": 0
+      },
+      "wall_time_s": 355.3
+    }
+  },
+  "software": {
+    "python": "3.13.14",
+    "numpy": "2.5.5",
+    "gymnasium": "1.4.0"
+  }
+}

@@ -52,7 +52,8 @@ kolca.
 
 Celem agenta jest przetrwanie jak najdłużej, czyli wykonanie jak największej
 liczby odbić od ścian bez kolizji z~kolcem (na ścianie bocznej, suficie lub
-podłodze), przy jednoczesnym zbieraniu monet pojawiających się na planszy.
+podłodze), przy jednoczabela hiperparametrów w 4.4 opisuje obecną konfigurację. Jeśli w eksperymentach dojdzie n-step albo dueling, trzeba ją będzie uzupełnić.
+Sesja 3 nadal ma w nagłówku otwartą godzinę zakończenia, a „Stan końcowy” wskazuje stary commit. Oba pola zaktualizuj po commicie.esnym zbieraniu monet pojawiających się na planszy.
 Działanie agenta uznaje się za skuteczne, gdy potrafi grać w~nieskończoność
 lub osiąga wysoki i~stabilny wynik w~każdym epizodzie.
 
@@ -123,25 +124,36 @@ usuwane po odbiciu), wynik oraz stan generatora losowego. Przyjmuje się
 idealną obserwowalność: wartości w~obserwacji są dokładne, bez szumu.
 
 \begin{center}
-\begin{tabular}{p{0.30\textwidth}p{0.60\textwidth}}
+\begin{tabular}{p{0.25\textwidth}p{0.45\textwidth}p{0.20\textwidth}}
 \toprule
-Składowa stanu/obserwacji & Znaczenie \\
+Składowa stanu/obserwacji & Znaczenie & Normalizacja \\
 \midrule
-Pozycja $Y$ agenta & Znormalizowana wysokość ptaka na planszy. \\
+Pozycja $Y$ agenta & Znormalizowana wysokość ptaka na planszy. &
+$y / 600$ \\
 Odległość $X$ do ściany docelowej & Znormalizowana odległość pozioma ptaka
-od ściany, w~stronę której aktualnie leci. \\
+od ściany, w~stronę której aktualnie leci. & $d / 400$ \\
 Prędkość $Y$ agenta & Prędkość pionowa ptaka (wartość ujemna -- wznoszenie,
-dodatnia -- opadanie). \\
+dodatnia -- opadanie). & $v_y / 600$ \\
 Wektor zajętości slotów (14 elementów) &
 Wektor binarny opisujący ścianę docelową: 1~oznacza, że w~danym slocie
-znajduje się kolec, 0~-- że slot jest bezpieczny. \\
+znajduje się kolec, 0~-- że slot jest bezpieczny. & $\{0, 1\}$ \\
 Pozycja $X$ monety & Znormalizowana współrzędna pozioma monety;
-$-1$, gdy na planszy nie ma monety. \\
+$-1$, gdy na planszy nie ma monety. & $x_m / 400$ \\
 Pozycja $Y$ monety & Znormalizowana współrzędna pionowa monety;
-$-1$, gdy na planszy nie ma monety. \\
+$-1$, gdy na planszy nie ma monety. & $y_m / 600$ \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+We wzorach $(x, y)$ to lewy górny róg ptaka ($20 \times 20$~px), a~$(x_m, y_m)$
+-- lewy górny róg monety ($30 \times 30$~px). Odległość do ściany docelowej
+wynosi $d = 400 - (x + 20)$, gdy ptak leci w~prawo, oraz $d = x$, gdy leci
+w~lewo. Prędkość pionowa jest dzielona przez wartość bezwzględną prędkości
+nadawanej przy skoku, więc $v_y / 600 = -1$ tuż po skoku; podczas
+swobodnego spadku wartość może przekroczyć~1 (do ok.~$2{,}4$). Pozostałe
+cechy należą do przedziału $[0, 1]$, a~współrzędne monety -- do $[0, 1]$
+lub przyjmują wartość $-1$. Slot $i$ ($i = 0, \ldots, 13$) obejmuje
+wysokości $y \in [40 + 36i,\ 40 + 36(i+1))$.
 
 \subsection{Akcje}
 
@@ -245,28 +257,181 @@ stan terminalny.
 
 \subsection{Struktura repozytorium}
 
-Należy krótko opisać strukturę repozytorium i najważniejsze pliki projektu.
+Gra została napisana w~TypeScript (wersja przeglądarkowa), natomiast
+środowisko RL i~agenci -- w~Pythonie (\texttt{gymnasium}, \texttt{numpy},
+\texttt{PyTorch}). Logika gry została przeniesiona do Pythona, a~zgodność
+obu wersji jest sprawdzana automatycznym testem (p.~4.2).
 
 \begin{verbatim}
 repozytorium/
-|-- src/
-|-- experiments/
-|-- report/
-|-- results/
-`-- README.md
+|-- src/                 gra w TypeScript (logika: gamepanel.ts)
+|-- tests/               testy gry (vitest), generator rng.ts
+|-- scripts/             generateParityTraces.ts - przebiegi referencyjne
+|-- rl/
+|   |-- dtts_rl/
+|   |   |-- game.py      port logiki gry do Pythona
+|   |   |-- env.py       środowisko DTTSEnv (gymnasium)
+|   |   |-- agents.py    agent losowy i heurystyczny
+|   |   |-- dqn.py       DQN / Double DQN
+|   |   |-- evaluation.py, seeds.py
+|   `-- tests/           testy Pythona (zgodność z TS, env, agenci)
+|-- experiments/         baselines.py, train_dqn.py
+|-- results/             baselines/ - wyniki agentów bazowych
+|-- report/              raport (LaTeX)
+`-- README.md            instrukcja uruchomienia
 \end{verbatim}
 
 \subsection{Środowisko}
 
-Należy opisać sposób implementacji środowiska, w szczególności funkcje inicjalizacji epizodu oraz wykonania kroku środowiska.
+\paragraph{Port logiki gry.} Plik \texttt{rl/dtts\_rl/game.py} jest
+odpowiednikiem klasy \texttt{GamePanel} bez warstwy graficznej i~zapisu
+wyników. Zachowano dokładną kolejność operacji zmiennoprzecinkowych
+(ruch ptaka metodą jawnego Eulera: najpierw pozycja, potem prędkość) oraz
+kolejność wywołań generatora liczb losowych. Generator jest tym samym
+generatorem liniowym kongruencyjnym (LCG, modulo $2^{32}$), który jest
+używany w~testach gry, dzięki czemu przy tym samym ziarnie obie wersje
+generują identyczne układy kolców i~monet.
+
+\paragraph{Test zgodności.} Skrypt \texttt{scripts/generateParityTraces.ts}
+uruchamia oryginalną grę w~TypeScript dla 9~par (ziarno, sekwencja akcji)
+i~zapisuje pełny stan gry po każdym kroku: pozycję i~prędkość ptaka,
+wynik, liczniki, timer kolców, monetę oraz położenie wszystkich kolców.
+Przebiegi obejmują łącznie 25~odbić, 8~zebranych monet, wzrost liczby kolców
+oraz śmierć na kolcach bocznych, suficie i~podłodze. Test
+\texttt{rl/tests/test\_parity.py} odtwarza te same sekwencje akcji
+w~Pythonie i~wymaga \emph{dokładnej} równości (bez tolerancji) wszystkich
+wartości po każdym kroku, a~także zgodności zdarzeń i~nagród. Test
+wykrywa nawet zmianę długości kroku $\Delta t$ o~jedną jednostkę ostatniej
+pozycji mantysy (1~ulp), a~zamiana kolejności aktualizacji pozycji
+i~prędkości powoduje niezgodność we wszystkich przebiegach.
+
+\paragraph{Inicjalizacja epizodu.} Metoda \texttt{reset(seed)} tworzy nową
+grę na poziomie Medium z~generatorem zainicjowanym ziarnem
+\texttt{seed}, generuje kolce na prawej ścianie i~pierwszą monetę,
+a~następnie od razu uruchamia ruch ptaka z~punktu $(190, 290)$ z~zerową
+prędkością pionową. Zwraca pierwszą obserwację oraz słownik
+\texttt{info} (wynik, liczba monet, liczba kroków). Wywołanie bez ziarna
+kontynuuje strumień liczb losowych poprzedniego epizodu.
+
+\paragraph{Krok środowiska.} Metoda \texttt{step(a)} realizuje kolejność
+z~p.~3.1: przy $a = 1$ ustawia $v_y = -600$~px/s, następnie wykonuje jedną
+aktualizację gry z~$\Delta t = 1/60$~s (ruch, kolizje z~kolcami, sufitem
+i~podłogą, odbicie od ściany, zebranie monety, ewentualne wygenerowanie
+kolców po 0{,}3~s). Na podstawie zdarzeń zwróconych przez grę wyznacza
+nagrodę ($-100$ przy kolizji, w~przeciwnym razie $0{,}1 + 10 c_t$),
+flagę \texttt{terminated} (kolizja) oraz \texttt{truncated} (osiągnięcie
+10\,000 kroków bez kolizji). Obserwację buduje według wzorów z~tabeli
+w~p.~3.2 jako wektor 19~liczb typu \texttt{float32}. Poprawność
+obserwacji, nagród, zakończenia i~obcięcia epizodu sprawdzają testy
+w~\texttt{rl/tests/test\_env.py}, a~zgodność z~interfejsem
+\texttt{gymnasium} -- standardowy \texttt{check\_env}.
+
+\paragraph{Podział ziaren.} Wszystkie eksperymenty korzystają z~rozłącznych
+zakresów ziaren: strojenie agentów bazowych i~walidacja w~trakcie uczenia
+(10\,000--10\,199), test końcowy (20\,000--20\,199) oraz epizody uczenia
+(od 1\,000\,000 wzwyż). Dzięki temu żaden agent nie jest oceniany na
+układach kolców widzianych podczas strojenia ani uczenia.
 
 \subsection{Agent bazowy}
 
-Należy opisać agenta losowego, heurystycznego albo inny baseline wykorzystany do porównania z agentem uczącym się.
+Zaimplementowano dwóch agentów bazowych. Obaj podejmują decyzję wyłącznie
+na podstawie 19-elementowego wektora obserwacji (bez dostępu do stanu
+wewnętrznego gry), tak jak agent uczący się.
+
+\paragraph{Agent losowy.} W~każdym kroku skacze z~prawdopodobieństwem $p$,
+niezależnie od obserwacji. Wartość $p$ wybrano spośród 13~wartości
+z~przedziału $[0{,}01;\ 0{,}30]$ na podstawie średniego zwrotu z~200
+epizodów na ziarnach strojenia; najlepsza okazała się $p = 0{,}04$
+(wartości $0{,}03$--$0{,}06$ dają wyniki w~granicach szumu). Agent ten
+wyznacza dolną granicę: pokazuje, jak gra się bez jakiejkolwiek
+strategii.
+
+\paragraph{Agent heurystyczny.} Na podstawie obserwacji odtwarza wysokość,
+prędkość pionową i~odległość ptaka od ściany docelowej, a~ze stałych
+fizyki gry (grawitacja, siła skoku, prędkość pozioma) przewiduje jego
+trajektorię do najbliższego odbicia. Rozważa plany ,,bez skoku'' oraz
+,,jeden skok w~klatce $j$'' dla każdej klatki do odbicia i~dla każdego
+planu liczy margines bezpieczeństwa: najmniejszą odległość od sufitu,
+podłogi oraz od obszarów kolizji kolców zaznaczonych w~wektorze slotów
+(w~klatkach, w~których ptak mija kolumnę kolców). Skacze, jeśli
+najlepszy plan zaczyna się skokiem w~bieżącej klatce. Horyzont planu
+sięga kilka klatek za odbicie, aby skok tuż przy ścianie nie wyniósł
+ptaka w~sufit. Gdy ściana jest daleko i~żaden plan z~jednym skokiem nie
+jest bezpieczny, agent utrzymuje wysokość w~okolicy środka najszerszej
+wolnej luki. Heurystyka nie ma parametrów strojonych na danych.
+Jej słabością są układy, w~których zostały wyłącznie pojedyncze wolne
+sloty (okno ok.~26~px) -- plan z~jednym skokiem często nie trafia wtedy
+w~lukę.
 
 \subsection{Agent uczący się}
 
-Należy opisać zastosowany algorytm RL lub DRL, jego parametry oraz sposób implementacji. W przypadku Q-tab należy opisać reprezentację tablicy wartości. W przypadku DRL należy opisać wejścia modelu, wyjścia modelu, architekturę oraz sposób uczenia.
+Zastosowano algorytm DQN (Deep Q-Network) z~możliwością przełączenia na
+wariant Double DQN (flaga \texttt{double} w~konfiguracji). Implementacja
+znajduje się w~pliku \texttt{dqn.py}, a~skrypt uczenia i~testu
+w~\texttt{experiments/train\_dqn.py}.
+
+\paragraph{Model.} Wejściem sieci jest 19-elementowy wektor obserwacji
+z~p.~3.2, a~wyjściem -- dwie wartości $Q(s, 0)$ i~$Q(s, 1)$, po jednej
+dla każdej akcji. Sieć jest perceptronem wielowarstwowym
+19\,$\to$\,128\,$\to$\,128\,$\to$\,2 z~funkcją aktywacji ReLU w~warstwach
+ukrytych. Agent wybiera akcję o~największej wartości $Q$.
+
+\paragraph{Uczenie.} Przejścia $(s, a, r, s', \text{terminated})$ są
+zapisywane w~buforze powtórek (\emph{replay buffer}), z~którego losowane
+są minipaczki. Cel uczenia to
+\begin{equation}
+    y = r + \gamma\,(1 - d)\,Q_{\theta^-}\!\left(s', a^*\right),
+    \qquad
+    a^* =
+    \begin{cases}
+        \arg\max_a Q_{\theta^-}(s', a) & \text{(DQN)},\\
+        \arg\max_a Q_{\theta}(s', a) & \text{(Double DQN)},
+    \end{cases}
+\end{equation}
+gdzie $Q_\theta$ to sieć ucząca się, $Q_{\theta^-}$ -- sieć docelowa
+(\emph{target network}), okresowo kopiowana z~sieci uczącej się,
+a~$d = 1$ tylko dla stanu terminalnego. Obcięcie epizodu po 10\,000
+krokach nie jest stanem terminalnym, więc wtedy cel nadal korzysta
+z~wartości stanu następnego. W~wariancie Double DQN akcję wybiera sieć
+ucząca się, a~ocenia ją sieć docelowa, co ogranicza przeszacowanie
+wartości $Q$. Funkcją straty jest strata Hubera, a~norma gradientu jest
+obcinana -- dzięki temu duże błędy wynikające z~kary $-100$ nie
+powodują gwałtownych zmian wag. Parametry sieci optymalizuje Adam.
+
+\paragraph{Eksploracja.} Stosowana jest strategia $\epsilon$-zachłanna
+z~liniowym spadkiem $\epsilon$ od 1{,}0 do 0{,}02. Akcja losowa jest
+skokiem z~prawdopodobieństwem 0{,}1, a~nie 0{,}5: przy skoku w~co drugiej
+klatce ptak w~ułamku sekundy wlatuje w~sufit, więc jednorodna eksploracja
+prawie nie dostarczałaby przejść z~odbiciami od ścian.
+
+\paragraph{Walidacja i~zapis modelu.} Co 25\,000 kroków agent jest
+oceniany bez eksploracji ($\epsilon = 0$) na 20~epizodach z~ziaren
+walidacyjnych; model o~najwyższym średnim zwrocie jest zapisywany jako
+checkpoint i~to on jest oceniany na ziarnach testowych. Podczas uczenia
+dla każdego epizodu zapisywane są: zwrot, wynik (liczba odbić), długość
+epizodu, liczba monet, aktualne $\epsilon$ oraz średnia wartość funkcji
+straty.
+
+\begin{center}
+\begin{tabular}{p{0.45\textwidth}p{0.25\textwidth}}
+\toprule
+Parametr & Wartość \\
+\midrule
+Liczba kroków uczenia & $10^6$ \\
+Współczynnik dyskontowania $\gamma$ & 0{,}99 \\
+Współczynnik uczenia (Adam) & $10^{-4}$ \\
+Rozmiar minipaczki & 128 \\
+Pojemność bufora powtórek & 200\,000 \\
+Początek uczenia & po 20\,000 krokach \\
+Aktualizacja sieci & co 4 kroki \\
+Kopiowanie sieci docelowej & co 5\,000 kroków \\
+Parametr $\delta$ straty Hubera & 1{,}0 \\
+Maksymalna norma gradientu & 10 \\
+$\epsilon$: start / koniec / czas spadku & 1{,}0 / 0{,}02 / 300\,000 kroków \\
+Prawdopodobieństwo skoku w~akcji losowej & 0{,}1 \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \section{Plan eksperymentów}
 

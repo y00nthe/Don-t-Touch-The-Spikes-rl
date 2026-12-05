@@ -22,6 +22,14 @@ export const SPIKE_SLOTS = Math.floor((HEIGHT - 2 * WALL_MARGIN) / SPIKE_HEIGHT)
 
 export const MIN_FREE_SLOTS = 4;
 
+export interface StepEvents {
+  bounced: boolean;
+  coinCollected: boolean;
+  died: boolean;
+}
+
+const NO_EVENTS: StepEvents = { bounced: false, coinCollected: false, died: false };
+
 export interface GamePanelOptions {
   rng?: () => number;
   storage?: KeyValueStorage;
@@ -160,11 +168,11 @@ export class GamePanel {
     if (!this.currentCoin && this.score % 3 === 0) this.spawnCoin();
   }
 
-  update(dt: number): void {
+  update(dt: number): StepEvents {
     dt = Math.min(Math.max(dt, 0), MAX_DT);
     this.currentCoin?.update(dt);
 
-    if (this.gameOver || !this.started) return;
+    if (this.gameOver || !this.started) return { ...NO_EVENTS };
 
     this.bird.update(dt);
     const bird = this.bird;
@@ -172,29 +180,34 @@ export class GamePanel {
     for (const spike of [...this.spikesLeft, ...this.spikesRight]) {
       if (this.checkSpikeCollision(spike)) {
         this.endGame();
-        return;
+        return { ...NO_EVENTS, died: true };
       }
     }
 
     if (bird.getY() < WALL_MARGIN || bird.getY() + bird.getHeight() > HEIGHT - WALL_MARGIN) {
       this.endGame();
-      return;
+      return { ...NO_EVENTS, died: true };
     }
 
+    let bounced = false;
     if (bird.getX() <= 0) {
       bird.setX(0);
       bird.reverseVelocityX();
       this.onWallBounce();
+      bounced = true;
     } else if (bird.getX() + bird.getWidth() >= WIDTH) {
       bird.setX(WIDTH - bird.getWidth());
       bird.reverseVelocityX();
       this.onWallBounce();
+      bounced = true;
     }
 
+    let coinCollected = false;
     if (this.currentCoin && intersects(bird.getBounds(), this.currentCoin.getBounds())) {
       this.coins++;
       this.currentCoin = null;
       this.saveGameData();
+      coinCollected = true;
     }
 
     if (this.waitingForSpikes) {
@@ -204,6 +217,8 @@ export class GamePanel {
         this.waitingForSpikes = false;
       }
     }
+
+    return { bounced, coinCollected, died: false };
   }
 
   handleInput(key: string): void {
@@ -214,9 +229,14 @@ export class GamePanel {
     if (key === "Space") this.jump();
   }
 
-  jump(): void {
+  start(): void {
     if (this.gameOver) return;
     this.started = true;
+  }
+
+  jump(): void {
+    this.start();
+    if (this.gameOver) return;
     this.bird.jump();
   }
 
