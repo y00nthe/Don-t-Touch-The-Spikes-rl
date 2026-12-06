@@ -272,11 +272,12 @@ repozytorium/
 |   |   |-- game.py      port logiki gry do Pythona
 |   |   |-- env.py       środowisko DTTSEnv (gymnasium)
 |   |   |-- agents.py    agent losowy i heurystyczny
-|   |   |-- dqn.py       DQN / Double DQN
+|   |   |-- dqn.py       DQN i warianty (Double, n-step, dueling)
 |   |   |-- evaluation.py, seeds.py
 |   `-- tests/           testy Pythona (zgodność z TS, env, agenci)
-|-- experiments/         baselines.py, train_dqn.py
-|-- results/             baselines/ - wyniki agentów bazowych
+|-- experiments/         baselines.py, train_dqn.py,
+|                        summarize_runs.py
+|-- results/             wyniki agentów bazowych i eksperymentów
 |-- report/              raport (LaTeX)
 `-- README.md            instrukcja uruchomienia
 \end{verbatim}
@@ -320,7 +321,9 @@ i~podłogą, odbicie od ściany, zebranie monety, ewentualne wygenerowanie
 kolców po 0{,}3~s). Na podstawie zdarzeń zwróconych przez grę wyznacza
 nagrodę ($-100$ przy kolizji, w~przeciwnym razie $0{,}1 + 10 c_t$),
 flagę \texttt{terminated} (kolizja) oraz \texttt{truncated} (osiągnięcie
-10\,000 kroków bez kolizji). Obserwację buduje według wzorów z~tabeli
+10\,000 kroków bez kolizji). W~słowniku \texttt{info} zwraca też
+przyczynę śmierci zgłoszoną przez grę w~miejscu wykrycia kolizji:
+kolec na ścianie bocznej, sufit albo podłoga. Obserwację buduje według wzorów z~tabeli
 w~p.~3.2 jako wektor 19~liczb typu \texttt{float32}. Poprawność
 obserwacji, nagród, zakończenia i~obcięcia epizodu sprawdzają testy
 w~\texttt{rl/tests/test\_env.py}, a~zgodność z~interfejsem
@@ -358,17 +361,32 @@ najlepszy plan zaczyna się skokiem w~bieżącej klatce. Horyzont planu
 sięga kilka klatek za odbicie, aby skok tuż przy ścianie nie wyniósł
 ptaka w~sufit. Gdy ściana jest daleko i~żaden plan z~jednym skokiem nie
 jest bezpieczny, agent utrzymuje wysokość w~okolicy środka najszerszej
-wolnej luki. Heurystyka nie ma parametrów strojonych na danych.
+wolnej luki. Heurystyka nie ma parametrów strojonych na danych; podczas jej
+projektowania korzystano wyłącznie z~roboczych ziaren 500--519,
+rozłącznych z~ziarnami strojenia i~testowymi.
 Jej słabością są układy, w~których zostały wyłącznie pojedyncze wolne
 sloty (okno ok.~26~px) -- plan z~jednym skokiem często nie trafia wtedy
 w~lukę.
 
 \subsection{Agent uczący się}
 
-Zastosowano algorytm DQN (Deep Q-Network) z~możliwością przełączenia na
-wariant Double DQN (flaga \texttt{double} w~konfiguracji). Implementacja
-znajduje się w~pliku \texttt{dqn.py}, a~skrypt uczenia i~testu
-w~\texttt{experiments/train\_dqn.py}.
+Zastosowano algorytm DQN (Deep Q-Network) z~trzema rozszerzeniami
+włączanymi flagami w~konfiguracji: Double DQN (\texttt{double}), zwroty
+$n$-krokowe (\texttt{n\_step}) oraz architektura dueling
+(\texttt{dueling}). Wpływ każdego z~nich jest badany w~eksperymencie~E1.
+
+Jest to metoda głębokiego uczenia ze wzmocnieniem (DRL): funkcję wartości
+akcji $Q(s, a)$ przybliża sieć neuronowa, a~nie tabela. Obserwacja
+z~p.~3.2 zawiera składowe ciągłe (wysokość, prędkość, odległość od
+ściany, położenie monety) oraz 14~bitów slotów, czyli $2^{14}$ możliwych
+układów kolców. Tabela $Q$ wymagałaby silnej dyskretyzacji, a~większość
+jej pól nie zostałaby odwiedzona ani razu w~trakcie uczenia. Sieć
+uogólnia na stany podobne do już widzianych. Algorytm DQN wybrano,
+ponieważ zbiór akcji jest dyskretny i~dwuelementowy, a~uczenie z~bufora
+powtórek pozwala wielokrotnie wykorzystywać zebrane przejścia.
+
+Algorytm jest zaimplementowany w~pliku \texttt{dqn.py}. Uczenie
+i~test uruchamia skrypt \texttt{experiments/train\_dqn.py}.
 
 \paragraph{Model.} Wejściem sieci jest 19-elementowy wektor obserwacji
 z~p.~3.2, a~wyjściem -- dwie wartości $Q(s, 0)$ i~$Q(s, 1)$, po jednej
@@ -398,6 +416,33 @@ wartości $Q$. Funkcją straty jest strata Hubera, a~norma gradientu jest
 obcinana -- dzięki temu duże błędy wynikające z~kary $-100$ nie
 powodują gwałtownych zmian wag. Parametry sieci optymalizuje Adam.
 
+\paragraph{Zwroty $n$-krokowe.} W~tym wariancie do bufora powtórek trafia
+stan $s_t$, akcja $a_t$, suma nagród $R_t^{(n)}$, stan $s_{t+n}$ oraz
+flaga $d$, gdzie
+\begin{equation}
+    R_t^{(n)} = \sum_{k=0}^{n-1} \gamma^k\, r_{t+k},
+    \qquad
+    y = R_t^{(n)} + \gamma^n (1 - d)\, Q_{\theta^-}\!\left(s_{t+n}, a^*\right).
+\end{equation}
+Jeśli epizod kończy się wcześniej niż po $n$ krokach, suma obejmuje
+tylko pozostałe nagrody, a~wykładnik $\gamma$ jest odpowiednio mniejszy;
+przy obcięciu epizodu cel nadal korzysta z~wartości ostatniego stanu.
+Kara za kolizję jest często skutkiem decyzji podjętej kilkadziesiąt
+klatek wcześniej; zwrot $n$-krokowy przenosi ją do wcześniejszych stanów
+$n$ razy szybciej niż cel jednokrokowy.
+
+\paragraph{Architektura dueling.} W~tym wariancie po wspólnej warstwie
+19\,$\to$\,128 sieć rozdziela się na dwa strumienie 128\,$\to$\,128:
+wartości stanu $V(s)$ i~przewagi akcji $A(s, a)$, łączone jako
+\begin{equation}
+    Q(s, a) = V(s) + A(s, a) - \tfrac{1}{2} \sum_{a'} A(s, a').
+\end{equation}
+Ponieważ decyzja o~skoku w~danej klatce zmienia wartość stanu bardzo
+nieznacznie (skok w~tej lub następnej klatce daje niemal ten sam efekt),
+różnica $Q(s, 1) - Q(s, 0)$ jest mała w~porównaniu z~samą wartością $Q$.
+Oddzielny strumień przewagi pozwala sieci uczyć się tej różnicy
+niezależnie od wartości stanu.
+
 \paragraph{Eksploracja.} Stosowana jest strategia $\epsilon$-zachłanna
 z~liniowym spadkiem $\epsilon$ od 1{,}0 do 0{,}02. Akcja losowa jest
 skokiem z~prawdopodobieństwem 0{,}1, a~nie 0{,}5: przy skoku w~co drugiej
@@ -409,8 +454,8 @@ oceniany bez eksploracji ($\epsilon = 0$) na 20~epizodach z~ziaren
 walidacyjnych; model o~najwyższym średnim zwrocie jest zapisywany jako
 checkpoint i~to on jest oceniany na ziarnach testowych. Podczas uczenia
 dla każdego epizodu zapisywane są: zwrot, wynik (liczba odbić), długość
-epizodu, liczba monet, aktualne $\epsilon$ oraz średnia wartość funkcji
-straty.
+epizodu, liczba monet, aktualne $\epsilon$, średnia wartość funkcji
+straty oraz przyczyna śmierci.
 
 \begin{center}
 \begin{tabular}{p{0.45\textwidth}p{0.25\textwidth}}
@@ -429,35 +474,113 @@ Parametr $\delta$ straty Hubera & 1{,}0 \\
 Maksymalna norma gradientu & 10 \\
 $\epsilon$: start / koniec / czas spadku & 1{,}0 / 0{,}02 / 300\,000 kroków \\
 Prawdopodobieństwo skoku w~akcji losowej & 0{,}1 \\
+Długość zwrotu $n$ & 1 (wariant $n$-krokowy: 5) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \section{Plan eksperymentów}
 
-Należy opisać eksperymenty zaplanowane w celu oceny działania agenta.
+Eksperymenty dotyczą agenta uczącego się z~p.~4.4. Środowisko, funkcja
+nagrody i~poziom trudności (\emph{Medium}) są we wszystkich
+eksperymentach takie same jak w~p.~3, a~punktem odniesienia są agenci
+bazowi z~p.~4.3. Zmieniane są tylko algorytm, długość uczenia i~ziarno
+losowe.
 
 \begin{center}
-\begin{tabular}{p{0.24\textwidth}p{0.30\textwidth}p{0.30\textwidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}}
 \toprule
 Eksperyment & Co jest zmieniane? & Co jest mierzone? \\
 \midrule
-E1 & Do uzupełnienia & Do uzupełnienia \\
-E2 & Do uzupełnienia & Do uzupełnienia \\
-E3 & Do uzupełnienia & Do uzupełnienia \\
+E1 & wariant algorytmu: DQN, Double DQN, Double DQN + $n$-step ($n = 5$),
+Double DQN + dueling, Double DQN + $n$-step + dueling; $10^6$ kroków
+uczenia, ziarno 0
+& średni zwrot, wynik (liczba odbić), długość epizodu i~przyczyny śmierci
+na ziarnach testowych; przebieg wyniku walidacyjnego w~trakcie uczenia \\
+E2 & długość uczenia najlepszego wariantu z~E1: $5 \cdot 10^6$ zamiast
+$10^6$ kroków
+& te same metryki; czy wynik walidacyjny rośnie po $10^6$ kroków, czy
+utrzymuje się na stałym poziomie \\
+E3 & ziarno losowe uczenia (0, 1, 2) dla wariantu i~długości z~E2
+& rozrzut metryk testowych między ziarnami; czy różnice między
+wariantami w~E1 są większe od tego rozrzutu \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-W tej sekcji należy wskazać:
+\paragraph{Uzasadnienie doboru eksperymentów.} Wstępne przebiegi
+z~p.~4.4 pokazały, że agent DQN uczy się utrzymywać wysokość, ale nie
+trafia w~lukę między kolcami na ścianie bocznej. Eksperymenty sprawdzają
+kolejno możliwe przyczyny tego zachowania:
 \begin{itemize}
-    \item liczbę epizodów uczenia,
-    \item liczbę powtórzeń eksperymentu albo uzasadnienie braku powtórzeń,
-    \item parametry uczenia,
-    \item metryki oceny,
-    \item warianty środowiska, map lub funkcji nagrody,
-    \item sposób porównania z agentem bazowym.
+    \item E1 -- czy ograniczeniem jest sam algorytm. Każde z~rozszerzeń
+    odpowiada na inny problem: Double DQN ogranicza zawyżanie wartości
+    $Q$, zwrot $n$-krokowy szybciej przenosi karę za kolizję do stanów,
+    w~których zapadła decyzja o~skoku (przelot przez planszę trwa ok.~114
+    klatek), a~architektura dueling oddziela wartość stanu od przewagi
+    akcji, co ma znaczenie, gdy różnica $Q(s, 1) - Q(s, 0)$ stanowi
+    ok.~1--2\% wartości $Q$.
+    \item E2 -- czy agent jest niedouczony, czy osiągnął granicę
+    możliwości metody; bez tego wynik po $10^6$ kroków byłby
+    niejednoznaczny.
+    \item E3 -- czy różnice obserwowane w~E1 przekraczają zmienność
+    wynikającą z~losowości uczenia.
 \end{itemize}
+Każdy wariant w~E1 różni się od pozostałych jedną flagą przy tym samym
+MDP i~tych samych hiperparametrach, co pozwala przypisać zmianę wyniku
+konkretnemu rozszerzeniu. Nie prowadzono szerokiego strojenia
+hiperparametrów: krótkie próby z~p.~4.4 (wyższy współczynnik uczenia
+z~aktualizacją co krok, powtarzanie akcji przez 4~klatki, skalowanie
+nagrody) nie dały wyraźnej poprawy, a~liczba kombinacji szybko rośnie.
+Nie porównywano też innych rodzin algorytmów (np.~PPO), ponieważ
+celem jest zbadanie wariantów DQN przy niezmienionym sformułowaniu
+problemu.
+
+\paragraph{Długość uczenia.} Uczenie jest ograniczone liczbą kroków
+środowiska, a~nie epizodów, ponieważ długość epizodu rośnie wraz
+z~umiejętnościami agenta. W~E1 jest to $10^6$ kroków (ok.~4,6~h gry przy
+60~klatkach na sekundę), a~w~E2 i~E3 -- $5 \cdot 10^6$ kroków.
+
+\paragraph{Powtórzenia.} E1 jest wykonywany dla jednego ziarna na
+wariant (5~przebiegów). Ponieważ pojedynczy przebieg nie
+pozwala ocenić, czy różnica między wariantami nie wynika z~losowości
+uczenia, E3 powtarza najlepszy wariant dla trzech ziaren. Rozrzut wyników
+między tymi ziarnami służy jako miara szumu przy interpretacji E1.
+
+\paragraph{Parametry uczenia.} We wszystkich eksperymentach użyto
+hiperparametrów z~tabeli w~p.~4.4; zmieniają się jedynie flagi wariantu
+(\texttt{double}, \texttt{n\_step}, \texttt{dueling}), liczba kroków
+uczenia i~ziarno. Harmonogram $\epsilon$ (spadek w~ciągu 300\,000
+kroków) jest taki sam w~przebiegach $10^6$ i~$5 \cdot 10^6$ kroków, więc
+dłuższe uczenie nie wydłuża fazy eksploracji.
+
+\paragraph{Metryki.} Każdy model (checkpoint wybrany na ziarnach
+walidacyjnych) jest oceniany przy $\epsilon = 0$ na tych samych
+200~epizodach testowych (ziarna 20\,000--20\,199). Raportowane są:
+\begin{itemize}
+    \item średni zwrot (główna miara, bo jest optymalizowany przez agenta),
+    \item wynik -- liczba odbić od ścian w~epizodzie (średnia, odchylenie
+    standardowe, mediana),
+    \item długość epizodu w~krokach i~liczba zebranych monet,
+    \item odsetek epizodów przetrwanych do limitu 10\,000 kroków,
+    \item liczba śmierci na kolcach bocznych, suficie i~podłodze -- pokazuje,
+    której części zadania agent się nie nauczył.
+\end{itemize}
+Proces uczenia jest opisywany przez wynik walidacyjny (20~epizodów co
+25\,000 kroków) i~zwroty epizodów treningowych.
+
+\paragraph{Warianty środowiska.} Nie badano innych poziomów trudności ani
+innych funkcji nagrody. Analiza w~p.~4.4 wskazuje, że agent ma trudność
+z~samym celowaniem w~lukę już na poziomie \emph{Medium}, więc zmiana
+poziomu lub nagrody utrudniłaby porównanie wariantów algorytmu, nie
+odpowiadając na główne pytanie projektu.
+
+\paragraph{Porównanie z~agentem bazowym.} Agenci bazowi są oceniani na
+tych samych ziarnach testowych i~tymi samymi metrykami. Agent losowy
+($p = 0{,}04$) wyznacza dolną granicę, a~agent heurystyczny -- poziom
+osiągalny przy znajomości fizyki gry. Agent uczący się jest uznawany za
+skuteczny, jeżeli wyraźnie przewyższa agenta losowego; zbliżenie się do
+wyniku heurystyki oznaczałoby, że nauczył się celować w~lukę.
 
 \section{Wyniki}
 

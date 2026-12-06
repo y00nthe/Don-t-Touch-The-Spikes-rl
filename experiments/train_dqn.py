@@ -10,8 +10,8 @@ from pathlib import Path
 
 import torch
 
-from dtts_rl.dqn import DQNAgent, DQNConfig, train
-from dtts_rl.evaluation import evaluate, summarize, to_rows
+from dtts_rl.dqn import DQNAgent, DQNConfig, train, variant_label
+from dtts_rl.evaluation import death_causes_cell, evaluate, summarize, to_rows
 from dtts_rl.seeds import TEST_SEEDS, VALIDATION_SEEDS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +26,8 @@ def main() -> None:
     defaults = DQNConfig()
     p = argparse.ArgumentParser()
     p.add_argument("--double", action="store_true", help="Double DQN")
+    p.add_argument("--n-step", type=int, default=defaults.n_step)
+    p.add_argument("--dueling", action="store_true")
     p.add_argument("--total-steps", type=int, default=defaults.total_steps)
     p.add_argument("--seed", type=int, default=defaults.seed)
     p.add_argument("--lr", type=float, default=defaults.lr)
@@ -43,11 +45,21 @@ def main() -> None:
     p.add_argument("--run-name", default=None)
     p.add_argument("--out", type=Path, default=ROOT / "results" / "dqn")
     p.add_argument("--test-episodes", type=int, default=len(TEST_SEEDS))
+    p.add_argument("--eval-only", type=Path, default=None, metavar="RUN_DIR",
+                   help="bez uczenia: ponowny test best_model.pt z podanego katalogu przebiegu")
     args = p.parse_args()
 
     torch.set_num_threads(args.threads)
+    if args.eval_only is not None:
+        run_dir = args.eval_only
+        cfg = DQNConfig(**json.loads((run_dir / "config.json").read_text(encoding="utf-8")))
+        training = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))["training"]
+        test_and_report(cfg, run_dir, training, args.test_episodes)
+        return
     cfg = DQNConfig(
         double=args.double,
+        n_step=args.n_step,
+        dueling=args.dueling,
         total_steps=args.total_steps,
         seed=args.seed,
         lr=args.lr,
@@ -68,9 +80,19 @@ def main() -> None:
     result = train(cfg, run_dir)
     print(f"[{cfg.algo}] koniec uczenia: {result.episodes} epizodów, {result.wall_time_s:.0f}s, "
           f"najlepsza walidacja {result.best_val_return:.1f} @ krok {result.best_step}")
+    training = {
+        "episodes": result.episodes,
+        "wall_time_s": result.wall_time_s,
+        "best_val_return": result.best_val_return,
+        "best_step": result.best_step,
+        "validation_seeds": [VALIDATION_SEEDS.start, VALIDATION_SEEDS.start + cfg.val_episodes - 1],
+    }
+    test_and_report(cfg, run_dir, training, args.test_episodes)
 
+
+def test_and_report(cfg: DQNConfig, run_dir: Path, training: dict, test_episodes: int) -> None:
     agent = DQNAgent.load(run_dir / "best_model.pt", device=cfg.device)
-    test_seeds = TEST_SEEDS[: args.test_episodes]
+    test_seeds = TEST_SEEDS[:test_episodes]
     t0 = time.perf_counter()
     episodes = evaluate(agent, test_seeds, level=cfg.level)
     test = summarize(episodes)
@@ -84,13 +106,7 @@ def main() -> None:
     summary = {
         "algo": cfg.algo,
         "config": asdict(cfg),
-        "training": {
-            "episodes": result.episodes,
-            "wall_time_s": result.wall_time_s,
-            "best_val_return": result.best_val_return,
-            "best_step": result.best_step,
-            "validation_seeds": [VALIDATION_SEEDS.start, VALIDATION_SEEDS.start + cfg.val_episodes - 1],
-        },
+        "training": training,
         "test_seeds": [test_seeds.start, test_seeds.stop - 1],
         "test": test,
     }
@@ -103,20 +119,20 @@ def main() -> None:
         if b["protocol"]["test_seeds"] == summary["test_seeds"]:
             rows_md += [(f"Losowy (p = {b['random_best_p']})", b["test"]["random"]),
                         ("Heurystyczny", b["test"]["heuristic"])]
-    label = "Double DQN" if cfg.double else "DQN"
-    rows_md.append((f"{label} (najlepszy checkpoint, krok {result.best_step})", test))
+    label = variant_label(cfg.algo)
+    rows_md.append((f"{label} (najlepszy checkpoint, krok {training['best_step']})", test))
     lines = [
         f"# {label} — wyniki na seedach testowych",
         "",
         f"{len(test_seeds)} epizodów testowych (seedy {test_seeds.start}–{test_seeds.stop - 1}), ε = 0, "
         f"uczenie: {cfg.total_steps} kroków, seed {cfg.seed}.",
         "",
-        "| Agent | Średni zwrot | Wynik (odbicia) | Mediana wyniku | Monety | Długość epizodu | Przetrwanie 10 000 kroków |",
-        "|---|---|---|---|---|---|---|",
+        "| Agent | Średni zwrot | Wynik (odbicia) | Mediana wyniku | Monety | Długość epizodu | Przetrwanie 10 000 kroków | Śmierć: kolce boczne / sufit / podłoga |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for name, s in rows_md:
         lines.append(f"| {name} | {fmt(s, 'return')} | {fmt(s, 'score', 2)} | {s['score']['median']:.0f} | "
-                     f"{fmt(s, 'coins', 2)} | {fmt(s, 'length')} | {100 * s['success_rate']:.1f}% |")
+                     f"{fmt(s, 'coins', 2)} | {fmt(s, 'length')} | {100 * s['success_rate']:.1f}% | {death_causes_cell(s)} |")
     (run_dir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 

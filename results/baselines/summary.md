@@ -2,10 +2,10 @@
 
 Poziom Medium, 200 epizodów testowych (seedy 20000–20199), limit 10000 kroków. Wartości: średnia ± odchylenie standardowe.
 
-| Agent | Średni zwrot | Wynik (odbicia) | Mediana wyniku | Monety | Długość epizodu | Skuteczność* |
-|---|---|---|---|---|---|---|
-| Losowy (p = 0.04) | -90.8 ± 7.2 | 0.45 ± 0.60 | 0 | 0.18 ± 0.39 | 74.7 ± 52.2 | 0.0% |
-| Heurystyczny | 494.4 ± 217.9 | 44.34 ± 15.88 | 42 | 7.62 ± 3.66 | 5153.6 ± 1821.0 | 3.0% |
+| Agent | Średni zwrot | Wynik (odbicia) | Mediana wyniku | Monety | Długość epizodu | Skuteczność* | Śmierć: kolce boczne / sufit / podłoga |
+|---|---|---|---|---|---|---|---|
+| Losowy (p = 0.04) | -90.8 ± 7.2 | 0.45 ± 0.60 | 0 | 0.18 ± 0.39 | 74.7 ± 52.2 | 0.0% | 58 / 54 / 88 |
+| Heurystyczny | 494.4 ± 217.9 | 44.34 ± 15.88 | 42 | 7.62 ± 3.66 | 5153.6 ± 1821.0 | 3.0% | 194 / 0 / 0 |
 
 \* odsetek epizodów, które przetrwały do obcięcia po 10 000 krokach.
 

@@ -4,6 +4,7 @@ import csv
 import json
 import math
 import time
+from collections import deque
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Iterable
@@ -21,6 +22,8 @@ from .seeds import TRAIN_SEED_OFFSET, VALIDATION_SEEDS
 @dataclass
 class DQNConfig:
     double: bool = False
+    n_step: int = 1
+    dueling: bool = False
     total_steps: int = 1_000_000
     hidden: tuple[int, ...] = (128, 128)
     gamma: float = 0.99
@@ -50,22 +53,61 @@ class DQNConfig:
 
     @property
     def algo(self) -> str:
-        return "ddqn" if self.double else "dqn"
+        return algo_name(self.double, self.n_step, self.dueling)
+
+
+def variant_label(algo: str) -> str:
+    parts = algo.split("_")
+    label = "Double DQN" if parts[0] == "ddqn" else "DQN"
+    for part in parts[1:]:
+        if part.startswith("n") and part[1:].isdigit():
+            label += f" + n-step (n = {part[1:]})"
+        elif part == "dueling":
+            label += " + dueling"
+    return label
+
+
+def algo_name(double: bool, n_step: int = 1, dueling: bool = False) -> str:
+    name = "ddqn" if double else "dqn"
+    if n_step > 1:
+        name += f"_n{n_step}"
+    if dueling:
+        name += "_dueling"
+    return name
 
 
 class QNetwork(nn.Module):
-    def __init__(self, obs_dim: int = OBS_DIM, n_actions: int = 2, hidden: Iterable[int] = (128, 128)) -> None:
+    def __init__(
+        self,
+        obs_dim: int = OBS_DIM,
+        n_actions: int = 2,
+        hidden: Iterable[int] = (128, 128),
+        dueling: bool = False,
+    ) -> None:
         super().__init__()
+        hidden = list(hidden)
+        self.dueling = dueling
+        trunk_sizes = hidden[:-1] if dueling else hidden
         layers: list[nn.Module] = []
         prev = obs_dim
-        for h in hidden:
+        for h in trunk_sizes:
             layers += [nn.Linear(prev, h), nn.ReLU()]
             prev = h
-        layers.append(nn.Linear(prev, n_actions))
-        self.net = nn.Sequential(*layers)
+        if dueling:
+            last = hidden[-1]
+            self.net = nn.Sequential(*layers)
+            self.value = nn.Sequential(nn.Linear(prev, last), nn.ReLU(), nn.Linear(last, 1))
+            self.advantage = nn.Sequential(nn.Linear(prev, last), nn.ReLU(), nn.Linear(last, n_actions))
+        else:
+            layers.append(nn.Linear(prev, n_actions))
+            self.net = nn.Sequential(*layers)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.net(x)
+        if not self.dueling:
+            return self.net(x)
+        h = self.net(x)
+        a = self.advantage(h)
+        return self.value(h) + a - a.mean(dim=1, keepdim=True)
 
 
 class ReplayBuffer:
@@ -76,6 +118,7 @@ class ReplayBuffer:
         self.actions = np.zeros(capacity, dtype=np.int64)
         self.rewards = np.zeros(capacity, dtype=np.float32)
         self.dones = np.zeros(capacity, dtype=np.float32)
+        self.discounts = np.zeros(capacity, dtype=np.float32)
         self.pos = 0
         self.size = 0
         self.rng = np.random.default_rng(seed)
@@ -83,13 +126,14 @@ class ReplayBuffer:
     def __len__(self) -> int:
         return self.size
 
-    def add(self, obs, action: int, reward: float, next_obs, terminated: bool) -> None:
+    def add(self, obs, action: int, reward: float, next_obs, terminated: bool, discount: float) -> None:
         i = self.pos
         self.obs[i] = obs
         self.next_obs[i] = next_obs
         self.actions[i] = action
         self.rewards[i] = reward
         self.dones[i] = float(terminated)
+        self.discounts[i] = discount
         self.pos = (i + 1) % self.capacity
         self.size = min(self.size + 1, self.capacity)
 
@@ -99,7 +143,35 @@ class ReplayBuffer:
         def to(a: np.ndarray) -> torch.Tensor:
             return torch.as_tensor(a[idx], device=device)
 
-        return to(self.obs), to(self.actions), to(self.rewards), to(self.next_obs), to(self.dones)
+        return (to(self.obs), to(self.actions), to(self.rewards), to(self.next_obs), to(self.dones),
+                to(self.discounts))
+
+
+class NStepAccumulator:
+    def __init__(self, n: int, gamma: float) -> None:
+        if n < 1:
+            raise ValueError("n musi być >= 1")
+        self.n = n
+        self.gamma = gamma
+        self.queue: deque[tuple[np.ndarray, int, float]] = deque()
+
+    def push(self, obs, action: int, reward: float, next_obs, terminated: bool, truncated: bool) -> list[tuple]:
+        self.queue.append((obs, action, reward))
+        out = []
+        if terminated or truncated:
+            while self.queue:
+                out.append(self._pop(next_obs, terminated))
+        elif len(self.queue) == self.n:
+            out.append(self._pop(next_obs, False))
+        return out
+
+    def _pop(self, next_obs, terminated: bool) -> tuple:
+        ret, discount = 0.0, 1.0
+        for _, _, r in self.queue:
+            ret += discount * r
+            discount *= self.gamma
+        obs, action, _ = self.queue.popleft()
+        return obs, action, ret, next_obs, terminated, discount
 
 
 def td_targets(
@@ -108,7 +180,7 @@ def td_targets(
     rewards: torch.Tensor,
     next_obs: torch.Tensor,
     dones: torch.Tensor,
-    gamma: float,
+    gamma: float | torch.Tensor,
     double: bool,
 ) -> torch.Tensor:
     with torch.no_grad():
@@ -131,9 +203,9 @@ class DQNAgent:
     def load(cls, path: str | Path, device: str = "cpu") -> "DQNAgent":
         ckpt = torch.load(path, map_location=device, weights_only=False)
         cfg = ckpt["config"]
-        net = QNetwork(hidden=cfg["hidden"])
+        net = QNetwork(hidden=cfg["hidden"], dueling=cfg["dueling"])
         net.load_state_dict(ckpt["state_dict"])
-        return cls(net, name=("ddqn" if cfg["double"] else "dqn"), device=device)
+        return cls(net, name=algo_name(cfg["double"], cfg["n_step"], cfg["dueling"]), device=device)
 
     def reset(self, seed: int | None = None) -> None:
         pass
@@ -166,18 +238,19 @@ def train(cfg: DQNConfig, out_dir: str | Path, verbose: bool = True) -> TrainRes
     rng = np.random.default_rng(cfg.seed)
     device = torch.device(cfg.device)
 
-    online = QNetwork(hidden=cfg.hidden).to(device)
-    target = QNetwork(hidden=cfg.hidden).to(device)
+    online = QNetwork(hidden=cfg.hidden, dueling=cfg.dueling).to(device)
+    target = QNetwork(hidden=cfg.hidden, dueling=cfg.dueling).to(device)
     target.load_state_dict(online.state_dict())
     target.eval()
     optimizer = torch.optim.Adam(online.parameters(), lr=cfg.lr)
     buffer = ReplayBuffer(cfg.buffer_size, seed=cfg.seed)
+    nstep = NStepAccumulator(cfg.n_step, cfg.gamma)
     greedy = DQNAgent(online, name=cfg.algo, device=cfg.device)
     val_seeds = VALIDATION_SEEDS[: cfg.val_episodes]
 
     ep_file = (out / "train_episodes.csv").open("w", newline="", encoding="utf-8")
     ep_log = csv.writer(ep_file)
-    ep_log.writerow(["episode", "step", "seed", "return", "score", "length", "coins", "epsilon", "loss"])
+    ep_log.writerow(["episode", "step", "seed", "return", "score", "length", "coins", "epsilon", "loss", "death_cause"])
     ev_file = (out / "eval_log.csv").open("w", newline="", encoding="utf-8")
     ev_log = csv.writer(ev_file)
     ev_log.writerow(["step", "episodes", "return_mean", "return_std", "score_mean", "length_mean", "coins_mean",
@@ -200,15 +273,16 @@ def train(cfg: DQNConfig, out_dir: str | Path, verbose: bool = True) -> TrainRes
             action = greedy.act(obs)
 
         next_obs, reward, terminated, truncated, info = env.step(action)
-        buffer.add(obs, action, reward * cfg.reward_scale, next_obs, terminated)
+        for transition in nstep.push(obs, action, reward * cfg.reward_scale, next_obs, terminated, truncated):
+            buffer.add(*transition)
         ep_ret += reward
         obs = next_obs
 
-        if step >= cfg.learning_starts and step % cfg.train_freq == 0:
+        if step >= cfg.learning_starts and len(buffer) > 0 and step % cfg.train_freq == 0:
             online.train()
-            o, a, r, o2, d = buffer.sample(cfg.batch_size, device)
+            o, a, r, o2, d, disc = buffer.sample(cfg.batch_size, device)
             q = online(o).gather(1, a.unsqueeze(1)).squeeze(1)
-            y = td_targets(online, target, r, o2, d, cfg.gamma, cfg.double)
+            y = td_targets(online, target, r, o2, d, disc, cfg.double)
             loss = F.huber_loss(q, y, delta=cfg.huber_delta)
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
@@ -223,7 +297,7 @@ def train(cfg: DQNConfig, out_dir: str | Path, verbose: bool = True) -> TrainRes
             loss_mean = float(np.mean(ep_losses)) if ep_losses else float("nan")
             ep_log.writerow([episode, step, TRAIN_SEED_OFFSET + cfg.seed * 1_000_000 + episode,
                              round(ep_ret, 4), info["score"], info["steps"], info["coins"], round(eps, 5),
-                             loss_mean])
+                             loss_mean, info["death_cause"] if terminated else ""])
             recent.append((ep_ret, info["score"]))
             episode += 1
             if verbose and episode % cfg.log_every_episodes == 0:

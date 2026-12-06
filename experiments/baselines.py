@@ -13,7 +13,7 @@ import numpy as np
 
 from dtts_rl.agents import HeuristicAgent, RandomAgent
 from dtts_rl.env import MAX_EPISODE_STEPS
-from dtts_rl.evaluation import evaluate, summarize, to_rows
+from dtts_rl.evaluation import death_causes_cell, evaluate, summarize, to_rows
 from dtts_rl.seeds import TEST_SEEDS, TUNE_SEEDS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,7 +61,7 @@ def main() -> None:
                 "score_std": r["score"]["std"],
                 "length_mean": r["length"]["mean"],
                 "coins_mean": r["coins"]["mean"],
-                "deaths_spike": r["death_causes"]["spike"],
+                "deaths_side_spike": r["death_causes"]["side_spike"],
                 "deaths_ceiling": r["death_causes"]["ceiling"],
                 "deaths_floor": r["death_causes"]["floor"],
             }
@@ -113,14 +113,14 @@ def main() -> None:
         f"Poziom Medium, {len(TEST_SEEDS)} epizodów testowych (seedy {TEST_SEEDS.start}–{TEST_SEEDS.stop - 1}), "
         f"limit {MAX_EPISODE_STEPS} kroków. Wartości: średnia ± odchylenie standardowe.",
         "",
-        "| Agent | Średni zwrot | Wynik (odbicia) | Mediana wyniku | Monety | Długość epizodu | Skuteczność* |",
-        "|---|---|---|---|---|---|---|",
+        "| Agent | Średni zwrot | Wynik (odbicia) | Mediana wyniku | Monety | Długość epizodu | Skuteczność* | Śmierć: kolce boczne / sufit / podłoga |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for name, label in (("random", f"Losowy (p = {best_p})"), ("heuristic", "Heurystyczny")):
         s = results[name]
         lines.append(
             f"| {label} | {fmt(s, 'return')} | {fmt(s, 'score', 2)} | {s['score']['median']:.0f} | "
-            f"{fmt(s, 'coins', 2)} | {fmt(s, 'length')} | {100 * s['success_rate']:.1f}% |"
+            f"{fmt(s, 'coins', 2)} | {fmt(s, 'length')} | {100 * s['success_rate']:.1f}% | {death_causes_cell(s)} |"
         )
     lines += [
         "",

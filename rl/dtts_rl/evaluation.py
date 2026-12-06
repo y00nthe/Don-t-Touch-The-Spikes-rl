@@ -7,6 +7,8 @@ import numpy as np
 
 from .env import DTTSEnv
 
+DEATH_CAUSES = ("side_spike", "ceiling", "floor")
+
 
 class Agent(Protocol):
     name: str
@@ -46,19 +48,9 @@ def run_episode(env: DTTSEnv, agent: Agent, seed: int) -> EpisodeResult:
         coins=info["coins"],
         jumps=jumps,
         truncated=truncated,
-        death_cause=_death_cause(env) if terminated else "",
+        death_cause=info["death_cause"] if terminated else "",
     )
 
-
-def _death_cause(env: DTTSEnv) -> str:
-    from .config import HEIGHT, WALL_MARGIN
-
-    b = env.game.bird
-    if b.y < WALL_MARGIN:
-        return "ceiling"
-    if b.y + b.height > HEIGHT - WALL_MARGIN:
-        return "floor"
-    return "spike"
 
 
 def evaluate(agent: Agent, seeds: Iterable[int], level: int = 2) -> list[EpisodeResult]:
@@ -86,9 +78,14 @@ def summarize(results: list[EpisodeResult]) -> dict:
         "coins": stats([r.coins for r in results]),
         "jump_rate": float(sum(r.jumps for r in results) / max(1, sum(r.length for r in results))),
         "success_rate": float(np.mean([r.truncated for r in results])),
-        "death_causes": {c: causes.count(c) for c in ("spike", "ceiling", "floor")},
+        "death_causes": {c: causes.count(c) for c in DEATH_CAUSES},
     }
 
 
 def to_rows(results: list[EpisodeResult]) -> list[dict]:
     return [asdict(r) for r in results]
+
+
+def death_causes_cell(summary: dict) -> str:
+    c = summary["death_causes"]
+    return f"{c['side_spike']} / {c['ceiling']} / {c['floor']}"

@@ -45,8 +45,23 @@ pip install -e ".[test]"
 
 pytest                            # testy środowiska, agentów i zgodności z grą w TS
 python experiments/baselines.py   # strojenie i ewaluacja agentów bazowych -> results/baselines/
-python experiments/train_dqn.py           # uczenie DQN + test najlepszego modelu (katalog wyników: --out)
-python experiments/train_dqn.py --double  # to samo dla Double DQN
+python experiments/train_dqn.py   # uczenie DQN + test najlepszego modelu (katalog wyników: --out)
+```
+
+Warianty DQN włącza się flagami `--double`, `--n-step N` i `--dueling`; `--total-steps` i `--seed` ustawiają długość uczenia i ziarno, a `--out` katalog wyników. `--eval-only KATALOG_PRZEBIEGU` pomija uczenie i ponownie testuje zapisany `best_model.pt`. Eksperymenty z raportu:
+
+```bash
+# E1: porównanie wariantów (1M kroków) -> results/e1/
+python experiments/train_dqn.py --out results/e1
+python experiments/train_dqn.py --out results/e1 --double
+python experiments/train_dqn.py --out results/e1 --double --n-step 5
+python experiments/train_dqn.py --out results/e1 --double --dueling
+python experiments/train_dqn.py --out results/e1 --double --n-step 5 --dueling
+# E2/E3: dłuższe uczenie (5M kroków), trzy ziarna -> results/e2/
+python experiments/train_dqn.py --out results/e2 --double --dueling --total-steps 5000000 --seed 0   # oraz --seed 1, --seed 2
+
+python experiments/summarize_runs.py results/e1   # tabela zbiorcza -> results/e1/summary.md
+python experiments/summarize_runs.py results/e2   # -> results/e2/summary.md
 ```
 
 Wszyscy agenci są testowani na tych samych seedach (`rl/dtts_rl/seeds.py`).

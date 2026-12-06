@@ -37,6 +37,7 @@ class StepEvents:
     bounced: bool = False
     coin_collected: bool = False
     died: bool = False
+    death_cause: str = ""
 
 
 NO_EVENTS = StepEvents()
@@ -191,11 +192,14 @@ class Game:
         for spike in (*self.spikes_left, *self.spikes_right):
             if self._check_spike_collision(spike):
                 self._end_game()
-                return StepEvents(died=True)
+                return StepEvents(died=True, death_cause="side_spike")
 
-        if bird.y < WALL_MARGIN or bird.y + bird.height > HEIGHT - WALL_MARGIN:
+        if bird.y < WALL_MARGIN:
             self._end_game()
-            return StepEvents(died=True)
+            return StepEvents(died=True, death_cause="ceiling")
+        if bird.y + bird.height > HEIGHT - WALL_MARGIN:
+            self._end_game()
+            return StepEvents(died=True, death_cause="floor")
 
         bounced = False
         if bird.x <= 0:

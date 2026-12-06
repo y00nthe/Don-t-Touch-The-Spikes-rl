@@ -93,7 +93,8 @@ class DTTSEnv(gym.Env):
         terminated = events.died
         truncated = not terminated and self.steps >= self.max_episode_steps
         info = self._info()
-        info.update(bounced=events.bounced, coin_collected=events.coin_collected, died=events.died)
+        info.update(bounced=events.bounced, coin_collected=events.coin_collected, died=events.died,
+                    death_cause=events.death_cause)
         return self._observation(), reward, terminated, truncated, info
 
     def _observation(self) -> np.ndarray:

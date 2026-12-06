@@ -72,7 +72,7 @@
       "jump_rate": 0.009536455818445196,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 20,
+        "side_spike": 20,
         "ceiling": 0,
         "floor": 180
       }
@@ -111,7 +111,7 @@
       "jump_rate": 0.022174915735320207,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 36,
+        "side_spike": 36,
         "ceiling": 12,
         "floor": 152
       }
@@ -150,7 +150,7 @@
       "jump_rate": 0.03160535117056856,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 44,
+        "side_spike": 44,
         "ceiling": 33,
         "floor": 123
       }
@@ -189,7 +189,7 @@
       "jump_rate": 0.041797049620026824,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 55,
+        "side_spike": 55,
         "ceiling": 58,
         "floor": 87
       }
@@ -228,8 +228,8 @@
       "jump_rate": 0.05059415324050448,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 48,
-        "ceiling": 86,
+        "side_spike": 49,
+        "ceiling": 85,
         "floor": 66
       }
     },
@@ -267,7 +267,7 @@
       "jump_rate": 0.06025378010789453,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 46,
+        "side_spike": 46,
         "ceiling": 107,
         "floor": 47
       }
@@ -306,7 +306,7 @@
       "jump_rate": 0.07228053435114504,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 54,
+        "side_spike": 54,
         "ceiling": 122,
         "floor": 24
       }
@@ -345,7 +345,7 @@
       "jump_rate": 0.08222130128470784,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 52,
+        "side_spike": 52,
         "ceiling": 133,
         "floor": 15
       }
@@ -384,7 +384,7 @@
       "jump_rate": 0.09975621647976597,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 41,
+        "side_spike": 41,
         "ceiling": 154,
         "floor": 5
       }
@@ -423,7 +423,7 @@
       "jump_rate": 0.12040707016604178,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 37,
+        "side_spike": 37,
         "ceiling": 162,
         "floor": 1
       }
@@ -462,7 +462,7 @@
       "jump_rate": 0.14877990997393983,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 19,
+        "side_spike": 19,
         "ceiling": 181,
         "floor": 0
       }
@@ -501,7 +501,7 @@
       "jump_rate": 0.19360520254708033,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 1,
+        "side_spike": 1,
         "ceiling": 199,
         "floor": 0
       }
@@ -540,7 +540,7 @@
       "jump_rate": 0.2982679167328778,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 0,
+        "side_spike": 0,
         "ceiling": 200,
         "floor": 0
       }
@@ -580,7 +580,7 @@
       "jump_rate": 0.04063462310884991,
       "success_rate": 0.0,
       "death_causes": {
-        "spike": 58,
+        "side_spike": 58,
         "ceiling": 54,
         "floor": 88
       },
@@ -619,11 +619,11 @@
       "jump_rate": 0.03201241844332872,
       "success_rate": 0.03,
       "death_causes": {
-        "spike": 194,
+        "side_spike": 194,
         "ceiling": 0,
         "floor": 0
       },
-      "wall_time_s": 355.3
+      "wall_time_s": 435.9
     }
   },
   "software": {

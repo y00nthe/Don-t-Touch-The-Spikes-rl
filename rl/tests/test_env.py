@@ -108,8 +108,53 @@ def test_ceiling_death_without_agent_skill() -> None:
         if terminated:
             break
     assert terminated and reward == -100.0 and info["died"] and not truncated
+    assert info["death_cause"] == "ceiling"
     with pytest.raises(RuntimeError):
         env.step(0)
+
+
+def test_floor_death_cause() -> None:
+    env = DTTSEnv()
+    env.reset(seed=0)
+    terminated = False
+    while not terminated:
+        _, _, terminated, _, info = env.step(0)
+    assert info["death_cause"] == "floor"
+    assert env.game.bird.y + 20 > 560
+
+
+def place_bird_at_right_spike(env: DTTSEnv) -> float:
+    spike = env.game.spikes_right[0]
+    env.game.bird.x = 400 - 20 - 1
+    env.game.bird.vy = 0
+    return spike.y
+
+
+def test_side_spike_death_cause() -> None:
+    env = DTTSEnv()
+    env.reset(seed=0)
+    env.game.bird.y = place_bird_at_right_spike(env) + 8
+    _, reward, terminated, _, info = env.step(0)
+    assert terminated and reward == -100.0
+    assert info["death_cause"] == "side_spike"
+
+
+def test_side_spike_has_priority_over_ceiling_like_in_game() -> None:
+    env = DTTSEnv()
+    env.reset(seed=0)
+    env.game.spikes_right = [type(env.game.spikes_right[0])(384, 40, False)]
+    place_bird_at_right_spike(env)
+    env.game.bird.y = 30
+    _, _, terminated, _, info = env.step(0)
+    assert terminated and env.game.bird.y < 40
+    assert info["death_cause"] == "side_spike"
+
+
+def test_no_death_cause_while_alive() -> None:
+    env = DTTSEnv()
+    env.reset(seed=0)
+    _, _, terminated, _, info = env.step(0)
+    assert not terminated and info["death_cause"] == ""
 
 
 def test_truncation_is_not_termination() -> None:

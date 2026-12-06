@@ -97,9 +97,13 @@ def test_env_reproduces_typescript_trace(trace: dict) -> None:
 
     n = len(trace["actions"])
     for t, (action, (_, coin, died)) in enumerate(zip(trace["actions"], trace["events"]), start=1):
-        _, reward, terminated, truncated, _ = env.step(action)
+        _, reward, terminated, truncated, info = env.step(action)
         assert state_row(env.game) == trace["rows"][t], f"krok {t}"
         assert reward == (-100.0 if died else 0.1 + 10.0 * coin)
         assert terminated == bool(died)
+        if died:
+            y = trace["rows"][t][1]
+            expected = "ceiling" if y < 40 else "floor" if y + 20 > 560 else "side_spike"
+            assert info["death_cause"] == expected
         assert not truncated
     assert terminated == trace["rows"][n][8]

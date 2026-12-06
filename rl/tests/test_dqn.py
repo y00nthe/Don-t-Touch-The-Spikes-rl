@@ -8,7 +8,7 @@ import pytest
 import torch
 from torch import nn
 
-from dtts_rl.dqn import DQNAgent, DQNConfig, QNetwork, ReplayBuffer, td_targets, train
+from dtts_rl.dqn import DQNAgent, DQNConfig, NStepAccumulator, QNetwork, ReplayBuffer, td_targets, train
 
 
 class Fixed(nn.Module):
@@ -45,13 +45,69 @@ def test_network_shape() -> None:
 def test_replay_buffer_wraps_and_samples() -> None:
     buf = ReplayBuffer(capacity=5, seed=0)
     for i in range(8):
-        buf.add(np.full(19, i, np.float32), i % 2, float(i), np.full(19, i + 1, np.float32), i == 7)
+        buf.add(np.full(19, i, np.float32), i % 2, float(i), np.full(19, i + 1, np.float32), i == 7, 0.5 ** i)
     assert len(buf) == 5
     assert sorted(buf.rewards.tolist()) == [3, 4, 5, 6, 7]
-    o, a, r, o2, d = buf.sample(64, torch.device("cpu"))
+    o, a, r, o2, d, disc = buf.sample(64, torch.device("cpu"))
     assert o.shape == (64, 19) and a.dtype == torch.int64
     assert torch.all(o2[:, 0] == o[:, 0] + 1)
     assert torch.all(d == (r == 7).float())
+    assert torch.allclose(disc, 0.5 ** r)
+
+
+def test_td_targets_with_per_sample_discount() -> None:
+    online = Fixed([[1.0, 5.0], [3.0, 2.0]])
+    target = Fixed([[10.0, 20.0], [30.0, 40.0]])
+    r = torch.tensor([1.0, 2.0])
+    disc = torch.tensor([0.5, 0.25])
+    y = td_targets(online, target, r, torch.zeros(2, 19), torch.zeros(2), disc, double=False)
+    assert y.tolist() == [1 + 0.5 * 20, 2 + 0.25 * 40]
+
+
+def collect(acc: NStepAccumulator, steps: list[tuple]) -> list[tuple]:
+    out = []
+    for t, (r, term, trunc) in enumerate(steps):
+        out += acc.push(f"s{t}", t % 2, r, f"s{t + 1}", term, trunc)
+    return out
+
+
+def test_nstep_one_equals_plain_transitions() -> None:
+    out = collect(NStepAccumulator(1, 0.9), [(1.0, False, False), (2.0, False, False), (3.0, True, False)])
+    assert out == [("s0", 0, 1.0, "s1", False, 0.9), ("s1", 1, 2.0, "s2", False, 0.9),
+                   ("s2", 0, 3.0, "s3", True, 0.9)]
+
+
+def test_nstep_aggregates_rewards_and_bootstraps_after_n_steps() -> None:
+    out = collect(NStepAccumulator(3, 0.5), [(1.0, False, False)] * 4)
+    assert out == [("s0", 0, 1.0 + 0.5 + 0.25, "s3", False, 0.125),
+                   ("s1", 1, 1.0 + 0.5 + 0.25, "s4", False, 0.125)]
+
+
+def test_nstep_flushes_on_termination() -> None:
+    out = collect(NStepAccumulator(3, 0.5), [(1.0, False, False), (1.0, False, False), (-100.0, True, False)])
+    assert out == [("s0", 0, 1.0 + 0.5 - 25.0, "s3", True, 0.125),
+                   ("s1", 1, 1.0 - 50.0, "s3", True, 0.25),
+                   ("s2", 0, -100.0, "s3", True, 0.5)]
+
+
+def test_nstep_truncation_is_not_terminal() -> None:
+    out = collect(NStepAccumulator(5, 0.5), [(1.0, False, False), (1.0, False, True)])
+    assert out == [("s0", 0, 1.5, "s2", False, 0.25), ("s1", 1, 1.0, "s2", False, 0.5)]
+    with pytest.raises(ValueError):
+        NStepAccumulator(0, 0.9)
+
+
+def test_dueling_network() -> None:
+    torch.manual_seed(0)
+    net = QNetwork(dueling=True)
+    x = torch.randn(5, 19)
+    q = net(x)
+    assert q.shape == (5, 2)
+    h = net.net(x)
+    a = net.advantage(h)
+    assert torch.allclose(q.mean(dim=1, keepdim=True), net.value(h), atol=1e-6)
+    assert torch.allclose(q[:, 1] - q[:, 0], a[:, 1] - a[:, 0], atol=1e-6)
+    assert [(m.in_features, m.out_features) for m in net.net if isinstance(m, nn.Linear)] == [(19, 128)]
 
 
 def test_epsilon_schedule() -> None:
@@ -62,9 +118,12 @@ def test_epsilon_schedule() -> None:
     assert cfg.epsilon(10_000) == pytest.approx(0.02)
 
 
-@pytest.mark.parametrize("double", [False, True])
-def test_short_training_run_writes_logs_and_checkpoints(tmp_path, double: bool) -> None:
-    cfg = DQNConfig(double=double, total_steps=3_000, learning_starts=500, batch_size=32,
+@pytest.mark.parametrize(
+    "double,n_step,dueling,expected_name",
+    [(False, 1, False, "dqn"), (True, 1, False, "ddqn"), (True, 5, True, "ddqn_n5_dueling")],
+)
+def test_short_training_run_writes_logs_and_checkpoints(tmp_path, double, n_step, dueling, expected_name) -> None:
+    cfg = DQNConfig(double=double, n_step=n_step, dueling=dueling, total_steps=3_000, learning_starts=500, batch_size=32,
                     buffer_size=2_000, target_update_interval=500, eps_decay_steps=1_000,
                     eval_interval=1_500, val_episodes=2, log_every_episodes=10**9)
     result = train(cfg, tmp_path, verbose=False)
@@ -74,7 +133,7 @@ def test_short_training_run_writes_logs_and_checkpoints(tmp_path, double: bool) 
 
     rows = list(csv.DictReader((tmp_path / "train_episodes.csv").open()))
     assert rows and set(rows[0]) == {"episode", "step", "seed", "return", "score", "length", "coins",
-                                     "epsilon", "loss"}
+                                     "epsilon", "loss", "death_cause"}
     assert float(rows[0]["epsilon"]) > float(rows[-1]["epsilon"])
     assert any(r["loss"] != "nan" for r in rows)
     evals = list(csv.DictReader((tmp_path / "eval_log.csv").open()))
@@ -82,5 +141,13 @@ def test_short_training_run_writes_logs_and_checkpoints(tmp_path, double: bool) 
     assert result.best_step in (1_500, 3_000)
 
     agent = DQNAgent.load(tmp_path / "best_model.pt")
-    assert agent.name == ("ddqn" if double else "dqn")
+    assert agent.name == expected_name == cfg.algo
     assert agent.act(np.zeros(19, np.float32)) in (0, 1)
+
+
+def test_variant_labels_match_algo_names() -> None:
+    from dtts_rl.dqn import algo_name, variant_label
+
+    assert variant_label(algo_name(False)) == "DQN"
+    assert variant_label(algo_name(True)) == "Double DQN"
+    assert variant_label(algo_name(True, 5, True)) == "Double DQN + n-step (n = 5) + dueling"
