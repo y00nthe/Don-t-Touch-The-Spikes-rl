@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import csv
 import json
 
 import numpy as np
@@ -127,16 +126,9 @@ def test_short_training_run_writes_logs_and_checkpoints(tmp_path, double, n_step
                     buffer_size=2_000, target_update_interval=500, eps_decay_steps=1_000,
                     eval_interval=1_500, val_episodes=2, log_every_episodes=10**9)
     result = train(cfg, tmp_path, verbose=False)
-    for name in ("config.json", "train_episodes.csv", "eval_log.csv", "best_model.pt", "final_model.pt"):
-        assert (tmp_path / name).exists(), name
-    assert json.loads((tmp_path / "config.json").read_text())["double"] is double
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["best_model.pt", "eval_log.json"]
 
-    rows = list(csv.DictReader((tmp_path / "train_episodes.csv").open()))
-    assert rows and set(rows[0]) == {"episode", "step", "seed", "return", "score", "length", "coins",
-                                     "epsilon", "loss", "death_cause"}
-    assert float(rows[0]["epsilon"]) > float(rows[-1]["epsilon"])
-    assert any(r["loss"] != "nan" for r in rows)
-    evals = list(csv.DictReader((tmp_path / "eval_log.csv").open()))
+    evals = json.loads((tmp_path / "eval_log.json").read_text(encoding="utf-8"))
     assert [int(e["step"]) for e in evals] == [1_500, 3_000]
     assert result.best_step in (1_500, 3_000)
 
@@ -151,3 +143,45 @@ def test_variant_labels_match_algo_names() -> None:
     assert variant_label(algo_name(False)) == "DQN"
     assert variant_label(algo_name(True)) == "Double DQN"
     assert variant_label(algo_name(True, 5, True)) == "Double DQN + n-step (n = 5) + dueling"
+    assert variant_label(algo_name(True, 5, True, True)) == "Double DQN + n-step (n = 5) + dueling + względne kolce"
+
+
+def test_relative_obs_centres_spikes_on_bird() -> None:
+    from dtts_rl.config import BIRD_SIZE, SPIKE_HEIGHT, SPIKE_SLOTS, WALL_MARGIN
+    from dtts_rl.env import IDX_Y, SLOTS, Y_SCALE, relative_obs
+
+    obs = np.zeros(19, np.float32)
+    obs[SLOTS.start + 3] = 1.0
+    obs[IDX_Y] = (WALL_MARGIN + 3 * SPIKE_HEIGHT + SPIKE_HEIGHT / 2 - BIRD_SIZE / 2) / Y_SCALE
+    rel = relative_obs(obs)
+    half = SPIKE_SLOTS // 2
+    assert rel[SLOTS.start + half] == 1.0
+    assert list(rel[SLOTS][: half - 3]) == [1.0] * (half - 3)
+    assert rel[SLOTS].sum() == half - 3 + 1
+    assert np.array_equal(rel[: SLOTS.start], obs[: SLOTS.start])
+
+
+def test_prioritized_buffer_samples_in_proportion_to_priority() -> None:
+    from dtts_rl.dqn import PrioritizedReplayBuffer
+
+    buf = PrioritizedReplayBuffer(8, alpha=1.0, obs_dim=2, seed=0)
+    for i in range(5):
+        buf.add(np.full(2, i, np.float32), 0, float(i), np.zeros(2, np.float32), False, 0.99)
+    buf.update(np.arange(5), np.array([1.0, 1.0, 1.0, 1.0, 96.0]))
+    assert buf.tree[1] == pytest.approx(100.0, rel=1e-6)
+    counts = np.zeros(5)
+    for _ in range(200):
+        *_, idx, w = buf.sample(10, torch.device("cpu"))
+        np.add.at(counts, idx, 1)
+        assert float(w.max()) == pytest.approx(1.0)
+    assert counts.sum() == 2000
+    assert counts[4] / 2000 == pytest.approx(0.96, abs=0.02)
+
+
+def test_action_repeat_agent_decides_every_k_frames() -> None:
+    agent = DQNAgent(QNetwork(), action_repeat=4)
+    agent.greedy = lambda obs: 1
+    agent.reset()
+    assert [agent.act(np.zeros(19, np.float32)) for _ in range(9)] == [1, 0, 0, 0, 1, 0, 0, 0, 1]
+    agent.reset()
+    assert agent.act(np.zeros(19, np.float32)) == 1

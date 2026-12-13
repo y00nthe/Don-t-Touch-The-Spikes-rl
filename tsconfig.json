@@ -10,8 +10,7 @@
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "noEmit": true,
-    "types": ["vitest/globals"]
+    "noEmit": true
   },
-  "include": ["src", "tests"]
+  "include": ["src"]
 }

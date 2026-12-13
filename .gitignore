@@ -1,6 +1,7 @@
 node_modules/
 dist/
 *.log
+*.err
 .vscode/
 .idea/
 .DS_Store

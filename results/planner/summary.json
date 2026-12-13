@@ -1,0 +1,2049 @@
+{
+  "level": 2,
+  "max_episode_steps": 10000,
+  "test_seeds": [
+    20000,
+    20199
+  ],
+  "test": {
+    "episodes": 200,
+    "return": {
+      "mean": 1033.050000000144,
+      "std": 28.37646239560662,
+      "median": 1030.0000000001519,
+      "min": 1000.0000000001588,
+      "max": 1150.0000000000641
+    },
+    "length": {
+      "mean": 10000.0,
+      "std": 0.0,
+      "median": 10000.0,
+      "min": 10000.0,
+      "max": 10000.0
+    },
+    "score": {
+      "mean": 87.0,
+      "std": 0.0,
+      "median": 87.0,
+      "min": 87.0,
+      "max": 87.0
+    },
+    "coins": {
+      "mean": 3.305,
+      "std": 2.8376462395627335,
+      "median": 3.0,
+      "min": 0.0,
+      "max": 15.0
+    },
+    "jump_rate": 0.061867,
+    "success_rate": 1.0,
+    "death_causes": {
+      "side_spike": 0,
+      "ceiling": 0,
+      "floor": 0
+    },
+    "wall_time_s": 1040.8
+  },
+  "test_episodes": [
+    {
+      "seed": 20000,
+      "ret": 1050.0000000001314,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 611,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20001,
+      "ret": 1060.0000000001207,
+      "length": 10000,
+      "score": 87,
+      "coins": 6,
+      "jumps": 627,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20002,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 668,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20003,
+      "ret": 1020.0000000001631,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 650,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20004,
+      "ret": 1030.0000000001576,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 668,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20005,
+      "ret": 1010.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 580,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20006,
+      "ret": 1040.0000000001505,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 610,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20007,
+      "ret": 1020.0000000001638,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 575,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20008,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 530,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20009,
+      "ret": 1020.0000000001617,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 596,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20010,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 550,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20011,
+      "ret": 1040.0000000001405,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 633,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20012,
+      "ret": 1090.0000000000837,
+      "length": 10000,
+      "score": 87,
+      "coins": 9,
+      "jumps": 618,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20013,
+      "ret": 1030.0000000001548,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 583,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20014,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 676,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20015,
+      "ret": 1120.0000000000696,
+      "length": 10000,
+      "score": 87,
+      "coins": 12,
+      "jumps": 623,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20016,
+      "ret": 1040.0000000001405,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 643,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20017,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 699,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20018,
+      "ret": 1050.0000000001314,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 687,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20019,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 676,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20020,
+      "ret": 1020.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 632,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20021,
+      "ret": 1060.000000000123,
+      "length": 10000,
+      "score": 87,
+      "coins": 6,
+      "jumps": 651,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20022,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 603,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20023,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 633,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20024,
+      "ret": 1040.0000000001457,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 655,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20025,
+      "ret": 1010.0000000001617,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 557,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20026,
+      "ret": 1020.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 626,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20027,
+      "ret": 1010.0000000001611,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 620,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20028,
+      "ret": 1030.0000000001573,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 598,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20029,
+      "ret": 1020.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 511,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20030,
+      "ret": 1010.000000000161,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 682,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20031,
+      "ret": 1030.0000000001548,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 523,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20032,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 620,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20033,
+      "ret": 1010.000000000161,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 595,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20034,
+      "ret": 1020.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 628,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20035,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 591,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20036,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 622,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20037,
+      "ret": 1080.000000000095,
+      "length": 10000,
+      "score": 87,
+      "coins": 8,
+      "jumps": 554,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20038,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 543,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20039,
+      "ret": 1010.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 623,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20040,
+      "ret": 1020.0000000001617,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 594,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20041,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 690,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20042,
+      "ret": 1090.0000000000866,
+      "length": 10000,
+      "score": 87,
+      "coins": 9,
+      "jumps": 672,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20043,
+      "ret": 1020.0000000001617,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 650,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20044,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 578,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20045,
+      "ret": 1050.0000000001337,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 757,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20046,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 680,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20047,
+      "ret": 1070.0000000001207,
+      "length": 10000,
+      "score": 87,
+      "coins": 7,
+      "jumps": 634,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20048,
+      "ret": 1030.0000000001592,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 591,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20049,
+      "ret": 1050.0000000001378,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 627,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20050,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 654,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20051,
+      "ret": 1150.0000000000641,
+      "length": 10000,
+      "score": 87,
+      "coins": 15,
+      "jumps": 708,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20052,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 704,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20053,
+      "ret": 1010.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 590,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20054,
+      "ret": 1020.0000000001633,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 560,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20055,
+      "ret": 1040.0000000001405,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 582,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20056,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 617,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20057,
+      "ret": 1090.0000000000896,
+      "length": 10000,
+      "score": 87,
+      "coins": 9,
+      "jumps": 582,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20058,
+      "ret": 1070.0000000001178,
+      "length": 10000,
+      "score": 87,
+      "coins": 7,
+      "jumps": 563,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20059,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 613,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20060,
+      "ret": 1060.00000000012,
+      "length": 10000,
+      "score": 87,
+      "coins": 6,
+      "jumps": 618,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20061,
+      "ret": 1050.000000000132,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 659,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20062,
+      "ret": 1010.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 614,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20063,
+      "ret": 1010.0000000001617,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 598,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20064,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 633,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20065,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 624,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20066,
+      "ret": 1040.0000000001492,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 677,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20067,
+      "ret": 1060.0000000001178,
+      "length": 10000,
+      "score": 87,
+      "coins": 6,
+      "jumps": 648,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20068,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 650,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20069,
+      "ret": 1060.0000000001178,
+      "length": 10000,
+      "score": 87,
+      "coins": 6,
+      "jumps": 561,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20070,
+      "ret": 1060.0000000001291,
+      "length": 10000,
+      "score": 87,
+      "coins": 6,
+      "jumps": 630,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20071,
+      "ret": 1040.0000000001405,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 664,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20072,
+      "ret": 1020.0000000001611,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 624,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20073,
+      "ret": 1050.0000000001291,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 647,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20074,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 614,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20075,
+      "ret": 1040.0000000001485,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 653,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20076,
+      "ret": 1040.0000000001405,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 622,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20077,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 576,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20078,
+      "ret": 1010.0000000001611,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 620,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20079,
+      "ret": 1020.0000000001617,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 604,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20080,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 666,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20081,
+      "ret": 1080.0000000001166,
+      "length": 10000,
+      "score": 87,
+      "coins": 8,
+      "jumps": 661,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20082,
+      "ret": 1050.0000000001373,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 658,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20083,
+      "ret": 1070.0000000001064,
+      "length": 10000,
+      "score": 87,
+      "coins": 7,
+      "jumps": 669,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20084,
+      "ret": 1080.0000000001194,
+      "length": 10000,
+      "score": 87,
+      "coins": 8,
+      "jumps": 602,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20085,
+      "ret": 1020.0000000001617,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 662,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20086,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 565,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20087,
+      "ret": 1030.0000000001562,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 596,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20088,
+      "ret": 1040.0000000001492,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 644,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20089,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 556,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20090,
+      "ret": 1030.0000000001542,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 588,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20091,
+      "ret": 1020.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 597,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20092,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 579,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20093,
+      "ret": 1050.0000000001373,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 632,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20094,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 526,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20095,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 642,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20096,
+      "ret": 1050.0000000001412,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 638,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20097,
+      "ret": 1010.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 680,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20098,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 569,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20099,
+      "ret": 1010.0000000001611,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 533,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20100,
+      "ret": 1040.0000000001405,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 599,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20101,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 619,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20102,
+      "ret": 1060.00000000012,
+      "length": 10000,
+      "score": 87,
+      "coins": 6,
+      "jumps": 575,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20103,
+      "ret": 1070.0000000001178,
+      "length": 10000,
+      "score": 87,
+      "coins": 7,
+      "jumps": 573,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20104,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 558,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20105,
+      "ret": 1080.0000000001087,
+      "length": 10000,
+      "score": 87,
+      "coins": 8,
+      "jumps": 628,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20106,
+      "ret": 1090.000000000103,
+      "length": 10000,
+      "score": 87,
+      "coins": 9,
+      "jumps": 685,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20107,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 529,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20108,
+      "ret": 1030.0000000001571,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 605,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20109,
+      "ret": 1110.0000000000723,
+      "length": 10000,
+      "score": 87,
+      "coins": 11,
+      "jumps": 699,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20110,
+      "ret": 1010.0000000001617,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 642,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20111,
+      "ret": 1030.0000000001542,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 640,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20112,
+      "ret": 1040.0000000001446,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 572,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20113,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 603,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20114,
+      "ret": 1030.0000000001542,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 626,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20115,
+      "ret": 1070.000000000115,
+      "length": 10000,
+      "score": 87,
+      "coins": 7,
+      "jumps": 658,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20116,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 563,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20117,
+      "ret": 1020.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 576,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20118,
+      "ret": 1070.0000000001064,
+      "length": 10000,
+      "score": 87,
+      "coins": 7,
+      "jumps": 640,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20119,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 606,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20120,
+      "ret": 1040.0000000001462,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 652,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20121,
+      "ret": 1010.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 599,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20122,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 757,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20123,
+      "ret": 1050.000000000132,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 697,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20124,
+      "ret": 1010.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 611,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20125,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 689,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20126,
+      "ret": 1050.0000000001394,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 625,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20127,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 601,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20128,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 676,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20129,
+      "ret": 1070.000000000111,
+      "length": 10000,
+      "score": 87,
+      "coins": 7,
+      "jumps": 585,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20130,
+      "ret": 1050.000000000132,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 595,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20131,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 602,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20132,
+      "ret": 1020.0000000001639,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 562,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20133,
+      "ret": 1040.0000000001405,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 503,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20134,
+      "ret": 1010.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 583,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20135,
+      "ret": 1120.0000000000803,
+      "length": 10000,
+      "score": 87,
+      "coins": 12,
+      "jumps": 669,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20136,
+      "ret": 1020.000000000161,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 606,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20137,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 627,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20138,
+      "ret": 1020.0000000001638,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 680,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20139,
+      "ret": 1080.000000000115,
+      "length": 10000,
+      "score": 87,
+      "coins": 8,
+      "jumps": 693,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20140,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 551,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20141,
+      "ret": 1050.0000000001314,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 586,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20142,
+      "ret": 1070.000000000112,
+      "length": 10000,
+      "score": 87,
+      "coins": 7,
+      "jumps": 590,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20143,
+      "ret": 1010.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 701,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20144,
+      "ret": 1070.0000000001178,
+      "length": 10000,
+      "score": 87,
+      "coins": 7,
+      "jumps": 662,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20145,
+      "ret": 1040.0000000001462,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 653,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20146,
+      "ret": 1070.0000000001064,
+      "length": 10000,
+      "score": 87,
+      "coins": 7,
+      "jumps": 586,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20147,
+      "ret": 1020.0000000001617,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 629,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20148,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 616,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20149,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 705,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20150,
+      "ret": 1050.000000000132,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 520,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20151,
+      "ret": 1010.0000000001617,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 732,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20152,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 566,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20153,
+      "ret": 1080.0000000000973,
+      "length": 10000,
+      "score": 87,
+      "coins": 8,
+      "jumps": 629,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20154,
+      "ret": 1040.0000000001405,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 610,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20155,
+      "ret": 1070.0000000001064,
+      "length": 10000,
+      "score": 87,
+      "coins": 7,
+      "jumps": 582,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20156,
+      "ret": 1020.0000000001611,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 601,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20157,
+      "ret": 1060.0000000001178,
+      "length": 10000,
+      "score": 87,
+      "coins": 6,
+      "jumps": 702,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20158,
+      "ret": 1020.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 683,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20159,
+      "ret": 1020.0000000001611,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 640,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20160,
+      "ret": 1050.0000000001294,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 539,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20161,
+      "ret": 1040.0000000001405,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 659,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20162,
+      "ret": 1030.0000000001542,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 562,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20163,
+      "ret": 1030.0000000001548,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 552,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20164,
+      "ret": 1060.0000000001178,
+      "length": 10000,
+      "score": 87,
+      "coins": 6,
+      "jumps": 564,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20165,
+      "ret": 1030.0000000001542,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 657,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20166,
+      "ret": 1110.0000000000653,
+      "length": 10000,
+      "score": 87,
+      "coins": 11,
+      "jumps": 676,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20167,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 645,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20168,
+      "ret": 1030.0000000001592,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 608,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20169,
+      "ret": 1020.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 574,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20170,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 604,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20171,
+      "ret": 1030.0000000001576,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 677,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20172,
+      "ret": 1010.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 689,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20173,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 575,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20174,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 651,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20175,
+      "ret": 1040.0000000001435,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 589,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20176,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 609,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20177,
+      "ret": 1040.0000000001505,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 680,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20178,
+      "ret": 1060.0000000001178,
+      "length": 10000,
+      "score": 87,
+      "coins": 6,
+      "jumps": 606,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20179,
+      "ret": 1050.0000000001291,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 686,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20180,
+      "ret": 1090.000000000091,
+      "length": 10000,
+      "score": 87,
+      "coins": 9,
+      "jumps": 686,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20181,
+      "ret": 1010.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 560,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20182,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 549,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20183,
+      "ret": 1040.0000000001485,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 555,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20184,
+      "ret": 1040.0000000001405,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 557,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20185,
+      "ret": 1010.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 516,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20186,
+      "ret": 1050.0000000001344,
+      "length": 10000,
+      "score": 87,
+      "coins": 5,
+      "jumps": 616,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20187,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 545,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20188,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 590,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20189,
+      "ret": 1060.00000000012,
+      "length": 10000,
+      "score": 87,
+      "coins": 6,
+      "jumps": 581,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20190,
+      "ret": 1040.0000000001432,
+      "length": 10000,
+      "score": 87,
+      "coins": 4,
+      "jumps": 500,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20191,
+      "ret": 1030.0000000001519,
+      "length": 10000,
+      "score": 87,
+      "coins": 3,
+      "jumps": 656,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20192,
+      "ret": 1010.000000000161,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 660,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20193,
+      "ret": 1070.0000000001178,
+      "length": 10000,
+      "score": 87,
+      "coins": 7,
+      "jumps": 673,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20194,
+      "ret": 1000.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 0,
+      "jumps": 621,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20195,
+      "ret": 1070.0000000001087,
+      "length": 10000,
+      "score": 87,
+      "coins": 7,
+      "jumps": 627,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20196,
+      "ret": 1020.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 585,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20197,
+      "ret": 1020.0000000001617,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 610,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20198,
+      "ret": 1010.0000000001617,
+      "length": 10000,
+      "score": 87,
+      "coins": 1,
+      "jumps": 602,
+      "truncated": true,
+      "death_cause": ""
+    },
+    {
+      "seed": 20199,
+      "ret": 1020.0000000001588,
+      "length": 10000,
+      "score": 87,
+      "coins": 2,
+      "jumps": 676,
+      "truncated": true,
+      "death_cause": ""
+    }
+  ]
+}

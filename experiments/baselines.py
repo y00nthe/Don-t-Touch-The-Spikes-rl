@@ -2,8 +2,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-import csv
-import json
 import platform
 import time
 from pathlib import Path
@@ -13,19 +11,12 @@ import numpy as np
 
 from dtts_rl.agents import HeuristicAgent, RandomAgent
 from dtts_rl.env import MAX_EPISODE_STEPS
-from dtts_rl.evaluation import death_causes_cell, evaluate, summarize, to_rows
+from dtts_rl.evaluation import death_causes_cell, evaluate, summarize, to_rows, write_json
 from dtts_rl.seeds import TEST_SEEDS, TUNE_SEEDS
 
 ROOT = Path(__file__).resolve().parents[1]
 LEVEL = 2
 P_GRID = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.10, 0.12, 0.15, 0.20, 0.30]
-
-
-def write_csv(path: Path, rows: list[dict]) -> None:
-    with path.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def fmt(s: dict, key: str, digits: int = 1) -> str:
@@ -50,32 +41,14 @@ def main() -> None:
     best_p = best["p"]
     print(f"[tuning] najlepsze p = {best_p}")
 
-    write_csv(
-        out / "random_tuning.csv",
-        [
-            {
-                "p": r["p"],
-                "return_mean": r["return"]["mean"],
-                "return_std": r["return"]["std"],
-                "score_mean": r["score"]["mean"],
-                "score_std": r["score"]["std"],
-                "length_mean": r["length"]["mean"],
-                "coins_mean": r["coins"]["mean"],
-                "deaths_side_spike": r["death_causes"]["side_spike"],
-                "deaths_ceiling": r["death_causes"]["ceiling"],
-                "deaths_floor": r["death_causes"]["floor"],
-            }
-            for r in tuning
-        ],
-    )
-
     results = {}
+    test_episodes = {}
     for name, agent in (("random", RandomAgent(best_p)), ("heuristic", HeuristicAgent(LEVEL))):
         t0 = time.perf_counter()
         episodes = evaluate(agent, TEST_SEEDS, level=LEVEL)
         results[name] = summarize(episodes)
         results[name]["wall_time_s"] = round(time.perf_counter() - t0, 1)
-        write_csv(out / f"test_episodes_{name}.csv", to_rows(episodes))
+        test_episodes[name] = to_rows(episodes)
         s = results[name]
         print(
             f"[test] {name:9s} zwrot {fmt(s, 'return')}  wynik {fmt(s, 'score', 2)}  "
@@ -99,13 +72,14 @@ def main() -> None:
         "random_best_p": best_p,
         "random_tuning": tuning,
         "test": results,
+        "test_episodes": test_episodes,
         "software": {
             "python": platform.python_version(),
             "numpy": np.__version__,
             "gymnasium": gymnasium.__version__,
         },
     }
-    (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    write_json(out / "summary.json", summary)
 
     lines = [
         "# Agenci bazowi — wyniki na seedach testowych",
@@ -135,7 +109,7 @@ def main() -> None:
     for r in tuning:
         mark = " **(wybrane)**" if r["p"] == best_p else ""
         lines.append(f"| {r['p']:.2f}{mark} | {fmt(r, 'return')} | {fmt(r, 'score', 2)} | {fmt(r, 'length')} |")
-    (out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
     print(f"-> {out}")
 
 

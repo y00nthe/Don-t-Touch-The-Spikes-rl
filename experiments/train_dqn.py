@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import argparse
-import sys
-import csv
 import json
+import sys
 import time
 from dataclasses import asdict
 from pathlib import Path
@@ -11,7 +10,7 @@ from pathlib import Path
 import torch
 
 from dtts_rl.dqn import DQNAgent, DQNConfig, train, variant_label
-from dtts_rl.evaluation import death_causes_cell, evaluate, summarize, to_rows
+from dtts_rl.evaluation import death_causes_cell, evaluate, summarize
 from dtts_rl.seeds import TEST_SEEDS, VALIDATION_SEEDS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,14 +27,20 @@ def main() -> None:
     p.add_argument("--double", action="store_true", help="Double DQN")
     p.add_argument("--n-step", type=int, default=defaults.n_step)
     p.add_argument("--dueling", action="store_true")
+    p.add_argument("--prioritized", action="store_true")
+    p.add_argument("--relative-spikes", action="store_true")
+    p.add_argument("--action-repeat", type=int, default=defaults.action_repeat)
+    p.add_argument("--coin-reward", type=float, default=defaults.coin_reward)
     p.add_argument("--total-steps", type=int, default=defaults.total_steps)
     p.add_argument("--seed", type=int, default=defaults.seed)
     p.add_argument("--lr", type=float, default=defaults.lr)
     p.add_argument("--eps-decay-steps", type=int, default=defaults.eps_decay_steps)
+    p.add_argument("--eps-start", type=float, default=defaults.eps_start)
     p.add_argument("--explore-jump-prob", type=float, default=defaults.explore_jump_prob)
     p.add_argument("--eval-interval", type=int, default=defaults.eval_interval)
     p.add_argument("--learning-starts", type=int, default=defaults.learning_starts)
     p.add_argument("--gamma", type=float, default=defaults.gamma)
+    p.add_argument("--hidden", type=int, nargs="+", default=list(defaults.hidden))
     p.add_argument("--train-freq", type=int, default=defaults.train_freq)
     p.add_argument("--target-update-interval", type=int, default=defaults.target_update_interval)
     p.add_argument("--batch-size", type=int, default=defaults.batch_size)
@@ -52,23 +57,30 @@ def main() -> None:
     torch.set_num_threads(args.threads)
     if args.eval_only is not None:
         run_dir = args.eval_only
-        cfg = DQNConfig(**json.loads((run_dir / "config.json").read_text(encoding="utf-8")))
-        training = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))["training"]
+        summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+        cfg = DQNConfig(**summary["config"])
+        training = summary["training"]
         test_and_report(cfg, run_dir, training, args.test_episodes)
         return
     cfg = DQNConfig(
         double=args.double,
         n_step=args.n_step,
         dueling=args.dueling,
+        prioritized=args.prioritized,
+        relative_spikes=args.relative_spikes,
+        action_repeat=args.action_repeat,
+        coin_reward=args.coin_reward,
         total_steps=args.total_steps,
         seed=args.seed,
         lr=args.lr,
         eps_decay_steps=args.eps_decay_steps,
+        eps_start=args.eps_start,
         explore_jump_prob=args.explore_jump_prob,
         eval_interval=args.eval_interval,
         learning_starts=args.learning_starts,
         device=args.device,
         gamma=args.gamma,
+        hidden=tuple(args.hidden),
         train_freq=args.train_freq,
         target_update_interval=args.target_update_interval,
         batch_size=args.batch_size,
@@ -97,11 +109,6 @@ def test_and_report(cfg: DQNConfig, run_dir: Path, training: dict, test_episodes
     episodes = evaluate(agent, test_seeds, level=cfg.level)
     test = summarize(episodes)
     test["wall_time_s"] = round(time.perf_counter() - t0, 1)
-    rows = to_rows(episodes)
-    with (run_dir / "test_episodes.csv").open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
 
     summary = {
         "algo": cfg.algo,
@@ -133,7 +140,6 @@ def test_and_report(cfg: DQNConfig, run_dir: Path, training: dict, test_episodes
     for name, s in rows_md:
         lines.append(f"| {name} | {fmt(s, 'return')} | {fmt(s, 'score', 2)} | {s['score']['median']:.0f} | "
                      f"{fmt(s, 'coins', 2)} | {fmt(s, 'length')} | {100 * s['success_rate']:.1f}% | {death_causes_cell(s)} |")
-    (run_dir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 

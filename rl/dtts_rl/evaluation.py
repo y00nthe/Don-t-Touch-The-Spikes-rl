@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 from dataclasses import asdict, dataclass
+from pathlib import Path
 from typing import Iterable, Protocol
 
 import numpy as np
@@ -84,6 +86,16 @@ def summarize(results: list[EpisodeResult]) -> dict:
 
 def to_rows(results: list[EpisodeResult]) -> list[dict]:
     return [asdict(r) for r in results]
+
+
+def write_json(path: str | Path, obj) -> None:
+    Path(path).write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def eval_row(step: int, episodes: int, s: dict, best: bool) -> dict:
+    return {"step": step, "episodes": episodes, "return_mean": s["return"]["mean"], "return_std": s["return"]["std"],
+            "score_mean": s["score"]["mean"], "length_mean": s["length"]["mean"], "coins_mean": s["coins"]["mean"],
+            "success_rate": s["success_rate"], "best": int(best)}
 
 
 def death_causes_cell(summary: dict) -> str:

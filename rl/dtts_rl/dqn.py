@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import csv
-import json
 import math
 import time
 from collections import deque
@@ -14,8 +12,8 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from .env import OBS_DIM, DTTSEnv
-from .evaluation import evaluate, summarize
+from .env import OBS_DIM, REWARD_ALIVE, REWARD_COIN, REWARD_DEATH, DTTSEnv, relative_obs
+from .evaluation import eval_row, evaluate, summarize, write_json
 from .seeds import TRAIN_SEED_OFFSET, VALIDATION_SEEDS
 
 
@@ -24,6 +22,12 @@ class DQNConfig:
     double: bool = False
     n_step: int = 1
     dueling: bool = False
+    relative_spikes: bool = False
+    action_repeat: int = 1
+    prioritized: bool = False
+    per_alpha: float = 0.6
+    per_beta_start: float = 0.4
+    coin_reward: float = REWARD_COIN
     total_steps: int = 1_000_000
     hidden: tuple[int, ...] = (128, 128)
     gamma: float = 0.99
@@ -53,26 +57,44 @@ class DQNConfig:
 
     @property
     def algo(self) -> str:
-        return algo_name(self.double, self.n_step, self.dueling)
+        return algo_name(self.double, self.n_step, self.dueling, self.relative_spikes, self.coin_reward,
+                         self.prioritized, self.action_repeat)
 
 
 def variant_label(algo: str) -> str:
     parts = algo.split("_")
-    label = "Double DQN" if parts[0] == "ddqn" else "DQN"
+    label = {"ddqn": "Double DQN", "ppo": "PPO"}.get(parts[0], "DQN")
     for part in parts[1:]:
         if part.startswith("n") and part[1:].isdigit():
             label += f" + n-step (n = {part[1:]})"
         elif part == "dueling":
             label += " + dueling"
+        elif part == "per":
+            label += " + prioritized replay"
+        elif part == "rel":
+            label += " + względne kolce"
+        elif part.startswith("r") and part[1:].isdigit():
+            label += f" + powtarzanie akcji (k = {part[1:]})"
+        elif part.startswith("c") and part[1:].isdigit():
+            label += f" + nagroda za monetę {part[1:]}"
     return label
 
 
-def algo_name(double: bool, n_step: int = 1, dueling: bool = False) -> str:
+def algo_name(double: bool, n_step: int = 1, dueling: bool = False, relative_spikes: bool = False,
+              coin_reward: float = REWARD_COIN, prioritized: bool = False, action_repeat: int = 1) -> str:
     name = "ddqn" if double else "dqn"
     if n_step > 1:
         name += f"_n{n_step}"
     if dueling:
         name += "_dueling"
+    if prioritized:
+        name += "_per"
+    if relative_spikes:
+        name += "_rel"
+    if action_repeat > 1:
+        name += f"_r{action_repeat}"
+    if coin_reward != REWARD_COIN:
+        name += f"_c{coin_reward:g}"
     return name
 
 
@@ -147,6 +169,55 @@ class ReplayBuffer:
                 to(self.discounts))
 
 
+class PrioritizedReplayBuffer(ReplayBuffer):
+    def __init__(self, capacity: int, alpha: float, obs_dim: int = OBS_DIM, seed: int | None = None) -> None:
+        super().__init__(capacity, obs_dim, seed)
+        self.alpha = alpha
+        self.leaves = 1 << (capacity - 1).bit_length()
+        self.tree = np.zeros(2 * self.leaves, dtype=np.float64)
+        self.max_priority = 1.0
+
+    def _set(self, idx: np.ndarray, values: np.ndarray) -> None:
+        pos = np.asarray(idx) + self.leaves
+        self.tree[pos] = values
+        pos = np.unique(pos // 2)
+        while pos[0] >= 1:
+            self.tree[pos] = self.tree[2 * pos] + self.tree[2 * pos + 1]
+            if pos[0] == 1:
+                break
+            pos = np.unique(pos // 2)
+
+    def add(self, obs, action: int, reward: float, next_obs, terminated: bool, discount: float) -> None:
+        i = self.pos
+        super().add(obs, action, reward, next_obs, terminated, discount)
+        self._set(np.array([i]), np.array([self.max_priority ** self.alpha]))
+
+    def sample(self, batch_size: int, device: torch.device, beta: float = 1.0) -> tuple[torch.Tensor, ...]:
+        total = self.tree[1]
+        targets = (np.arange(batch_size) + self.rng.random(batch_size)) * total / batch_size
+        pos = np.ones(batch_size, dtype=np.int64)
+        while pos[0] < self.leaves:
+            left = 2 * pos
+            right = targets > self.tree[left]
+            targets = np.where(right, targets - self.tree[left], targets)
+            pos = np.where(right, left + 1, left)
+        idx = np.minimum(pos - self.leaves, self.size - 1)
+        probs = np.maximum(self.tree[idx + self.leaves], 1e-12) / total
+        weights = (self.size * probs) ** (-beta)
+        weights /= weights.max()
+
+        def to(a: np.ndarray) -> torch.Tensor:
+            return torch.as_tensor(a[idx], device=device)
+
+        return (to(self.obs), to(self.actions), to(self.rewards), to(self.next_obs), to(self.dones),
+                to(self.discounts), idx, torch.as_tensor(weights, dtype=torch.float32, device=device))
+
+    def update(self, idx: np.ndarray, errors: np.ndarray) -> None:
+        priorities = np.abs(errors) + 1e-6
+        self.max_priority = max(self.max_priority, float(priorities.max()))
+        self._set(idx, priorities ** self.alpha)
+
+
 class NStepAccumulator:
     def __init__(self, n: int, gamma: float) -> None:
         if n < 1:
@@ -194,26 +265,48 @@ def td_targets(
 
 
 class DQNAgent:
-    def __init__(self, network: QNetwork, name: str = "dqn", device: str = "cpu") -> None:
+    def __init__(self, network: QNetwork, name: str = "dqn", device: str = "cpu",
+                 relative_spikes: bool = False, action_repeat: int = 1) -> None:
         self.q = network.to(device).eval()
         self.name = name
         self.device = torch.device(device)
+        self.relative_spikes = relative_spikes
+        self.action_repeat = action_repeat
+        self.frame = 0
+
+    def prep(self, obs: np.ndarray) -> np.ndarray:
+        if self.relative_spikes:
+            obs = relative_obs(obs)
+        return obs
 
     @classmethod
     def load(cls, path: str | Path, device: str = "cpu") -> "DQNAgent":
         ckpt = torch.load(path, map_location=device, weights_only=False)
         cfg = ckpt["config"]
-        net = QNetwork(hidden=cfg["hidden"], dueling=cfg["dueling"])
+        rel = cfg.get("relative_spikes", False)
+        repeat = cfg.get("action_repeat", 1)
+        net = QNetwork(obs_dim=OBS_DIM, hidden=cfg["hidden"], dueling=cfg["dueling"])
         net.load_state_dict(ckpt["state_dict"])
-        return cls(net, name=algo_name(cfg["double"], cfg["n_step"], cfg["dueling"]), device=device)
+        name = algo_name(cfg["double"], cfg["n_step"], cfg["dueling"], rel, cfg.get("coin_reward", REWARD_COIN),
+                         cfg.get("prioritized", False), repeat)
+        return cls(net, name=name, device=device, relative_spikes=rel, action_repeat=repeat)
 
     def reset(self, seed: int | None = None) -> None:
-        pass
+        self.frame = 0
+
+    def act(self, obs: np.ndarray) -> int:
+        decide = self.frame % self.action_repeat == 0
+        self.frame += 1
+        return self.greedy(obs) if decide else 0
 
     @torch.no_grad()
-    def act(self, obs: np.ndarray) -> int:
-        x = torch.as_tensor(obs, dtype=torch.float32, device=self.device).unsqueeze(0)
+    def greedy(self, obs: np.ndarray) -> int:
+        x = torch.as_tensor(self.prep(obs), dtype=torch.float32, device=self.device).unsqueeze(0)
         return int(self.q(x).argmax(dim=1).item())
+
+
+def training_reward(cfg: DQNConfig, terminated: bool, coin: bool) -> float:
+    return REWARD_DEATH if terminated else REWARD_ALIVE + cfg.coin_reward * coin
 
 
 @dataclass
@@ -232,83 +325,98 @@ def save_checkpoint(path: Path, net: QNetwork, cfg: DQNConfig, step: int, extra:
 def train(cfg: DQNConfig, out_dir: str | Path, verbose: bool = True) -> TrainResult:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "config.json").write_text(json.dumps(asdict(cfg), indent=2), encoding="utf-8")
 
     torch.manual_seed(cfg.seed)
     rng = np.random.default_rng(cfg.seed)
     device = torch.device(cfg.device)
 
-    online = QNetwork(hidden=cfg.hidden, dueling=cfg.dueling).to(device)
-    target = QNetwork(hidden=cfg.hidden, dueling=cfg.dueling).to(device)
+    dim = OBS_DIM
+    online = QNetwork(obs_dim=dim, hidden=cfg.hidden, dueling=cfg.dueling).to(device)
+    target = QNetwork(obs_dim=dim, hidden=cfg.hidden, dueling=cfg.dueling).to(device)
     target.load_state_dict(online.state_dict())
     target.eval()
     optimizer = torch.optim.Adam(online.parameters(), lr=cfg.lr)
-    buffer = ReplayBuffer(cfg.buffer_size, seed=cfg.seed)
+    if cfg.prioritized:
+        buffer = PrioritizedReplayBuffer(cfg.buffer_size, cfg.per_alpha, obs_dim=dim, seed=cfg.seed)
+    else:
+        buffer = ReplayBuffer(cfg.buffer_size, obs_dim=dim, seed=cfg.seed)
     nstep = NStepAccumulator(cfg.n_step, cfg.gamma)
-    greedy = DQNAgent(online, name=cfg.algo, device=cfg.device)
+    greedy = DQNAgent(online, name=cfg.algo, device=cfg.device, relative_spikes=cfg.relative_spikes,
+                      action_repeat=cfg.action_repeat)
+    prep = greedy.prep
     val_seeds = VALIDATION_SEEDS[: cfg.val_episodes]
 
-    ep_file = (out / "train_episodes.csv").open("w", newline="", encoding="utf-8")
-    ep_log = csv.writer(ep_file)
-    ep_log.writerow(["episode", "step", "seed", "return", "score", "length", "coins", "epsilon", "loss", "death_cause"])
-    ev_file = (out / "eval_log.csv").open("w", newline="", encoding="utf-8")
-    ev_log = csv.writer(ev_file)
-    ev_log.writerow(["step", "episodes", "return_mean", "return_std", "score_mean", "length_mean", "coins_mean",
-                     "success_rate", "best"])
+    eval_log: list[dict] = []
+
+    def learn_step(step: int) -> float:
+        online.train()
+        if cfg.prioritized:
+            beta = cfg.per_beta_start + (1.0 - cfg.per_beta_start) * step / cfg.total_steps
+            o, a, r, o2, d, disc, idx, w = buffer.sample(cfg.batch_size, device, beta)
+        else:
+            o, a, r, o2, d, disc = buffer.sample(cfg.batch_size, device)
+            idx, w = None, torch.ones(cfg.batch_size, device=device)
+        q = online(o).gather(1, a.unsqueeze(1)).squeeze(1)
+        y = td_targets(online, target, r, o2, d, disc, cfg.double)
+        loss = (w * F.huber_loss(q, y, delta=cfg.huber_delta, reduction="none")).mean()
+        if idx is not None:
+            buffer.update(idx, (q - y).detach().cpu().numpy())
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        nn.utils.clip_grad_norm_(online.parameters(), cfg.max_grad_norm)
+        optimizer.step()
+        return float(loss.item())
 
     env = DTTSEnv(level=cfg.level)
     episode = 0
     obs, _ = env.reset(seed=TRAIN_SEED_OFFSET + cfg.seed * 1_000_000 + episode)
-    ep_ret, ep_losses = 0.0, []
+    ep_ret = 0.0
+    frame, block_obs, block_action, block_reward = 0, obs, 0, 0.0
     best_val, best_step = -math.inf, 0
     recent: list[tuple[float, int]] = []
     t0 = time.perf_counter()
 
     for step in range(1, cfg.total_steps + 1):
         eps = cfg.epsilon(step)
-        if rng.random() < eps:
-            action = int(rng.random() < cfg.explore_jump_prob)
+        if frame == 0:
+            if rng.random() < eps:
+                action = int(rng.random() < cfg.explore_jump_prob)
+            else:
+                online.eval()
+                action = greedy.greedy(obs)
+            block_obs, block_action, block_reward = obs, action, 0.0
         else:
-            online.eval()
-            action = greedy.act(obs)
+            action = 0
 
         next_obs, reward, terminated, truncated, info = env.step(action)
-        for transition in nstep.push(obs, action, reward * cfg.reward_scale, next_obs, terminated, truncated):
-            buffer.add(*transition)
+        train_reward = training_reward(cfg, terminated, info["coin_collected"])
+        block_reward += train_reward
+        frame += 1
+        if terminated or truncated or frame == cfg.action_repeat:
+            for transition in nstep.push(prep(block_obs), block_action, block_reward * cfg.reward_scale,
+                                         prep(next_obs), terminated, truncated):
+                buffer.add(*transition)
+            frame = 0
         ep_ret += reward
         obs = next_obs
 
         if step >= cfg.learning_starts and len(buffer) > 0 and step % cfg.train_freq == 0:
-            online.train()
-            o, a, r, o2, d, disc = buffer.sample(cfg.batch_size, device)
-            q = online(o).gather(1, a.unsqueeze(1)).squeeze(1)
-            y = td_targets(online, target, r, o2, d, disc, cfg.double)
-            loss = F.huber_loss(q, y, delta=cfg.huber_delta)
-            optimizer.zero_grad(set_to_none=True)
-            loss.backward()
-            nn.utils.clip_grad_norm_(online.parameters(), cfg.max_grad_norm)
-            optimizer.step()
-            ep_losses.append(loss.item())
+            learn_step(step)
 
         if step % cfg.target_update_interval == 0:
             target.load_state_dict(online.state_dict())
 
         if terminated or truncated:
-            loss_mean = float(np.mean(ep_losses)) if ep_losses else float("nan")
-            ep_log.writerow([episode, step, TRAIN_SEED_OFFSET + cfg.seed * 1_000_000 + episode,
-                             round(ep_ret, 4), info["score"], info["steps"], info["coins"], round(eps, 5),
-                             loss_mean, info["death_cause"] if terminated else ""])
             recent.append((ep_ret, info["score"]))
             episode += 1
             if verbose and episode % cfg.log_every_episodes == 0:
-                ep_file.flush()
                 r_mean = np.mean([x[0] for x in recent])
                 s_mean = np.mean([x[1] for x in recent])
                 print(f"[{cfg.algo}] krok {step:>8} ep {episode:>6}  eps={eps:.3f}  "
                       f"zwrot {r_mean:8.1f}  wynik {s_mean:5.1f}  ({time.perf_counter() - t0:.0f}s)", flush=True)
                 recent.clear()
             obs, _ = env.reset(seed=TRAIN_SEED_OFFSET + cfg.seed * 1_000_000 + episode)
-            ep_ret, ep_losses = 0.0, []
+            ep_ret = 0.0
 
         if step % cfg.eval_interval == 0 or step == cfg.total_steps:
             online.eval()
@@ -317,23 +425,18 @@ def train(cfg: DQNConfig, out_dir: str | Path, verbose: bool = True) -> TrainRes
             if is_best:
                 best_val, best_step = s["return"]["mean"], step
                 save_checkpoint(out / "best_model.pt", online, cfg, step, {"val": s})
-            ev_log.writerow([step, episode, s["return"]["mean"], s["return"]["std"], s["score"]["mean"],
-                             s["length"]["mean"], s["coins"]["mean"], s["success_rate"], int(is_best)])
-            ev_file.flush()
+            eval_log.append(eval_row(step, episode, s, is_best))
+            write_json(out / "eval_log.json", eval_log)
             if verbose:
                 print(f"[{cfg.algo}] walidacja @ {step}: zwrot {s['return']['mean']:.1f}  "
                       f"wynik {s['score']['mean']:.1f}  sukces {100 * s['success_rate']:.0f}%"
                       f"{'  *najlepszy*' if is_best else ''}", flush=True)
 
-    save_checkpoint(out / "final_model.pt", online, cfg, cfg.total_steps)
-    ep_file.close()
-    ev_file.close()
     return TrainResult(
         best_val_return=best_val,
         best_step=best_step,
         episodes=episode,
         wall_time_s=round(time.perf_counter() - t0, 1),
         files={k: str(out / v) for k, v in {
-            "config": "config.json", "train_log": "train_episodes.csv", "eval_log": "eval_log.csv",
-            "best_model": "best_model.pt", "final_model": "final_model.pt"}.items()},
+            "eval_log": "eval_log.json", "best_model": "best_model.pt"}.items()},
     )

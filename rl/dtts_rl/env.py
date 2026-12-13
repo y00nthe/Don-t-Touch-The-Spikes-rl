@@ -39,6 +39,20 @@ X_SCALE = float(WIDTH)
 VY_SCALE = float(-BIRD_JUMP_STRENGTH)
 
 
+RELATIVE_HALF = SPIKE_SLOTS // 2
+
+
+def relative_obs(obs: np.ndarray) -> np.ndarray:
+    out = obs.copy()
+    y = float(obs[IDX_Y]) * Y_SCALE
+    centre = int(round((y + BIRD_SIZE / 2 - WALL_MARGIN - SPIKE_HEIGHT / 2) / SPIKE_HEIGHT))
+    slots = obs[SLOTS]
+    for j in range(SPIKE_SLOTS):
+        i = centre - RELATIVE_HALF + j
+        out[SLOTS.start + j] = 1.0 if i < 0 or i >= SPIKE_SLOTS else slots[i]
+    return out
+
+
 class DTTSEnv(gym.Env):
     metadata = {"render_modes": [], "render_fps": 60}
 

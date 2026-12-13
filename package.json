@@ -9,15 +9,13 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit && tsc --noEmit -p scripts",
-    "test": "vitest run",
-    "test:watch": "vitest",
     "parity:traces": "vite-node scripts/generateParityTraces.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
     "typescript": "^5.6.3",
     "vite": "^6.0.0",
-    "vitest": "^3.0.0"
+    "vite-node": "^6.0.0"
   },
   "dependencies": {
     "@fontsource/lilita-one": "^5.3.0"

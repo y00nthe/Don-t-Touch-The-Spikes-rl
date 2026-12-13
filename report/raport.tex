@@ -22,7 +22,7 @@ Numer albumu & 179478 \\
 Kierunek/specjalność & Informatyka/AI \\
 Tytuł projektu & Don't Touch The Spikes RL \\
 Link do repozytorium & \url{https://github.com/y00nthe/Don-t-Touch-The-Spikes-rl} \\
-Data oddania & 14.11.2026 \\
+Data oddania & 18.12.2026 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -31,7 +31,7 @@ Data oddania & 14.11.2026 \\
 
 \subsection{Opis problemu}
 
-Projekt dotyczy prostej gry 2D wzorowanej na mobilnej grze "Don't Touch the Spikes".
+Projekt dotyczy prostej gry 2D wzorowanej na mobilnej grze ,,Don't Touch the Spikes''.
 
 Gracz steruje ptakiem na planszy o~wymiarach $400 \times 600$ pikseli.
 Ptak sam leci w~poziomie, od jednej bocznej ściany do drugiej, a~po
@@ -52,10 +52,11 @@ kolca.
 
 Celem agenta jest przetrwanie jak najdłużej, czyli wykonanie jak największej
 liczby odbić od ścian bez kolizji z~kolcem (na ścianie bocznej, suficie lub
-podłodze), przy jednoczabela hiperparametrów w 4.4 opisuje obecną konfigurację. Jeśli w eksperymentach dojdzie n-step albo dueling, trzeba ją będzie uzupełnić.
-Sesja 3 nadal ma w nagłówku otwartą godzinę zakończenia, a „Stan końcowy” wskazuje stary commit. Oba pola zaktualizuj po commicie.esnym zbieraniu monet pojawiających się na planszy.
-Działanie agenta uznaje się za skuteczne, gdy potrafi grać w~nieskończoność
-lub osiąga wysoki i~stabilny wynik w~każdym epizodzie.
+podłodze), przy jednoczesnym zbieraniu monet pojawiających się na planszy.
+Idealny agent dotrwałby do obcięcia epizodu (10\,000 kroków, ok.~87~odbić)
+w~każdym epizodzie. Za skuteczne uznaje się działanie agenta, który osiąga
+wyraźnie wyższy wynik niż agent losowy (p.~5); poziomem odniesienia dla
+dobrej gry jest agent heurystyczny, a~górną granicą -- planer (p.~4.3).
 
 \subsection{Uzasadnienie zastosowania uczenia się ze wzmocnieniem}
 
@@ -86,171 +87,115 @@ lub osiąga wysoki i~stabilny wynik w~każdym epizodzie.
 \section{Formalizacja problemu RL/MDP}
 
 \subsection{Agent i środowisko}
- 
-Agentem jest logika podejmująca decyzję o~skoku w~dyskretnych krokach
-czasowych. Środowiskiem jest fizyka gry: grawitacja, ruch poziomy ze stałą
-prędkością, odbicia od ścian bocznych, generowanie kolców i~monet oraz
-wykrywanie kolizji.
 
-W~jednym kroku epizodu:
-\begin{enumerate}
-    \item agent otrzymuje wektor obserwacji $o_t$,
-    \item agent wybiera jedną dyskretną akcję $a_t \in \{0, 1\}$,
-    \item środowisko stosuje akcję (przy skoku ustawia prędkość pionową
-    ptaka), a~następnie aktualizuje jego pozycję i~prędkość,
-    \item środowisko sprawdza kolizje z~kolcami, sufitem i~podłogą,
-    obsługuje odbicie od ściany (zwiększenie wyniku i~zaplanowanie nowych
-    kolców) oraz zebranie monety,
-    \item środowisko zwraca nagrodę $r_t$, nową obserwację $o_{t+1}$
-    oraz informację, czy epizod się zakończył.
-\end{enumerate}
-
-Długość jednego kroku czasowego jest stała i~wynosi $\Delta t = 1/60$~s
-(jedna klatka gry, ok.\ 16{,}7~ms). Nie stosuje się powtarzania akcji
-przez kilka klatek (frame skip $= 1$) -- agent podejmuje decyzję
-w~każdej klatce. Na początku epizodu ptak o~wymiarach $20 \times 20$~px
-znajduje się w~punkcie $(190, 290)$ z~zerową prędkością pionową,
-a~ruch rozpoczyna się od razu, bez oczekiwania na pierwszy skok.
+Agent co klatkę decyduje, czy ptak ma skoczyć. Środowiskiem jest fizyka gry:
+grawitacja, stała prędkość pozioma, odbicia od ścian, generowanie kolców
+i~monet oraz wykrywanie kolizji. W~jednym kroku ($\Delta t = 1/60$~s,
+jedna klatka) agent otrzymuje obserwację $o_t$ i~wybiera akcję
+$a_t \in \{0, 1\}$; środowisko stosuje skok, przesuwa ptaka, sprawdza
+kolizje, odbicie (wynik $+1$, nowe kolce) i~zebranie monety, po czym zwraca
+nagrodę $r_t$, obserwację $o_{t+1}$ i~informację o~końcu epizodu.
+Domyślnie agent decyduje w~każdej klatce. Epizod zaczyna się od ptaka
+($20 \times 20$~px) w~punkcie $(190, 290)$ z~zerową prędkością pionową.
 
 \subsection{Stan lub obserwacja}
 
-Pełny stan środowiska obejmuje m.in.\ dokładną pozycję i~prędkość ptaka
-(w~obu osiach), położenie wszystkich kolców na obu ścianach, położenie
-monety, bieżący wynik, licznik opóźnienia generowania kolców oraz stan
-generatora liczb losowych. Agent otrzymuje wektor obserwacji będący
-zwięzłą reprezentacją części tego stanu, istotnej dla podejmowania decyzji.
-Pomijane są m.in.\ kolce na ścianie, od której ptak się oddala (i~tak są
-usuwane po odbiciu), wynik oraz stan generatora losowego. Przyjmuje się
-idealną obserwowalność: wartości w~obserwacji są dokładne, bez szumu.
+Pełny stan obejmuje m.in.\ pozycję i~prędkość ptaka, kolce na obu
+ścianach, monetę, wynik, timer kolców i~stan generatora losowego. Agent
+widzi tylko część istotną dla decyzji -- bez kolców na ścianie, od której
+się oddala, wyniku i~stanu generatora. Własność Markowa ma pełny stan;
+obserwacja jest jego częściowym widokiem.
 
 \begin{center}
 \begin{tabular}{p{0.25\textwidth}p{0.45\textwidth}p{0.20\textwidth}}
 \toprule
 Składowa stanu/obserwacji & Znaczenie & Normalizacja \\
 \midrule
-Pozycja $Y$ agenta & Znormalizowana wysokość ptaka na planszy. &
-$y / 600$ \\
-Odległość $X$ do ściany docelowej & Znormalizowana odległość pozioma ptaka
-od ściany, w~stronę której aktualnie leci. & $d / 400$ \\
-Prędkość $Y$ agenta & Prędkość pionowa ptaka (wartość ujemna -- wznoszenie,
-dodatnia -- opadanie). & $v_y / 600$ \\
-Wektor zajętości slotów (14 elementów) &
-Wektor binarny opisujący ścianę docelową: 1~oznacza, że w~danym slocie
-znajduje się kolec, 0~-- że slot jest bezpieczny. & $\{0, 1\}$ \\
-Pozycja $X$ monety & Znormalizowana współrzędna pozioma monety;
-$-1$, gdy na planszy nie ma monety. & $x_m / 400$ \\
-Pozycja $Y$ monety & Znormalizowana współrzędna pionowa monety;
-$-1$, gdy na planszy nie ma monety. & $y_m / 600$ \\
+Pozycja $Y$ agenta & Wysokość ptaka na planszy. & $y / 600$ \\
+Odległość $X$ do ściany docelowej & Odległość pozioma od ściany, do której
+leci ptak. & $d / 400$ \\
+Prędkość $Y$ agenta & Prędkość pionowa (ujemna -- wznoszenie). &
+$v_y / 600$ \\
+Zajętość slotów (14 elementów) & Ściana docelowa: 1~-- kolec w~slocie,
+0~-- slot wolny. & $\{0, 1\}$ \\
+Pozycja $X$, $Y$ monety (2 elementy) & Położenie monety; $-1$, gdy jej
+nie ma. & $x_m / 400$, $y_m / 600$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-We wzorach $(x, y)$ to lewy górny róg ptaka ($20 \times 20$~px), a~$(x_m, y_m)$
--- lewy górny róg monety ($30 \times 30$~px). Odległość do ściany docelowej
-wynosi $d = 400 - (x + 20)$, gdy ptak leci w~prawo, oraz $d = x$, gdy leci
-w~lewo. Prędkość pionowa jest dzielona przez wartość bezwzględną prędkości
-nadawanej przy skoku, więc $v_y / 600 = -1$ tuż po skoku; podczas
-swobodnego spadku wartość może przekroczyć~1 (do ok.~$2{,}4$). Pozostałe
-cechy należą do przedziału $[0, 1]$, a~współrzędne monety -- do $[0, 1]$
-lub przyjmują wartość $-1$. Slot $i$ ($i = 0, \ldots, 13$) obejmuje
-wysokości $y \in [40 + 36i,\ 40 + 36(i+1))$.
+Współrzędne $(x, y)$ i~$(x_m, y_m)$ to lewe górne rogi ptaka i~monety;
+$d = 400 - (x + 20)$ przy locie w~prawo i~$d = x$ w~lewo. Po skoku
+$v_y / 600 = -1$, a~w~swobodnym spadku wartość dochodzi do ok.~$2{,}4$.
+Slot $i$ ($i = 0, \ldots, 13$) obejmuje wysokości $[40 + 36i,\ 76 + 36i)$.
 
 \subsection{Akcje}
 
-Zbiór akcji jest dyskretny i~dwuelementowy: $\mathcal{A} = \{0, 1\}$.
-Obie akcje są dozwolone w~każdym stanie. Skok nie dodaje prędkości do
-bieżącej, tylko ją nadpisuje, więc wielokrotny skok w~krótkim czasie nie
-powoduje kumulowania się wznoszenia.
- 
+Obie akcje są dozwolone w~każdym stanie. Skok nadpisuje prędkość pionową,
+więc kilka skoków pod rząd nie kumuluje wznoszenia.
+
 \begin{center}
 \begin{tabular}{p{0.30\textwidth}p{0.60\textwidth}}
 \toprule
 Akcja & Opis \\
 \midrule
-0 -- brak akcji & Ptak swobodnie opada pod wpływem grawitacji
-($g = 2000$~px/s$^2$), poruszając się poziomo w~stronę ściany docelowej. \\
-1 -- skok & Prędkość pionowa ptaka zostaje natychmiast ustawiona na
-$v_y = -600$~px/s (ruch w~górę); ruch poziomy nie ulega zmianie. \\
+0 -- brak akcji & Ptak opada pod wpływem grawitacji ($g = 2000$~px/s$^2$). \\
+1 -- skok & Prędkość pionowa zostaje ustawiona na $v_y = -600$~px/s; ruch
+poziomy się nie zmienia. \\
 \bottomrule
 \end{tabular}
 \end{center}
- 
 
 \subsection{Funkcja nagrody}
 
 \begin{equation}
     r_t =
     \begin{cases}
-        -100, & \text{jeżeli w kroku } t \text{ nastąpiła kolizja z kolcem
-        (ściana, sufit, podłoga)}, \\
+        -100, & \text{jeżeli w kroku } t \text{ nastąpiła kolizja}, \\
         0{,}1 + 10 \cdot c_t, & \text{w przeciwnym przypadku},
     \end{cases}
 \end{equation}
-gdzie $c_t \in \{0, 1\}$ przyjmuje wartość 1, jeżeli w~kroku $t$ agent
-zebrał monetę.
- 
+gdzie $c_t = 1$, jeżeli w~kroku $t$ agent zebrał monetę (przy jednoczesnej
+kolizji moneta nie jest liczona).
 \begin{itemize}
-    \item \textbf{Nagroda dodatnia} -- agent otrzymuje $+0{,}1$ za każdy
-    bezpieczny krok bez kolizji oraz $+10$ za zebranie monety.
-    \item \textbf{Kara} -- agent otrzymuje $-100$ za kolizję z~dowolnym
-    kolcem: na ścianie bocznej, suficie lub podłodze.
-    \item \textbf{Kara za krok} -- nie występuje; przeciwnie, każdy krok jest
-    lekko nagradzany. Dodatnia nagroda za przeżycie zapobiega
-    ,,samobójstwom'' agenta, czyli celowemu kończeniu epizodu.
-    \item \textbf{Ograniczenia twarde i~miękkie} -- kara za kolizję jest
-    twarda: kończy epizod. Nie stosuje się ograniczeń miękkich (np.\ kar
-    za przebywanie blisko kolców).
-    \item \textbf{Ryzyko niepożądanych zachowań} -- prędkość pozioma ptaka
-    jest stała, więc agent nie może ,,stać w~miejscu'' i~zbierać nagrody
-    za przeżycie bez wykonywania odbić; czas przetrwania jest wprost
-    powiązany z~liczbą odbić, czyli wynikiem w~grze. Nagroda za monetę
-    odpowiada 100~krokom przetrwania, co zachęca do zbierania monet, ale
-    jest dziesięciokrotnie mniejsza od kary za śmierć, dlatego ryzykowne
-    pościgi za monetą nie powinny się opłacać. Duża kara za śmierć wymusza
-    unikanie przeszkód.
+    \item \textbf{Nagroda dodatnia}: $+0{,}1$ za każdy krok bez kolizji
+    i~$+10$ za monetę.
+    \item \textbf{Kara}: $-100$ za kolizję z~kolcem na ścianie, suficie
+    lub podłodze.
+    \item \textbf{Kara za krok}: brak; dodatnia nagroda za przeżycie
+    zniechęca do celowego kończenia epizodu.
+    \item \textbf{Ograniczenia}: kolizja kończy epizod (ograniczenie
+    twarde); ograniczeń miękkich nie ma.
+    \item \textbf{Niepożądane zachowania}: prędkość pozioma jest stała, więc
+    czas przetrwania odpowiada liczbie odbić i~agent nie może zbierać
+    nagrody bez gry. Moneta jest warta 100~kroków, ale dziesięć razy mniej
+    niż kara za śmierć, więc ryzykowne pościgi za nią nie powinny się
+    opłacać.
 \end{itemize}
 
 \subsection{Warunki zakończenia epizodu}
 
-Epizod kończy się w~stanie porażki, gdy:
-\begin{itemize}
-    \item prostokąt otaczający ptaka przetnie się z~obszarem kolizji
-    (hitboxem) dowolnego kolca na ścianie bocznej -- hitbox kolca jest
-    pomniejszony o~5~px z~każdej strony względem jego rysunku,
-    \item ptak wleci w~pas kolców na suficie lub podłodze, tzn.\ górna
-    krawędź ptaka znajdzie się powyżej $y = 40$~px lub dolna krawędź
-    poniżej $y = 560$~px.
-\end{itemize}
-
-Nie istnieje stan celu kończący epizod sukcesem. Epizod jest obcinany
-po 10\,000 krokach (ok.\ 167~s gry); obcięcie nie jest traktowane jako
-stan terminalny.
+Epizod kończy się porażką, gdy ptak dotknie hitboxu kolca na ścianie
+(pomniejszonego o~5~px z~każdej strony) albo wleci w~kolce na suficie
+($y < 40$) lub podłodze (dolna krawędź $> 560$). Stanu celu nie ma; epizod
+jest obcinany po 10\,000 krokach (ok.~167~s), co nie jest stanem
+terminalnym.
 
 \subsection{Założenia i ograniczenia środowiska}
 
 \begin{itemize}
-    \item Fizyka gry jest uproszczona: stała grawitacja, brak oporu
-    powietrza, stała prędkość pozioma, idealnie sprężyste odbicie od ścian
-    bocznych (zmiana kierunku ruchu poziomego bez utraty prędkości).
-    \item Zakłada się idealną obserwowalność -- agent zna dokładne pozycje
-    ptaka, kolców i~monety.
-    \item Pomija się opóźnienia sprzętowe i~opóźnienie reakcji -- akcja
-    działa natychmiast w~kroku, w~którym została wybrana.
-    \item Ściana boczna jest podzielona na sloty o~wysokości 36~px
-    w~pasie między sufitem a~podłogą, co daje
-    $\lfloor (600 - 2 \cdot 40) / 36 \rfloor = 14$ slotów. Liczba kolców
-    wynosi $\min\left(f + \lfloor \text{wynik} / 5 \rfloor,\ 10\right)$,
-    gdzie $f$ zależy od poziomu trudności -- co najmniej 4~sloty zawsze
-    pozostają wolne.
-    \item Po każdym odbiciu kolce z~obu ścian są usuwane, a~nowe pojawiają
-    się na ścianie docelowej po 0{,}3~s. W~tym czasie wektor zajętości
-    slotów ściany docelowej jest zerowy.
-    \item Na planszy znajduje się co najwyżej jedna moneta. Na początku
-    epizodu moneta pojawia się zawsze. Kolejna pojawia się w~losowym
-    miejscu przy odbiciu, gdy wynik jest wielokrotnością 3, a~poprzednia
-    została zebrana.
-    \item Agent trenowany jest na poziomie trudności Medium: prędkość
-    pozioma 200~px/s, początkowa liczba kolców $f = 3$.
+    \item Uproszczona fizyka: stała grawitacja i~prędkość pozioma, brak
+    oporu powietrza, sprężyste odbicia od ścian.
+    \item Bezszumowa, deterministyczna obserwacja i~brak opóźnień -- akcja
+    działa w~kroku, w~którym została wybrana.
+    \item Ściana ma 14~slotów po 36~px; kolców jest
+    $\min(f + \lfloor \text{wynik} / 5 \rfloor,\ 10)$, więc co najmniej
+    4~sloty są zawsze wolne. Po odbiciu kolce znikają, a~nowe pojawiają się
+    na ścianie docelowej po 0{,}3~s (do tego czasu sloty są zerowe).
+    \item Na planszy jest najwyżej jedna moneta; kolejna pojawia się przy
+    odbiciu, gdy wynik jest wielokrotnością 3, a~poprzednia została zebrana.
+    \item Agent jest uczony na poziomie Medium: prędkość pozioma 200~px/s,
+    $f = 3$.
 \end{itemize}
 
 \section{Implementacja}
@@ -258,211 +203,171 @@ stan terminalny.
 \subsection{Struktura repozytorium}
 
 Gra została napisana w~TypeScript (wersja przeglądarkowa), natomiast
-środowisko RL i~agenci -- w~Pythonie (\texttt{gymnasium}, \texttt{numpy},
-\texttt{PyTorch}). Logika gry została przeniesiona do Pythona, a~zgodność
-obu wersji jest sprawdzana automatycznym testem (p.~4.2).
+środowisko RL i~agenci -- w~Pythonie (\texttt{gymnasium},
+\texttt{numpy}, \texttt{PyTorch}). Logika gry została przeniesiona do Pythona,
+a~zgodność obu wersji jest sprawdzana automatycznym testem (p.~4.2).
 
 \begin{verbatim}
 repozytorium/
 |-- src/                 gra w TypeScript (logika: gamepanel.ts)
-|-- tests/               testy gry (vitest), generator rng.ts
 |-- scripts/             generateParityTraces.ts - przebiegi referencyjne
 |-- rl/
 |   |-- dtts_rl/
 |   |   |-- game.py      port logiki gry do Pythona
 |   |   |-- env.py       środowisko DTTSEnv (gymnasium)
 |   |   |-- agents.py    agent losowy i heurystyczny
-|   |   |-- dqn.py       DQN i warianty (Double, n-step, dueling)
+|   |   |-- planner.py   planer (górna granica i ekspert dla E3)
+|   |   |-- dqn.py       DQN i warianty (Double, n-step, dueling, PER)
 |   |   |-- evaluation.py, seeds.py
-|   `-- tests/           testy Pythona (zgodność z TS, env, agenci)
-|-- experiments/         baselines.py, train_dqn.py,
+|   `-- tests/           testy Pythona (zgodność z TS, env, agenci, DQN)
+|-- experiments/         baselines.py, planner.py, train_dqn.py,
 |                        summarize_runs.py
-|-- results/             wyniki agentów bazowych i eksperymentów
+|-- results/             wyniki w JSON (summary.json na eksperyment)
+|-- pyproject.toml       zależności Pythona
 |-- report/              raport (LaTeX)
 `-- README.md            instrukcja uruchomienia
 \end{verbatim}
 
 \subsection{Środowisko}
 
-\paragraph{Port logiki gry.} Plik \texttt{rl/dtts\_rl/game.py} jest
-odpowiednikiem klasy \texttt{GamePanel} bez warstwy graficznej i~zapisu
-wyników. Zachowano dokładną kolejność operacji zmiennoprzecinkowych
-(ruch ptaka metodą jawnego Eulera: najpierw pozycja, potem prędkość) oraz
-kolejność wywołań generatora liczb losowych. Generator jest tym samym
-generatorem liniowym kongruencyjnym (LCG, modulo $2^{32}$), który jest
-używany w~testach gry, dzięki czemu przy tym samym ziarnie obie wersje
-generują identyczne układy kolców i~monet.
+\paragraph{Port logiki gry.} Plik \texttt{rl/dtts\_rl/game.py} odpowiada
+klasie \texttt{GamePanel} bez grafiki i~zapisu wyników. Zachowano kolejność
+operacji zmiennoprzecinkowych (jawny Euler: najpierw pozycja, potem
+prędkość) i~wywołań generatora losowego (ten sam LCG modulo $2^{32}$), więc
+przy tym samym ziarnie obie wersje generują identyczne kolce i~monety.
 
-\paragraph{Test zgodności.} Skrypt \texttt{scripts/generateParityTraces.ts}
-uruchamia oryginalną grę w~TypeScript dla 9~par (ziarno, sekwencja akcji)
-i~zapisuje pełny stan gry po każdym kroku: pozycję i~prędkość ptaka,
-wynik, liczniki, timer kolców, monetę oraz położenie wszystkich kolców.
-Przebiegi obejmują łącznie 25~odbić, 8~zebranych monet, wzrost liczby kolców
-oraz śmierć na kolcach bocznych, suficie i~podłodze. Test
-\texttt{rl/tests/test\_parity.py} odtwarza te same sekwencje akcji
-w~Pythonie i~wymaga \emph{dokładnej} równości (bez tolerancji) wszystkich
-wartości po każdym kroku, a~także zgodności zdarzeń i~nagród. Test
-wykrywa nawet zmianę długości kroku $\Delta t$ o~jedną jednostkę ostatniej
-pozycji mantysy (1~ulp), a~zamiana kolejności aktualizacji pozycji
-i~prędkości powoduje niezgodność we wszystkich przebiegach.
+\paragraph{Test zgodności.} Skrypt
+\texttt{scripts/\allowbreak generateParityTraces.ts} zapisuje pełny stan
+oryginalnej gry po każdym kroku dla 9~par (ziarno,
+sekwencja akcji), obejmujących odbicia, monety, wzrost liczby kolców
+i~wszystkie trzy przyczyny śmierci. Test \texttt{rl/\allowbreak tests/\allowbreak test\_parity.py}
+odtwarza je w~Pythonie i~wymaga dokładnej równości wszystkich wartości,
+zdarzeń i~nagród; wykrywa nawet zmianę $\Delta t$ o~1~ulp.
 
-\paragraph{Inicjalizacja epizodu.} Metoda \texttt{reset(seed)} tworzy nową
-grę na poziomie Medium z~generatorem zainicjowanym ziarnem
-\texttt{seed}, generuje kolce na prawej ścianie i~pierwszą monetę,
-a~następnie od razu uruchamia ruch ptaka z~punktu $(190, 290)$ z~zerową
-prędkością pionową. Zwraca pierwszą obserwację oraz słownik
-\texttt{info} (wynik, liczba monet, liczba kroków). Wywołanie bez ziarna
-kontynuuje strumień liczb losowych poprzedniego epizodu.
+\paragraph{Interfejs.} \texttt{reset(seed)} tworzy grę na poziomie Medium
+z~danym ziarnem i~zwraca pierwszą obserwację. \texttt{step(a)} realizuje
+kolejność z~p.~3.1 (skok, jedna aktualizacja gry z~$\Delta t = 1/60$~s),
+zwraca obserwację z~p.~3.2, nagrodę z~p.~3.4, flagi \texttt{terminated}
+(kolizja) i~\texttt{truncated} (10\,000 kroków) oraz w~\texttt{info}
+przyczynę śmierci. Poprawność sprawdzają testy w~\texttt{rl/tests/test\_env.py}
+i~standardowy \texttt{check\_env} z~\texttt{gymnasium}.
 
-\paragraph{Krok środowiska.} Metoda \texttt{step(a)} realizuje kolejność
-z~p.~3.1: przy $a = 1$ ustawia $v_y = -600$~px/s, następnie wykonuje jedną
-aktualizację gry z~$\Delta t = 1/60$~s (ruch, kolizje z~kolcami, sufitem
-i~podłogą, odbicie od ściany, zebranie monety, ewentualne wygenerowanie
-kolców po 0{,}3~s). Na podstawie zdarzeń zwróconych przez grę wyznacza
-nagrodę ($-100$ przy kolizji, w~przeciwnym razie $0{,}1 + 10 c_t$),
-flagę \texttt{terminated} (kolizja) oraz \texttt{truncated} (osiągnięcie
-10\,000 kroków bez kolizji). W~słowniku \texttt{info} zwraca też
-przyczynę śmierci zgłoszoną przez grę w~miejscu wykrycia kolizji:
-kolec na ścianie bocznej, sufit albo podłoga. Obserwację buduje według wzorów z~tabeli
-w~p.~3.2 jako wektor 19~liczb typu \texttt{float32}. Poprawność
-obserwacji, nagród, zakończenia i~obcięcia epizodu sprawdzają testy
-w~\texttt{rl/tests/test\_env.py}, a~zgodność z~interfejsem
-\texttt{gymnasium} -- standardowy \texttt{check\_env}.
-
-\paragraph{Podział ziaren.} Wszystkie eksperymenty korzystają z~rozłącznych
-zakresów ziaren: strojenie agentów bazowych i~walidacja w~trakcie uczenia
-(10\,000--10\,199), test końcowy (20\,000--20\,199) oraz epizody uczenia
-(od 1\,000\,000 wzwyż). Dzięki temu żaden agent nie jest oceniany na
-układach kolców widzianych podczas strojenia ani uczenia.
+\paragraph{Podział ziaren.} Walidacja i~strojenie agentów bazowych używają
+ziaren 10\,000--10\,199, test końcowy 20\,000--20\,199, a~uczenie ziaren od
+1\,000\,000 wzwyż, więc żaden agent nie jest oceniany na układach widzianych
+wcześniej.
 
 \subsection{Agent bazowy}
 
-Zaimplementowano dwóch agentów bazowych. Obaj podejmują decyzję wyłącznie
-na podstawie 19-elementowego wektora obserwacji (bez dostępu do stanu
-wewnętrznego gry), tak jak agent uczący się.
+Zaimplementowano dwóch agentów bazowych i~planer. Wszyscy decydują
+wyłącznie na podstawie 19-elementowej obserwacji, tak jak agent uczący się.
 
-\paragraph{Agent losowy.} W~każdym kroku skacze z~prawdopodobieństwem $p$,
-niezależnie od obserwacji. Wartość $p$ wybrano spośród 13~wartości
-z~przedziału $[0{,}01;\ 0{,}30]$ na podstawie średniego zwrotu z~200
-epizodów na ziarnach strojenia; najlepsza okazała się $p = 0{,}04$
-(wartości $0{,}03$--$0{,}06$ dają wyniki w~granicach szumu). Agent ten
-wyznacza dolną granicę: pokazuje, jak gra się bez jakiejkolwiek
-strategii.
+\paragraph{Agent losowy.} Skacze z~prawdopodobieństwem $p$ niezależnie od
+obserwacji. Spośród 13~wartości z~$[0{,}01;\ 0{,}30]$ najlepszy średni
+zwrot na ziarnach strojenia dało $p = 0{,}04$. Wyznacza dolną granicę.
 
-\paragraph{Agent heurystyczny.} Na podstawie obserwacji odtwarza wysokość,
-prędkość pionową i~odległość ptaka od ściany docelowej, a~ze stałych
-fizyki gry (grawitacja, siła skoku, prędkość pozioma) przewiduje jego
-trajektorię do najbliższego odbicia. Rozważa plany ,,bez skoku'' oraz
-,,jeden skok w~klatce $j$'' dla każdej klatki do odbicia i~dla każdego
-planu liczy margines bezpieczeństwa: najmniejszą odległość od sufitu,
-podłogi oraz od obszarów kolizji kolców zaznaczonych w~wektorze slotów
-(w~klatkach, w~których ptak mija kolumnę kolców). Skacze, jeśli
-najlepszy plan zaczyna się skokiem w~bieżącej klatce. Horyzont planu
-sięga kilka klatek za odbicie, aby skok tuż przy ścianie nie wyniósł
-ptaka w~sufit. Gdy ściana jest daleko i~żaden plan z~jednym skokiem nie
-jest bezpieczny, agent utrzymuje wysokość w~okolicy środka najszerszej
-wolnej luki. Heurystyka nie ma parametrów strojonych na danych; podczas jej
-projektowania korzystano wyłącznie z~roboczych ziaren 500--519,
-rozłącznych z~ziarnami strojenia i~testowymi.
-Jej słabością są układy, w~których zostały wyłącznie pojedyncze wolne
-sloty (okno ok.~26~px) -- plan z~jednym skokiem często nie trafia wtedy
-w~lukę.
+\paragraph{Agent heurystyczny.} Ze stałych fizyki gry przewiduje
+trajektorię ptaka do najbliższego odbicia (i~kilka klatek dalej) dla planów
+,,bez skoku'' i~,,jeden skok w~klatce $j$'', a~dla każdego liczy najmniejszy
+odstęp od sufitu, podłogi i~kolców. Skacze, jeśli najlepszy plan zaczyna
+się skokiem teraz; gdy ściana jest daleko, utrzymuje się na wysokości
+najszerszej luki. Nie ma parametrów strojonych na danych (projektowano go
+na roboczych ziarnach 500--519). Słabo radzi sobie z~pojedynczymi wolnymi
+slotami (okno ok.~26~px), w~które plan z~jednym skokiem często nie trafia.
+
+\paragraph{Planer (górna granica).} Planer (\texttt{planner.py}) korzysta
+z~tej samej obserwacji i~fizyki, ale rozważa \emph{wszystkie} sekwencje
+skoków. Prędkość pionowa leży zawsze na siatce
+$v_y = -600 + s\,g\,\Delta t$, więc stan lotu opisuje trójka (klatki do
+końca horyzontu, $y$, $s$). Dla każdego układu kolców planer wyznacza
+programowaniem dynamicznym wstecz tablicę wartości (zapas od kolców,
+a~przy remisie odległość od środka planszy) z~horyzontem 20~klatek za
+odbiciem i~w~każdej klatce wybiera akcję o~lepszym następniku. Służy jako
+górna granica wyniku oraz jako ekspert w~E3; nie jest agentem uczącym się.
+
+\paragraph{Wyniki agentów bazowych.} Tabela~\ref{tab:bazowe} pokazuje wyniki
+na 200~ziarnach testowych (skrypty \texttt{experiments/baselines.py}
+i~\texttt{experiments/planner.py}); z~nimi będą porównywane eksperymenty.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Agenci bazowi na 200~epizodach testowych (średnia $\pm$
+odchylenie standardowe między epizodami). Śmierci: B~-- kolce boczne,
+S~-- sufit, P~-- podłoga.}
+\label{tab:bazowe}
+\begin{tabular}{lrrrr}
+\toprule
+Agent & Średni zwrot & Wynik (odbicia) & Długość epizodu & Śmierci B / S / P \\
+\midrule
+losowy ($p = 0{,}04$) & $-90{,}8 \pm 7{,}2$ & $0{,}45 \pm 0{,}60$ & $75 \pm 52$ & 58 / 54 / 88 \\
+heurystyczny & $494{,}4 \pm 218{,}0$ & $44{,}3 \pm 15{,}9$ & $5154 \pm 1821$ & 194 / 0 / 0 \\
+planer & $1033{,}1 \pm 28{,}4$ & $87{,}0 \pm 0{,}0$ & $10\,000 \pm 0$ & 0 / 0 / 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Heurystyka dotrwała do limitu w~3\% epizodów, planer -- we wszystkich.
+Heurystyka ginie wyłącznie na kolcach bocznych, więc trudnością jest
+trafienie w~wąską lukę, a~nie utrzymanie wysokości.
 
 \subsection{Agent uczący się}
 
-Zastosowano algorytm DQN (Deep Q-Network) z~trzema rozszerzeniami
-włączanymi flagami w~konfiguracji: Double DQN (\texttt{double}), zwroty
-$n$-krokowe (\texttt{n\_step}) oraz architektura dueling
-(\texttt{dueling}). Wpływ każdego z~nich jest badany w~eksperymencie~E1.
+Zastosowano DQN \cite{mnih2015} (\texttt{dqn.py}, uruchamiany przez
+\texttt{experiments/train\_dqn.py}) z~trzema rozszerzeniami włączanymi
+flagami: Double DQN \cite{vanhasselt2016}, zwroty $n$-krokowe
+\cite{sutton_barto} i~architektura dueling \cite{wang2016}. Ich wpływ bada
+E1, pozostałe zmiany sposobu uczenia -- E2, a~uczenie z~demonstracjami
+(DQfD) -- E3 (p.~5). Funkcję $Q(s, a)$ przybliża sieć neuronowa, bo
+obserwacja ma składowe ciągłe i~$2^{14}$ układów slotów, więc tabela $Q$
+wymagałaby silnej dyskretyzacji i~nie uogólniałaby na nowe stany. DQN
+pasuje do dwuelementowego, dyskretnego zbioru akcji, a~bufor powtórek
+pozwala wielokrotnie wykorzystać zebrane przejścia.
 
-Jest to metoda głębokiego uczenia ze wzmocnieniem (DRL): funkcję wartości
-akcji $Q(s, a)$ przybliża sieć neuronowa, a~nie tabela. Obserwacja
-z~p.~3.2 zawiera składowe ciągłe (wysokość, prędkość, odległość od
-ściany, położenie monety) oraz 14~bitów slotów, czyli $2^{14}$ możliwych
-układów kolców. Tabela $Q$ wymagałaby silnej dyskretyzacji, a~większość
-jej pól nie zostałaby odwiedzona ani razu w~trakcie uczenia. Sieć
-uogólnia na stany podobne do już widzianych. Algorytm DQN wybrano,
-ponieważ zbiór akcji jest dyskretny i~dwuelementowy, a~uczenie z~bufora
-powtórek pozwala wielokrotnie wykorzystywać zebrane przejścia.
-
-Algorytm jest zaimplementowany w~pliku \texttt{dqn.py}. Uczenie
-i~test uruchamia skrypt \texttt{experiments/train\_dqn.py}.
-
-\paragraph{Model.} Wejściem sieci jest 19-elementowy wektor obserwacji
-z~p.~3.2, a~wyjściem -- dwie wartości $Q(s, 0)$ i~$Q(s, 1)$, po jednej
-dla każdej akcji. Sieć jest perceptronem wielowarstwowym
-19\,$\to$\,128\,$\to$\,128\,$\to$\,2 z~funkcją aktywacji ReLU w~warstwach
-ukrytych. Agent wybiera akcję o~największej wartości $Q$.
-
-\paragraph{Uczenie.} Przejścia $(s, a, r, s', \text{terminated})$ są
-zapisywane w~buforze powtórek (\emph{replay buffer}), z~którego losowane
-są minipaczki. Cel uczenia to
+\paragraph{Model i~uczenie.} Sieć to perceptron
+19\,$\to$\,128\,$\to$\,128\,$\to$\,2 z~ReLU, zwracający $Q(s, 0)$
+i~$Q(s, 1)$; agent wybiera akcję o~większej wartości. Minipaczki są
+losowane z~bufora powtórek, a~cel uczenia to
 \begin{equation}
-    y = r + \gamma\,(1 - d)\,Q_{\theta^-}\!\left(s', a^*\right),
+    y = R_t^{(n)} + \gamma^n (1 - d)\, Q_{\theta^-}\!\left(s_{t+n}, a^*\right),
     \qquad
-    a^* =
-    \begin{cases}
-        \arg\max_a Q_{\theta^-}(s', a) & \text{(DQN)},\\
-        \arg\max_a Q_{\theta}(s', a) & \text{(Double DQN)},
-    \end{cases}
-\end{equation}
-gdzie $Q_\theta$ to sieć ucząca się, $Q_{\theta^-}$ -- sieć docelowa
-(\emph{target network}), okresowo kopiowana z~sieci uczącej się,
-a~$d = 1$ tylko dla stanu terminalnego. Obcięcie epizodu po 10\,000
-krokach nie jest stanem terminalnym, więc wtedy cel nadal korzysta
-z~wartości stanu następnego. W~wariancie Double DQN akcję wybiera sieć
-ucząca się, a~ocenia ją sieć docelowa, co ogranicza przeszacowanie
-wartości $Q$. Funkcją straty jest strata Hubera, a~norma gradientu jest
-obcinana -- dzięki temu duże błędy wynikające z~kary $-100$ nie
-powodują gwałtownych zmian wag. Parametry sieci optymalizuje Adam.
-
-\paragraph{Zwroty $n$-krokowe.} W~tym wariancie do bufora powtórek trafia
-stan $s_t$, akcja $a_t$, suma nagród $R_t^{(n)}$, stan $s_{t+n}$ oraz
-flaga $d$, gdzie
-\begin{equation}
     R_t^{(n)} = \sum_{k=0}^{n-1} \gamma^k\, r_{t+k},
-    \qquad
-    y = R_t^{(n)} + \gamma^n (1 - d)\, Q_{\theta^-}\!\left(s_{t+n}, a^*\right).
 \end{equation}
-Jeśli epizod kończy się wcześniej niż po $n$ krokach, suma obejmuje
-tylko pozostałe nagrody, a~wykładnik $\gamma$ jest odpowiednio mniejszy;
-przy obcięciu epizodu cel nadal korzysta z~wartości ostatniego stanu.
-Kara za kolizję jest często skutkiem decyzji podjętej kilkadziesiąt
-klatek wcześniej; zwrot $n$-krokowy przenosi ją do wcześniejszych stanów
-$n$ razy szybciej niż cel jednokrokowy.
+gdzie $Q_{\theta^-}$ to okresowo kopiowana sieć docelowa, $d = 1$ tylko po
+kolizji (obcięcie po 10\,000 krokach nie jest stanem terminalnym),
+a~$a^* = \arg\max_a Q_{\theta^-}(s_{t+n}, a)$ w~DQN lub
+$\arg\max_a Q_{\theta}(s_{t+n}, a)$ w~Double DQN, co ogranicza
+przeszacowanie $Q$. Dla $n = 1$ jest to zwykły cel jednokrokowy; większe
+$n$ szybciej przenosi karę za kolizję do decyzji podjętych wiele klatek
+wcześniej. Stratą jest strata Hubera z~obcinaniem normy
+gradientu, aby kara $-100$ nie powodowała gwałtownych zmian wag;
+optymalizatorem jest Adam.
 
-\paragraph{Architektura dueling.} W~tym wariancie po wspólnej warstwie
-19\,$\to$\,128 sieć rozdziela się na dwa strumienie 128\,$\to$\,128:
-wartości stanu $V(s)$ i~przewagi akcji $A(s, a)$, łączone jako
-\begin{equation}
-    Q(s, a) = V(s) + A(s, a) - \tfrac{1}{2} \sum_{a'} A(s, a').
-\end{equation}
-Ponieważ decyzja o~skoku w~danej klatce zmienia wartość stanu bardzo
-nieznacznie (skok w~tej lub następnej klatce daje niemal ten sam efekt),
-różnica $Q(s, 1) - Q(s, 0)$ jest mała w~porównaniu z~samą wartością $Q$.
-Oddzielny strumień przewagi pozwala sieci uczyć się tej różnicy
-niezależnie od wartości stanu.
+\paragraph{Architektura dueling.} Po wspólnej warstwie 19\,$\to$\,128 sieć
+dzieli się na strumień wartości $V(s)$ i~strumień przewag $A(s, a)$
+(każdy 128\,$\to$\,128), łączone jako
+$Q(s, a) = V(s) + A(s, a) - \tfrac{1}{2} \sum_{a'} A(s, a')$. Skok w~tej
+lub następnej klatce daje niemal ten sam efekt, więc różnica
+$Q(s, 1) - Q(s, 0)$ jest mała względem $Q$; osobny strumień przewag uczy
+się jej niezależnie od wartości stanu.
 
-\paragraph{Eksploracja.} Stosowana jest strategia $\epsilon$-zachłanna
-z~liniowym spadkiem $\epsilon$ od 1{,}0 do 0{,}02. Akcja losowa jest
-skokiem z~prawdopodobieństwem 0{,}1, a~nie 0{,}5: przy skoku w~co drugiej
-klatce ptak w~ułamku sekundy wlatuje w~sufit, więc jednorodna eksploracja
-prawie nie dostarczałaby przejść z~odbiciami od ścian.
+\paragraph{Eksploracja i~walidacja.} Strategia $\epsilon$-zachłanna
+z~liniowym spadkiem $\epsilon$ od 1{,}0 do 0{,}02; akcja losowa jest skokiem
+z~prawdopodobieństwem 0{,}1, bo przy 0{,}5 ptak szybko wlatuje w~sufit.
+Co 25\,000 kroków agent jest oceniany bez eksploracji na 20~ziarnach
+walidacyjnych (10\,000--10\,019), a~najlepszy model jest zapisywany
+i~oceniany na ziarnach testowych.
 
-\paragraph{Walidacja i~zapis modelu.} Co 25\,000 kroków agent jest
-oceniany bez eksploracji ($\epsilon = 0$) na 20~epizodach z~ziaren
-walidacyjnych; model o~najwyższym średnim zwrocie jest zapisywany jako
-checkpoint i~to on jest oceniany na ziarnach testowych. Podczas uczenia
-dla każdego epizodu zapisywane są: zwrot, wynik (liczba odbić), długość
-epizodu, liczba monet, aktualne $\epsilon$, średnia wartość funkcji
-straty oraz przyczyna śmierci.
-
-\begin{center}
-\begin{tabular}{p{0.45\textwidth}p{0.25\textwidth}}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Hiperparametry uczenia agenta DQN.}
+\label{tab:hiperparametry}
+\begin{tabular}{p{0.45\textwidth}p{0.30\textwidth}}
 \toprule
 Parametr & Wartość \\
 \midrule
-Liczba kroków uczenia & $10^6$ \\
+Liczba kroków uczenia & $10^6$ (E1, E2(a)), $5 \cdot 10^6$ (E2(b), E3) \\
 Współczynnik dyskontowania $\gamma$ & 0{,}99 \\
 Współczynnik uczenia (Adam) & $10^{-4}$ \\
 Rozmiar minipaczki & 128 \\
@@ -477,110 +382,166 @@ Prawdopodobieństwo skoku w~akcji losowej & 0{,}1 \\
 Długość zwrotu $n$ & 1 (wariant $n$-krokowy: 5) \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
+
+\paragraph{Wstępne przebiegi.} Wstępne uczenie DQN i~Double DQN ($10^6$
+kroków, ziarno~0) dało agentów, którzy utrzymywali wysokość, ale ginęli
+wyłącznie na kolcach bocznych, przy niestabilnym wyniku walidacyjnym.
+Różnica $Q(s, 1) - Q(s, 0)$ wynosiła ok.~1\% wartości $Q$, a~agent skakał
+kilkukrotnie częściej niż heurystyka. Krótkie próby (wyższy współczynnik
+uczenia, powtarzanie akcji przez 4~klatki, skalowanie nagrody) nie dały
+wyraźnej poprawy. Uzasadnia to rozszerzenia $n$-step i~dueling oraz plan
+z~p.~5.
 
 \section{Plan eksperymentów}
 
-Eksperymenty dotyczą agenta uczącego się z~p.~4.4. Środowisko, funkcja
-nagrody i~poziom trudności (\emph{Medium}) są we wszystkich
-eksperymentach takie same jak w~p.~3, a~punktem odniesienia są agenci
-bazowi z~p.~4.3. Zmieniane są tylko algorytm, długość uczenia i~ziarno
-losowe.
+Eksperymenty dotyczą agenta z~p.~4.4; środowisko, poziom \emph{Medium}
+i~nagroda, według której agent jest oceniany, są wszędzie takie jak
+w~p.~3. Każdy eksperyment buduje na poprzednim i~sprawdza inną możliwą
+przyczynę tego, że agent nie trafia w~lukę: algorytm (E1), sposób
+przedstawienia zadania i~uczenia (E2) oraz brak wiedzy, którą agent musi
+sam odkryć z~nagród (E3).
 
 \begin{center}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}}
 \toprule
 Eksperyment & Co jest zmieniane? & Co jest mierzone? \\
 \midrule
-E1 & wariant algorytmu: DQN, Double DQN, Double DQN + $n$-step ($n = 5$),
-Double DQN + dueling, Double DQN + $n$-step + dueling; $10^6$ kroków
-uczenia, ziarno 0
-& średni zwrot, wynik (liczba odbić), długość epizodu i~przyczyny śmierci
-na ziarnach testowych; przebieg wyniku walidacyjnego w~trakcie uczenia \\
-E2 & długość uczenia najlepszego wariantu z~E1: $5 \cdot 10^6$ zamiast
-$10^6$ kroków
-& te same metryki; czy wynik walidacyjny rośnie po $10^6$ kroków, czy
-utrzymuje się na stałym poziomie \\
-E3 & ziarno losowe uczenia (0, 1, 2) dla wariantu i~długości z~E2
-& rozrzut metryk testowych między ziarnami; czy różnice między
-wariantami w~E1 są większe od tego rozrzutu \\
+E1 &
+Wariant algorytmu ($10^6$ kroków, kolce jak w~p.~3.2):
+\begin{itemize}[nosep,leftmargin=*,topsep=2pt]
+    \item DQN,
+    \item Double DQN,
+    \item Double DQN + $n$-step ($n = 5$) + dueling.
+\end{itemize}
+&
+Metryki testowe i~ich rozrzut między ziarnami; przebieg wyniku
+walidacyjnego. \\
+\midrule
+E2 &
+Dla wariantu z~E1:
+\begin{itemize}[nosep,leftmargin=*,topsep=2pt]
+    \item[(a)] kolce względne, a~przy nich po jednej zmianie: brak nagrody
+    za monetę, prioritized replay, powtarzanie akcji ($k = 2$);
+    $10^6$ kroków,
+    \item[(b)] konfiguracja końcowa ze zmian wybranych w~(a);
+    $5 \cdot 10^6$ kroków.
+\end{itemize}
+&
+Które zmiany poprawiają wynik; ile daje ich połączenie przy dłuższym
+uczeniu. \\
+\midrule
+E3 &
+Konfiguracja końcowa z~E2 (decyzja w~każdej klatce) z~demonstracjami
+planera (DQfD) i~bez nich; $5 \cdot 10^6$ kroków. Odniesienie: PPO
+i~planer.
+&
+Czy demonstracje przyspieszają uczenie i~podnoszą wynik końcowy; jak
+daleko agent jest od planera. \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{Uzasadnienie doboru eksperymentów.} Wstępne przebiegi
-z~p.~4.4 pokazały, że agent DQN uczy się utrzymywać wysokość, ale nie
-trafia w~lukę między kolcami na ścianie bocznej. Eksperymenty sprawdzają
-kolejno możliwe przyczyny tego zachowania:
+\paragraph{Uzasadnienie.} Wstępne przebiegi (p.~4.4) pokazały, że agent
+utrzymuje wysokość, ale nie trafia w~lukę.
 \begin{itemize}
-    \item E1 -- czy ograniczeniem jest sam algorytm. Każde z~rozszerzeń
-    odpowiada na inny problem: Double DQN ogranicza zawyżanie wartości
-    $Q$, zwrot $n$-krokowy szybciej przenosi karę za kolizję do stanów,
-    w~których zapadła decyzja o~skoku (przelot przez planszę trwa ok.~114
-    klatek), a~architektura dueling oddziela wartość stanu od przewagi
-    akcji, co ma znaczenie, gdy różnica $Q(s, 1) - Q(s, 0)$ stanowi
-    ok.~1--2\% wartości $Q$.
-    \item E2 -- czy agent jest niedouczony, czy osiągnął granicę
-    możliwości metody; bez tego wynik po $10^6$ kroków byłby
-    niejednoznaczny.
-    \item E3 -- czy różnice obserwowane w~E1 przekraczają zmienność
-    wynikającą z~losowości uczenia.
+    \item E1: Double DQN ogranicza zawyżanie $Q$, a~$n$-step i~dueling
+    odpowiadają na rzadką, opóźnioną karę i~małą różnicę
+    $Q(s, 1) - Q(s, 0)$.
+    \item E2: w~zapisie z~p.~3.2 ten sam układ kolców względem ptaka
+    wygląda inaczej na każdej wysokości. Pozostałe zmiany dotyczą sygnału
+    uczącego (nagroda za monetę), doboru przejść do uczenia (PER) oraz
+    częstości decyzji (powtarzanie akcji).
+    \item E3: planer z~p.~4.3 korzysta z~tej samej obserwacji i~fizyki gry,
+    więc może być ekspertem; demonstracje pokazują dobrą grę, a~strata
+    marginesowa -- klatki, w~których jedna akcja jest wyraźnie gorsza.
 \end{itemize}
-Każdy wariant w~E1 różni się od pozostałych jedną flagą przy tym samym
-MDP i~tych samych hiperparametrach, co pozwala przypisać zmianę wyniku
-konkretnemu rozszerzeniu. Nie prowadzono szerokiego strojenia
-hiperparametrów: krótkie próby z~p.~4.4 (wyższy współczynnik uczenia
-z~aktualizacją co krok, powtarzanie akcji przez 4~klatki, skalowanie
-nagrody) nie dały wyraźnej poprawy, a~liczba kombinacji szybko rośnie.
-Nie porównywano też innych rodzin algorytmów (np.~PPO), ponieważ
-celem jest zbadanie wariantów DQN przy niezmienionym sformułowaniu
-problemu.
+Każda konfiguracja w~E2(a) różni się od odniesienia jedną zmianą. Nie
+są planowane cechy obserwacji z~wiedzą o~fizyce gry ani strojenie
+hiperparametrów (każdy przebieg trwa kilka godzin).
 
-\paragraph{Długość uczenia.} Uczenie jest ograniczone liczbą kroków
-środowiska, a~nie epizodów, ponieważ długość epizodu rośnie wraz
-z~umiejętnościami agenta. W~E1 jest to $10^6$ kroków (ok.~4,6~h gry przy
-60~klatkach na sekundę), a~w~E2 i~E3 -- $5 \cdot 10^6$ kroków.
+\paragraph{Oczekiwane wyniki.} E1: niewielka poprawa; różnice rzędu
+rozrzutu między ziarnami wskazywałyby, że ograniczeniem nie jest
+algorytm. E2: największa poprawa od kolców względnych, a~połączenie
+korzystnych zmian powinno dać najlepszy wynik.
+E3: demonstracje powinny przyspieszyć początek uczenia; otwarte jest, czy
+podniosą wynik końcowy, bo strata marginesowa może kłócić się z~tym, czego
+agent uczy się z~nagród. Agent nie powinien zbliżyć się do planera.
 
-\paragraph{Powtórzenia.} E1 jest wykonywany dla jednego ziarna na
-wariant (5~przebiegów). Ponieważ pojedynczy przebieg nie
-pozwala ocenić, czy różnica między wariantami nie wynika z~losowości
-uczenia, E3 powtarza najlepszy wariant dla trzech ziaren. Rozrzut wyników
-między tymi ziarnami służy jako miara szumu przy interpretacji E1.
+\paragraph{Wybór konfiguracji.} Decyzje opierają się na średnim (po
+ziarnach) zwrocie walidacyjnym najlepszego checkpointu, nigdy na wynikach
+testowych. Do E2 i~E3 przechodzi najlepszy wariant z~E1. Zmiana z~E2(a)
+trafia do konfiguracji końcowej, jeśli podnosi zwrot walidacyjny
+względem kolców względnych o~co najmniej 20 (dwie kolizje mniej na
+epizod). W~E3 powtarzanie akcji jest wyłączone, bo planer decyduje
+w~każdej klatce.
 
-\paragraph{Parametry uczenia.} We wszystkich eksperymentach użyto
-hiperparametrów z~tabeli w~p.~4.4; zmieniają się jedynie flagi wariantu
-(\texttt{double}, \texttt{n\_step}, \texttt{dueling}), liczba kroków
-uczenia i~ziarno. Harmonogram $\epsilon$ (spadek w~ciągu 300\,000
-kroków) jest taki sam w~przebiegach $10^6$ i~$5 \cdot 10^6$ kroków, więc
-dłuższe uczenie nie wydłuża fazy eksploracji.
+\paragraph{Szczegóły zmian.} \emph{Kolce względne}: wektor 14~slotów jest
+przesunięty tak, że element $j$ opisuje slot $k - 7 + j$, gdzie $k$ to slot
+ptaka; sloty poza ścianą mają wartość~1. \emph{Brak nagrody za monetę}: 0 zamiast $+10$.
+\emph{Prioritized replay}: $\alpha = 0{,}6$, $\beta$ od
+0{,}4 do 1. \emph{Powtarzanie akcji}: decyzja co 2~klatki, skok tylko w~pierwszej
+klatce bloku. Zmiana nagrody działa tylko w~uczeniu; walidacja i~test używają
+nagrody z~p.~3.
 
-\paragraph{Metryki.} Każdy model (checkpoint wybrany na ziarnach
-walidacyjnych) jest oceniany przy $\epsilon = 0$ na tych samych
-200~epizodach testowych (ziarna 20\,000--20\,199). Raportowane są:
-\begin{itemize}
-    \item średni zwrot (główna miara, bo jest optymalizowany przez agenta),
-    \item wynik -- liczba odbić od ścian w~epizodzie (średnia, odchylenie
-    standardowe, mediana),
-    \item długość epizodu w~krokach i~liczba zebranych monet,
-    \item odsetek epizodów przetrwanych do limitu 10\,000 kroków,
-    \item liczba śmierci na kolcach bocznych, suficie i~podłodze -- pokazuje,
-    której części zadania agent się nie nauczył.
-\end{itemize}
-Proces uczenia jest opisywany przez wynik walidacyjny (20~epizodów co
-25\,000 kroków) i~zwroty epizodów treningowych.
+\paragraph{Uczenie z~demonstracjami (E3).} W~E3 zostanie dodane DQfD
+\cite{hester2018}: przejścia z~20~epizodów planera (ok.~200\,000 klatek,
+osobne ziarna) trafią do stałego bufora demonstracji, z~nagrodą liczoną
+tą samą funkcją co dla agenta. Najpierw sieć będzie uczona przez 50\,000 kroków
+gradientu tylko na demonstracjach, potem jak DQN, ale 25\% każdej
+minipaczki będzie pochodzić z~demonstracji. Dla przejść z~demonstracji do straty
+TD zostanie dodana z~wagą $\lambda = 1$ strata marginesowa
+\begin{equation}
+    J_E(s) = \max_{a} \bigl[ Q(s, a) + m\,\mathbb{1}[a \notin A^*(s)] \bigr]
+           - \max_{a \in A^*(s)} Q(s, a),
+    \qquad m = 0{,}8,
+\end{equation}
+gdzie $A^*(s)$ to akcje, których wartość w~tablicy planera jest co najwyżej
+o~$\delta = 20$ niższa od najlepszej. W~większości klatek obie akcje są
+dopuszczalne i~strata wynosi 0, więc kara dotyczy tylko klatek, w~których
+jedna akcja wyraźnie szkodzi. Po pretreningu $\epsilon$ będzie maleć od 0{,}1,
+a~agent będzie decydować w~każdej klatce (bez powtarzania akcji), jak planer.
 
-\paragraph{Warianty środowiska.} Nie badano innych poziomów trudności ani
-innych funkcji nagrody. Analiza w~p.~4.4 wskazuje, że agent ma trudność
-z~samym celowaniem w~lukę już na poziomie \emph{Medium}, więc zmiana
-poziomu lub nagrody utrudniłaby porównanie wariantów algorytmu, nie
-odpowiadając na główne pytanie projektu.
+\paragraph{Liczba kroków uczenia.} Uczenie jest ograniczone liczbą kroków,
+a~nie epizodów, bo długość epizodu rośnie z~umiejętnościami agenta:
+$10^6$ kroków w~E1 i~E2(a) oraz $5 \cdot 10^6$ w~E2(b) i~E3. Pretrening DQfD (50\,000 kroków gradientu)
+nie jest wliczany.
 
-\paragraph{Porównanie z~agentem bazowym.} Agenci bazowi są oceniani na
-tych samych ziarnach testowych i~tymi samymi metrykami. Agent losowy
-($p = 0{,}04$) wyznacza dolną granicę, a~agent heurystyczny -- poziom
-osiągalny przy znajomości fizyki gry. Agent uczący się jest uznawany za
-skuteczny, jeżeli wyraźnie przewyższa agenta losowego; zbliżenie się do
-wyniku heurystyki oznaczałoby, że nauczył się celować w~lukę.
+\paragraph{Powtórzenia.} Każda konfiguracja jest uczona dla trzech ziaren
+(0, 1, 2): 9~przebiegów w~E1, 12 w~E2(a), 3 w~E2(b) i~6 w~E3.
+Raportowana jest średnia i~odchylenie standardowe między ziarnami.
+
+\paragraph{Parametry uczenia.} Hiperparametry z~tabeli~\ref{tab:hiperparametry},
+o~ile zmiana nie mówi inaczej; harmonogram $\epsilon$ nie zależy od
+długości uczenia.
+
+\paragraph{Metryki.} Checkpoint wybrany na walidacji jest oceniany przy
+$\epsilon = 0$ na 200~ziarnach testowych (20\,000--20\,199): średni zwrot
+(główna miara), wynik (liczba odbić), długość epizodu, monety, odsetek
+epizodów do limitu oraz liczba śmierci na kolcach bocznych, suficie
+i~podłodze. Uczenie opisuje zwrot i~wynik walidacyjny (20~epizodów co
+25\,000 kroków).
+
+\paragraph{Prezentacja wyników.} W~p.~6: tabela metryk testowych dla
+każdego eksperymentu wraz z~agentami bazowymi, wykresy wyniku
+walidacyjnego w~trakcie uczenia oraz zestawienie przyczyn śmierci.
+
+\paragraph{Warianty środowiska i~nagrody.} Wszystkie eksperymenty używają
+poziomu \emph{Medium}; zmiana poziomu utrudniłaby porównanie z~agentami
+bazowymi. Wariant nagrody (brak nagrody za monetę)
+bada E2(a).
+
+\paragraph{Porównanie z~agentem bazowym.} Agenci z~p.~4.3 są oceniani na
+tych samych ziarnach i~metrykami; na wykresach ich poziomy liczone są na
+ziarnach walidacyjnych. Agent losowy to dolna granica, heurystyka --
+poziom prostej reguły, planer -- górna granica przy tej samej obserwacji.
+W~E3 dodatkowym odniesieniem jest PPO
+(Stable-Baselines3, kolce względne, $5 \cdot 10^6$ kroków, bez strojenia).
+Agent jest uznawany za skuteczny, jeśli wyraźnie przewyższa agenta
+losowego; zbliżenie do heurystyki oznaczałoby, że nauczył się celować
+w~lukę.
 
 \section{Wyniki}
 
@@ -651,11 +612,20 @@ Student powinien także wyjaśnić, które elementy wygenerowane lub zasugerowan
 
 \section{Literatura}
 
-W tej sekcji należy wskazać wykorzystane źródła: książki, artykuły naukowe, dokumentację bibliotek, materiały wykładowe oraz inne źródła użyte podczas pracy nad projektem.
-
+\begingroup
+\renewcommand{\section}[2]{}
 \begin{thebibliography}{9}
-\bibitem{sutton_barto}
-R. S. Sutton, A. G. Barto, \textit{Reinforcement Learning: An Introduction}, 2nd ed., MIT Press, 2018.
+\bibitem{sutton_barto} R. S. Sutton, A. G. Barto, \textit{Reinforcement
+Learning: An Introduction}, 2nd ed., MIT Press, 2018.
+\bibitem{mnih2015} V. Mnih i~in., \textit{Human-level control through deep
+reinforcement learning}, Nature 518, 2015.
+\bibitem{vanhasselt2016} H. van Hasselt, A. Guez, D. Silver, \textit{Deep
+Reinforcement Learning with Double Q-learning}, AAAI, 2016.
+\bibitem{wang2016} Z. Wang i~in., \textit{Dueling Network Architectures for
+Deep Reinforcement Learning}, ICML, 2016.
+\bibitem{hester2018} T. Hester i~in., \textit{Deep Q-learning from
+Demonstrations}, AAAI, 2018.
 \end{thebibliography}
+\endgroup
 
 \end{document}

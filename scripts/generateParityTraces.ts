@@ -8,7 +8,7 @@ import { GamePanel, SPIKE_SLOTS } from "../src/gamepanel";
 import { intersects, Rect } from "../src/gameobject";
 import { SPIKE_HEIGHT } from "../src/spike";
 import { MemoryStorage } from "../src/storage";
-import { seededRng } from "../tests/rng";
+import { seededRng } from "./rng";
 
 const LEVEL = 2;
 const DT = 1 / 60;

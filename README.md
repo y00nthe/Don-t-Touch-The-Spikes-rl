@@ -43,44 +43,46 @@ python -m venv .venv
 .venv/Scripts/activate            # Linux/macOS: source .venv/bin/activate
 pip install -e ".[test]"
 
-pytest                            # testy środowiska, agentów i zgodności z grą w TS
-python experiments/baselines.py   # strojenie i ewaluacja agentów bazowych -> results/baselines/
-python experiments/train_dqn.py   # uczenie DQN + test najlepszego modelu (katalog wyników: --out)
+pytest                                # testy (w tym zgodność portu gry z wersją w TS)
+python experiments/baselines.py       # agenci bazowi -> results/baselines/
+python experiments/planner.py         # planer (górna granica) -> results/planner/
 ```
 
-Warianty DQN włącza się flagami `--double`, `--n-step N` i `--dueling`; `--total-steps` i `--seed` ustawiają długość uczenia i ziarno, a `--out` katalog wyników. `--eval-only KATALOG_PRZEBIEGU` pomija uczenie i ponownie testuje zapisany `best_model.pt`. Eksperymenty z raportu:
+`train_dqn.py` uczy agenta DQN i testuje najlepszy model; warianty i zmiany włącza się flagami (lista: `--help`). Eksperymenty z raportu (każde polecenie dla `--seed 0`, `1` i `2`):
 
 ```bash
-# E1: porównanie wariantów (1M kroków) -> results/e1/
-python experiments/train_dqn.py --out results/e1
-python experiments/train_dqn.py --out results/e1 --double
-python experiments/train_dqn.py --out results/e1 --double --n-step 5
-python experiments/train_dqn.py --out results/e1 --double --dueling
-python experiments/train_dqn.py --out results/e1 --double --n-step 5 --dueling
-# E2/E3: dłuższe uczenie (5M kroków), trzy ziarna -> results/e2/
-python experiments/train_dqn.py --out results/e2 --double --dueling --total-steps 5000000 --seed 0   # oraz --seed 1, --seed 2
+DQN="python experiments/train_dqn.py --double --n-step 5 --dueling"
+FINAL="--relative-spikes --prioritized --coin-reward 0 --total-steps 5000000"
 
-python experiments/summarize_runs.py results/e1   # tabela zbiorcza -> results/e1/summary.md
-python experiments/summarize_runs.py results/e2   # -> results/e2/summary.md
+# E1: warianty algorytmu (1M kroków)
+python experiments/train_dqn.py --out results/e1 --seed 0     # oraz: --double
+$DQN --out results/e1 --seed 0
+
+# E2(a): kolce względne i pojedyncze zmiany (1M kroków)
+$DQN --out results/e2_reprezentacja --relative-spikes --seed 0
+$DQN --out results/e2_reprezentacja --relative-spikes --prioritized --seed 0 --run-name per_seed0
+#   analogicznie: --coin-reward 0, --action-repeat 2
+
+# E2(b): konfiguracja końcowa (5M kroków)
+$DQN --out results/e3_dlugosc $FINAL --action-repeat 2 --seed 0 --run-name dqn_koncowa_seed0
+
+# E3: konfiguracja końcowa z decyzją w każdej klatce (punkt odniesienia dla DQfD)
+$DQN --out results/e3_dlugosc $FINAL --seed 0 --run-name dqn_najlepszy_seed0
+
+python experiments/summarize_runs.py results/e1 --pack   # wszystkie przebiegi w jednym results/e1/summary.json
 ```
 
-Wszyscy agenci są testowani na tych samych seedach (`rl/dtts_rl/seeds.py`).
-
-Port logiki gry (`rl/dtts_rl/game.py`) jest sprawdzany testem zgodności z wersją
-w TypeScript: `npm run parity:traces` generuje referencyjne przebiegi
-(`rl/tests/fixtures/parity_traces.json.gz`), a `rl/tests/test_parity.py`
-porównuje z nimi stan gry po każdym kroku (dokładna równość liczb).
+Wyniki są zapisywane w JSON, po jednym `summary.json` na eksperyment. Wszyscy agenci są testowani na tych samych seedach (`rl/dtts_rl/seeds.py`). Zgodność portu gry (`rl/dtts_rl/game.py`) z wersją w TS sprawdza `rl/tests/test_parity.py` na przebiegach z `npm run parity:traces`.
 
 ## Struktura repozytorium
 
 ```
 src/          kod gry
-tests/        testy logiki gry
-scripts/      generator przebiegów referencyjnych do testu zgodności
-rl/dtts_rl/   środowisko DTTSEnv (port gry do Pythona) i agenci bazowi
-rl/tests/     testy Pythona (zgodność z TS, środowisko, agenci)
+scripts/      generator przebiegów referencyjnych do testu zgodności (i jego RNG)
+rl/dtts_rl/   pakiet Pythona: port gry, środowisko DTTSEnv, agenci bazowi, planer, DQN
+rl/tests/     testy Pythona (zgodność z TS, środowisko, agenci, DQN)
 experiments/  skrypty eksperymentów RL
-results/      wyniki, wykresy i logi z uczenia
+results/      wyniki eksperymentów (po jednym summary.json na eksperyment)
 report/       raport projektowy (LaTeX + PDF)
 public/       zasoby gry (grafika monety)
 ```
