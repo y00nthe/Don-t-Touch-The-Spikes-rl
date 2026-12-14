@@ -444,104 +444,51 @@ daleko agent jest od planera. \\
 \end{tabular}
 \end{center}
 
-\paragraph{Uzasadnienie.} Wstępne przebiegi (p.~4.4) pokazały, że agent
-utrzymuje wysokość, ale nie trafia w~lukę.
-\begin{itemize}
-    \item E1: Double DQN ogranicza zawyżanie $Q$, a~$n$-step i~dueling
-    odpowiadają na rzadką, opóźnioną karę i~małą różnicę
-    $Q(s, 1) - Q(s, 0)$.
-    \item E2: w~zapisie z~p.~3.2 ten sam układ kolców względem ptaka
-    wygląda inaczej na każdej wysokości. Pozostałe zmiany dotyczą sygnału
-    uczącego (nagroda za monetę), doboru przejść do uczenia (PER) oraz
-    częstości decyzji (powtarzanie akcji).
-    \item E3: planer z~p.~4.3 korzysta z~tej samej obserwacji i~fizyki gry,
-    więc może być ekspertem; demonstracje pokazują dobrą grę, a~strata
-    marginesowa -- klatki, w~których jedna akcja jest wyraźnie gorsza.
-\end{itemize}
-Każda konfiguracja w~E2(a) różni się od odniesienia jedną zmianą. Nie
-są planowane cechy obserwacji z~wiedzą o~fizyce gry ani strojenie
-hiperparametrów (każdy przebieg trwa kilka godzin).
-
-\paragraph{Oczekiwane wyniki.} E1: niewielka poprawa; różnice rzędu
-rozrzutu między ziarnami wskazywałyby, że ograniczeniem nie jest
-algorytm. E2: największa poprawa od kolców względnych, a~połączenie
-korzystnych zmian powinno dać najlepszy wynik.
-E3: demonstracje powinny przyspieszyć początek uczenia; otwarte jest, czy
-podniosą wynik końcowy, bo strata marginesowa może kłócić się z~tym, czego
-agent uczy się z~nagród. Agent nie powinien zbliżyć się do planera.
+\paragraph{Uzasadnienie.} Double DQN ogranicza zawyżanie $Q$, a~$n$-step
+i~dueling odpowiadają na rzadką, opóźnioną karę (E1). W~zapisie z~p.~3.2
+ten sam układ kolców wygląda inaczej na każdej wysokości ptaka, dlatego
+w~E2 kolce są opisywane względem niego: element $j$ wektora 14~slotów
+opisuje slot $k - 7 + j$, gdzie $k$ to slot ptaka, a~sloty poza ścianą
+mają wartość~1. Pozostałe zmiany w~E2 to brak nagrody za monetę (0 zamiast
+$+10$, tylko w~uczeniu), prioritized replay ($\alpha = 0{,}6$, $\beta$ od 0{,}4 do 1)
+i~decyzja co 2~klatki. W~E3 ekspertem jest planer z~p.~4.3; demonstracje
+są wykorzystywane metodą DQfD \cite{hester2018}. Oczekiwana jest niewielka
+różnica w~E1, największa poprawa od kolców względnych w~E2 oraz szybszy
+początek uczenia z~demonstracjami w~E3.
 
 \paragraph{Wybór konfiguracji.} Decyzje opierają się na średnim (po
 ziarnach) zwrocie walidacyjnym najlepszego checkpointu, nigdy na wynikach
-testowych. Do E2 i~E3 przechodzi najlepszy wariant z~E1. Zmiana z~E2(a)
-trafia do konfiguracji końcowej, jeśli podnosi zwrot walidacyjny
-względem kolców względnych o~co najmniej 20 (dwie kolizje mniej na
-epizod). W~E3 powtarzanie akcji jest wyłączone, bo planer decyduje
-w~każdej klatce.
-
-\paragraph{Szczegóły zmian.} \emph{Kolce względne}: wektor 14~slotów jest
-przesunięty tak, że element $j$ opisuje slot $k - 7 + j$, gdzie $k$ to slot
-ptaka; sloty poza ścianą mają wartość~1. \emph{Brak nagrody za monetę}: 0 zamiast $+10$.
-\emph{Prioritized replay}: $\alpha = 0{,}6$, $\beta$ od
-0{,}4 do 1. \emph{Powtarzanie akcji}: decyzja co 2~klatki, skok tylko w~pierwszej
-klatce bloku. Zmiana nagrody działa tylko w~uczeniu; walidacja i~test używają
-nagrody z~p.~3.
-
-\paragraph{Uczenie z~demonstracjami (E3).} W~E3 zostanie dodane DQfD
-\cite{hester2018}: przejścia z~20~epizodów planera (ok.~200\,000 klatek,
-osobne ziarna) trafią do stałego bufora demonstracji, z~nagrodą liczoną
-tą samą funkcją co dla agenta. Najpierw sieć będzie uczona przez 50\,000 kroków
-gradientu tylko na demonstracjach, potem jak DQN, ale 25\% każdej
-minipaczki będzie pochodzić z~demonstracji. Dla przejść z~demonstracji do straty
-TD zostanie dodana z~wagą $\lambda = 1$ strata marginesowa
-\begin{equation}
-    J_E(s) = \max_{a} \bigl[ Q(s, a) + m\,\mathbb{1}[a \notin A^*(s)] \bigr]
-           - \max_{a \in A^*(s)} Q(s, a),
-    \qquad m = 0{,}8,
-\end{equation}
-gdzie $A^*(s)$ to akcje, których wartość w~tablicy planera jest co najwyżej
-o~$\delta = 20$ niższa od najlepszej. W~większości klatek obie akcje są
-dopuszczalne i~strata wynosi 0, więc kara dotyczy tylko klatek, w~których
-jedna akcja wyraźnie szkodzi. Po pretreningu $\epsilon$ będzie maleć od 0{,}1,
-a~agent będzie decydować w~każdej klatce (bez powtarzania akcji), jak planer.
+testowych. Do E2 przechodzi najlepszy wariant z~E1, a~zmiana z~E2(a)
+trafia do konfiguracji końcowej, jeśli podnosi zwrot walidacyjny o~co
+najmniej 20 (dwie kolizje mniej na epizod). W~E3 agent decyduje w~każdej
+klatce, jak planer.
 
 \paragraph{Liczba kroków uczenia.} Uczenie jest ograniczone liczbą kroków,
 a~nie epizodów, bo długość epizodu rośnie z~umiejętnościami agenta:
-$10^6$ kroków w~E1 i~E2(a) oraz $5 \cdot 10^6$ w~E2(b) i~E3. Pretrening DQfD (50\,000 kroków gradientu)
-nie jest wliczany.
+$10^6$ kroków w~E1 i~E2(a) oraz $5 \cdot 10^6$ w~E2(b) i~E3.
 
 \paragraph{Powtórzenia.} Każda konfiguracja jest uczona dla trzech ziaren
 (0, 1, 2): 9~przebiegów w~E1, 12 w~E2(a), 3 w~E2(b) i~6 w~E3.
 Raportowana jest średnia i~odchylenie standardowe między ziarnami.
 
 \paragraph{Parametry uczenia.} Hiperparametry z~tabeli~\ref{tab:hiperparametry},
-o~ile zmiana nie mówi inaczej; harmonogram $\epsilon$ nie zależy od
-długości uczenia.
+o~ile zmiana nie mówi inaczej. Hiperparametry nie są strojone (każdy
+przebieg trwa kilka godzin).
 
-\paragraph{Metryki.} Checkpoint wybrany na walidacji jest oceniany przy
-$\epsilon = 0$ na 200~ziarnach testowych (20\,000--20\,199): średni zwrot
-(główna miara), wynik (liczba odbić), długość epizodu, monety, odsetek
-epizodów do limitu oraz liczba śmierci na kolcach bocznych, suficie
-i~podłodze. Uczenie opisuje zwrot i~wynik walidacyjny (20~epizodów co
-25\,000 kroków).
-
-\paragraph{Prezentacja wyników.} W~p.~6: tabela metryk testowych dla
-każdego eksperymentu wraz z~agentami bazowymi, wykresy wyniku
-walidacyjnego w~trakcie uczenia oraz zestawienie przyczyn śmierci.
+\paragraph{Metryki.} Checkpoint wybrany na walidacji (20~epizodów co
+25\,000 kroków) jest oceniany przy $\epsilon = 0$ na 200~ziarnach
+testowych (20\,000--20\,199): średni zwrot (główna miara), wynik (liczba
+odbić), długość epizodu, monety oraz przyczyny śmierci.
 
 \paragraph{Warianty środowiska i~nagrody.} Wszystkie eksperymenty używają
-poziomu \emph{Medium}; zmiana poziomu utrudniłaby porównanie z~agentami
-bazowymi. Wariant nagrody (brak nagrody za monetę)
-bada E2(a).
+poziomu \emph{Medium}; wariant nagrody (brak nagrody za monetę) bada E2(a).
 
 \paragraph{Porównanie z~agentem bazowym.} Agenci z~p.~4.3 są oceniani na
-tych samych ziarnach i~metrykami; na wykresach ich poziomy liczone są na
-ziarnach walidacyjnych. Agent losowy to dolna granica, heurystyka --
-poziom prostej reguły, planer -- górna granica przy tej samej obserwacji.
-W~E3 dodatkowym odniesieniem jest PPO
-(Stable-Baselines3, kolce względne, $5 \cdot 10^6$ kroków, bez strojenia).
-Agent jest uznawany za skuteczny, jeśli wyraźnie przewyższa agenta
-losowego; zbliżenie do heurystyki oznaczałoby, że nauczył się celować
-w~lukę.
+tych samych ziarnach i~metrykami: agent losowy to dolna granica,
+heurystyka -- poziom prostej reguły, planer -- górna granica przy tej
+samej obserwacji. W~E3 dodatkowym odniesieniem jest PPO
+(Stable-Baselines3, kolce względne, $5 \cdot 10^6$ kroków). Agent jest
+uznawany za skuteczny, jeśli wyraźnie przewyższa agenta losowego.
 
 \section{Wyniki}
 
