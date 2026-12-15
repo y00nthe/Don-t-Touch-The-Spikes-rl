@@ -28,6 +28,7 @@ def main() -> None:
     p.add_argument("--n-step", type=int, default=defaults.n_step)
     p.add_argument("--dueling", action="store_true")
     p.add_argument("--prioritized", action="store_true")
+    p.add_argument("--per-alpha", type=float, default=defaults.per_alpha)
     p.add_argument("--relative-spikes", action="store_true")
     p.add_argument("--action-repeat", type=int, default=defaults.action_repeat)
     p.add_argument("--coin-reward", type=float, default=defaults.coin_reward)
@@ -36,6 +37,12 @@ def main() -> None:
     p.add_argument("--lr", type=float, default=defaults.lr)
     p.add_argument("--eps-decay-steps", type=int, default=defaults.eps_decay_steps)
     p.add_argument("--eps-start", type=float, default=defaults.eps_start)
+    p.add_argument("--demos", default=defaults.demos)
+    p.add_argument("--demo-ratio", type=float, default=defaults.demo_ratio)
+    p.add_argument("--demo-margin", type=float, default=defaults.demo_margin)
+    p.add_argument("--demo-lambda", type=float, default=defaults.demo_lambda)
+    p.add_argument("--demo-delta", type=float, default=defaults.demo_delta)
+    p.add_argument("--demo-pretrain-steps", type=int, default=defaults.demo_pretrain_steps)
     p.add_argument("--explore-jump-prob", type=float, default=defaults.explore_jump_prob)
     p.add_argument("--eval-interval", type=int, default=defaults.eval_interval)
     p.add_argument("--learning-starts", type=int, default=defaults.learning_starts)
@@ -67,6 +74,7 @@ def main() -> None:
         n_step=args.n_step,
         dueling=args.dueling,
         prioritized=args.prioritized,
+        per_alpha=args.per_alpha,
         relative_spikes=args.relative_spikes,
         action_repeat=args.action_repeat,
         coin_reward=args.coin_reward,
@@ -75,6 +83,12 @@ def main() -> None:
         lr=args.lr,
         eps_decay_steps=args.eps_decay_steps,
         eps_start=args.eps_start,
+        demos=str(args.demos) if args.demos else "",
+        demo_ratio=args.demo_ratio,
+        demo_margin=args.demo_margin,
+        demo_lambda=args.demo_lambda,
+        demo_delta=args.demo_delta,
+        demo_pretrain_steps=args.demo_pretrain_steps,
         explore_jump_prob=args.explore_jump_prob,
         eval_interval=args.eval_interval,
         learning_starts=args.learning_starts,

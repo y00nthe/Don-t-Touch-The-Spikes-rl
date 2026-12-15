@@ -13,6 +13,7 @@ from .config import (
     HEIGHT,
     LEVELS,
     MAX_DT,
+    GAP_SLOTS,
     MIN_FREE_SLOTS,
     SPIKE_DELAY_TIME,
     SPIKE_HEIGHT,
@@ -136,8 +137,12 @@ class Game:
     def _generate_spikes(self) -> None:
         left_side = self.bird.vx < 0
         slots = list(range(SPIKE_SLOTS))
-
         count = self.spike_count()
+        # losowe okno GAP_SLOTS sąsiednich miejsc zostaje wolne
+        gap = math.floor(self.rng() * (SPIKE_SLOTS - GAP_SLOTS + 1))
+        slots = [s for s in slots if not gap <= s < gap + GAP_SLOTS]
+        count = min(count, len(slots))
+
         for i in range(count):
             j = i + math.floor(self.rng() * (len(slots) - i))
             slots[i], slots[j] = slots[j], slots[i]

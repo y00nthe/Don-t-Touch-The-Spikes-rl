@@ -17,6 +17,7 @@ COIN_SIZE = 30
 
 SPIKE_SLOTS = (HEIGHT - 2 * WALL_MARGIN) // SPIKE_HEIGHT
 MIN_FREE_SLOTS = 4
+GAP_SLOTS = 3  # tyle sąsiednich miejsc na każdej ścianie zawsze zostaje wolnych
 
 LEVELS = {
     1: (150, 2),

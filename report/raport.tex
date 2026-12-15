@@ -1,5 +1,6 @@
 \documentclass[12pt]{article}
 \input{article_style.tex}
+\usepackage{placeins}
 
 \title{Raport projektowy\\Uczenie się ze wzmocnieniem}
 \author{Karolina Działowska\\}
@@ -56,7 +57,7 @@ podłodze), przy jednoczesnym zbieraniu monet pojawiających się na planszy.
 Idealny agent dotrwałby do obcięcia epizodu (10\,000 kroków, ok.~87~odbić)
 w~każdym epizodzie. Za skuteczne uznaje się działanie agenta, który osiąga
 wyraźnie wyższy wynik niż agent losowy (p.~5); poziomem odniesienia dla
-dobrej gry jest agent heurystyczny, a~górną granicą -- planer (p.~4.3).
+dobrej gry jest agent heurystyczny (p.~4.3).
 
 \subsection{Uzasadnienie zastosowania uczenia się ze wzmocnieniem}
 
@@ -189,9 +190,12 @@ terminalnym.
     \item Bezszumowa, deterministyczna obserwacja i~brak opóźnień -- akcja
     działa w~kroku, w~którym została wybrana.
     \item Ściana ma 14~slotów po 36~px; kolców jest
-    $\min(f + \lfloor \text{wynik} / 5 \rfloor,\ 10)$, więc co najmniej
-    4~sloty są zawsze wolne. Po odbiciu kolce znikają, a~nowe pojawiają się
-    na ścianie docelowej po 0{,}3~s (do tego czasu sloty są zerowe).
+    $\min(f + \lfloor \text{wynik} / 5 \rfloor,\ 10)$. Przy
+    każdym pojawieniu się kolców losowane jest położenie luki z~trzech
+    sąsiednich slotów (108~px), która zawsze zostaje wolna, a~kolce są
+    rozmieszczane losowo na pozostałych 11~slotach. Po odbiciu kolce
+    znikają, a~nowe pojawiają się na ścianie docelowej po 0{,}3~s (do tego
+    czasu sloty są zerowe).
     \item Na planszy jest najwyżej jedna moneta; kolejna pojawia się przy
     odbiciu, gdy wynik jest wielokrotnością 3, a~poprzednia została zebrana.
     \item Agent jest uczony na poziomie Medium: prędkość pozioma 200~px/s,
@@ -216,13 +220,16 @@ repozytorium/
 |   |   |-- game.py      port logiki gry do Pythona
 |   |   |-- env.py       środowisko DTTSEnv (gymnasium)
 |   |   |-- agents.py    agent losowy i heurystyczny
-|   |   |-- planner.py   planer (górna granica i ekspert dla E3)
 |   |   |-- dqn.py       DQN i warianty (Double, n-step, dueling, PER)
+|   |   |-- demos.py     demonstracje eksperta (DQfD)
 |   |   |-- evaluation.py, seeds.py
 |   `-- tests/           testy Pythona (zgodność z TS, env, agenci, DQN)
-|-- experiments/         baselines.py, planner.py, train_dqn.py,
-|                        summarize_runs.py
+|-- experiments/         run_all.py (wszystkie eksperymenty),
+|                        baselines.py, train_dqn.py, train_sb3.py,
+|                        collect_demos.py, summarize_runs.py,
+|                        plot_learning.py
 |-- results/             wyniki w JSON (summary.json na eksperyment)
+|-- public/              zasoby gry (grafika monety)
 |-- pyproject.toml       zależności Pythona
 |-- report/              raport (LaTeX)
 `-- README.md            instrukcja uruchomienia
@@ -238,14 +245,16 @@ przy tym samym ziarnie obie wersje generują identyczne kolce i~monety.
 
 \paragraph{Test zgodności.} Skrypt
 \texttt{scripts/\allowbreak generateParityTraces.ts} zapisuje pełny stan
-oryginalnej gry po każdym kroku dla 9~par (ziarno,
+gry w~TypeScript po każdym kroku dla 9~par (ziarno,
 sekwencja akcji), obejmujących odbicia, monety, wzrost liczby kolców
 i~wszystkie trzy przyczyny śmierci. Test \texttt{rl/\allowbreak tests/\allowbreak test\_parity.py}
 odtwarza je w~Pythonie i~wymaga dokładnej równości wszystkich wartości,
 zdarzeń i~nagród; wykrywa nawet zmianę $\Delta t$ o~1~ulp.
 
-\paragraph{Interfejs.} \texttt{reset(seed)} tworzy grę na poziomie Medium
-z~danym ziarnem i~zwraca pierwszą obserwację. \texttt{step(a)} realizuje
+Osobny test sprawdza, że na każdej ścianie zawsze są wolne trzy sąsiednie
+sloty, a~liczba kolców rośnie z~wynikiem.
+
+\paragraph{Interfejs.} \texttt{reset(seed)} tworzy grę na poziomie Medium z~danym ziarnem i~zwraca pierwszą obserwację. \texttt{step(a)} realizuje
 kolejność z~p.~3.1 (skok, jedna aktualizacja gry z~$\Delta t = 1/60$~s),
 zwraca obserwację z~p.~3.2, nagrodę z~p.~3.4, flagi \texttt{terminated}
 (kolizja) i~\texttt{truncated} (10\,000 kroków) oraz w~\texttt{info}
@@ -259,12 +268,12 @@ wcześniej.
 
 \subsection{Agent bazowy}
 
-Zaimplementowano dwóch agentów bazowych i~planer. Wszyscy decydują
-wyłącznie na podstawie 19-elementowej obserwacji, tak jak agent uczący się.
+Zaimplementowano dwóch agentów bazowych. Obaj decydują wyłącznie na
+podstawie 19-elementowej obserwacji, tak jak agent uczący się.
 
 \paragraph{Agent losowy.} Skacze z~prawdopodobieństwem $p$ niezależnie od
 obserwacji. Spośród 13~wartości z~$[0{,}01;\ 0{,}30]$ najlepszy średni
-zwrot na ziarnach strojenia dało $p = 0{,}04$. Wyznacza dolną granicę.
+zwrot na ziarnach strojenia dało $p = 0{,}05$. Wyznacza dolną granicę.
 
 \paragraph{Agent heurystyczny.} Ze stałych fizyki gry przewiduje
 trajektorię ptaka do najbliższego odbicia (i~kilka klatek dalej) dla planów
@@ -272,22 +281,13 @@ trajektorię ptaka do najbliższego odbicia (i~kilka klatek dalej) dla planów
 odstęp od sufitu, podłogi i~kolców. Skacze, jeśli najlepszy plan zaczyna
 się skokiem teraz; gdy ściana jest daleko, utrzymuje się na wysokości
 najszerszej luki. Nie ma parametrów strojonych na danych (projektowano go
-na roboczych ziarnach 500--519). Słabo radzi sobie z~pojedynczymi wolnymi
-slotami (okno ok.~26~px), w~które plan z~jednym skokiem często nie trafia.
-
-\paragraph{Planer (górna granica).} Planer (\texttt{planner.py}) korzysta
-z~tej samej obserwacji i~fizyki, ale rozważa \emph{wszystkie} sekwencje
-skoków. Prędkość pionowa leży zawsze na siatce
-$v_y = -600 + s\,g\,\Delta t$, więc stan lotu opisuje trójka (klatki do
-końca horyzontu, $y$, $s$). Dla każdego układu kolców planer wyznacza
-programowaniem dynamicznym wstecz tablicę wartości (zapas od kolców,
-a~przy remisie odległość od środka planszy) z~horyzontem 20~klatek za
-odbiciem i~w~każdej klatce wybiera akcję o~lepszym następniku. Służy jako
-górna granica wyniku oraz jako ekspert w~E3; nie jest agentem uczącym się.
+na roboczych ziarnach 500--519). Rozważa tylko plany z~co najwyżej jednym
+skokiem do najbliższego odbicia, więc nie gra optymalnie. Służy też
+jako ekspert dostarczający demonstracji w~E3.
 
 \paragraph{Wyniki agentów bazowych.} Tabela~\ref{tab:bazowe} pokazuje wyniki
-na 200~ziarnach testowych (skrypty \texttt{experiments/baselines.py}
-i~\texttt{experiments/planner.py}); z~nimi będą porównywane eksperymenty.
+na 200~ziarnach testowych (skrypt \texttt{experiments/baselines.py});
+z~nimi będą porównywane eksperymenty.
 
 \begin{table}[htbp]
 \centering
@@ -300,21 +300,20 @@ S~-- sufit, P~-- podłoga.}
 \toprule
 Agent & Średni zwrot & Wynik (odbicia) & Długość epizodu & Śmierci B / S / P \\
 \midrule
-losowy ($p = 0{,}04$) & $-90{,}8 \pm 7{,}2$ & $0{,}45 \pm 0{,}60$ & $75 \pm 52$ & 58 / 54 / 88 \\
-heurystyczny & $494{,}4 \pm 218{,}0$ & $44{,}3 \pm 15{,}9$ & $5154 \pm 1821$ & 194 / 0 / 0 \\
-planer & $1033{,}1 \pm 28{,}4$ & $87{,}0 \pm 0{,}0$ & $10\,000 \pm 0$ & 0 / 0 / 0 \\
+losowy ($p = 0{,}05$) & $-92{,}7 \pm 5{,}0$ & $0{,}39 \pm 0{,}54$ & $63 \pm 34$ & 51 / 90 / 59 \\
+heurystyczny & $917{,}4 \pm 327{,}8$ & $72{,}6 \pm 22{,}1$ & $8370 \pm 2510$ & 78 / 0 / 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Heurystyka dotrwała do limitu w~3\% epizodów, planer -- we wszystkich.
-Heurystyka ginie wyłącznie na kolcach bocznych, więc trudnością jest
-trafienie w~wąską lukę, a~nie utrzymanie wysokości.
+Heurystyka dotrwała do limitu w~61\% epizodów, a~pozostałe zakończyła
+na kolcach bocznych, więc trudnością jest trafienie w~lukę, a~nie
+utrzymanie wysokości.
 
 \subsection{Agent uczący się}
 
-Zastosowano DQN \cite{mnih2015} (\texttt{dqn.py}, uruchamiany przez
-\texttt{experiments/train\_dqn.py}) z~trzema rozszerzeniami włączanymi
+Zastosowano DQN \cite{mnih2015} (kod w~\texttt{dqn.py},
+uruchamiany skryptem \texttt{train\_dqn.py}) z~trzema rozszerzeniami włączanymi
 flagami: Double DQN \cite{vanhasselt2016}, zwroty $n$-krokowe
 \cite{sutton_barto} i~architektura dueling \cite{wang2016}. Ich wpływ bada
 E1, pozostałe zmiany sposobu uczenia -- E2, a~uczenie z~demonstracjami
@@ -367,7 +366,7 @@ i~oceniany na ziarnach testowych.
 \toprule
 Parametr & Wartość \\
 \midrule
-Liczba kroków uczenia & $10^6$ (E1, E2(a)), $5 \cdot 10^6$ (E2(b), E3) \\
+Liczba kroków uczenia & $10^6$ (E1, E2(a)), $2 \cdot 10^6$ (E2(b)), $5 \cdot 10^6$ (E3) \\
 Współczynnik dyskontowania $\gamma$ & 0{,}99 \\
 Współczynnik uczenia (Adam) & $10^{-4}$ \\
 Rozmiar minipaczki & 128 \\
@@ -385,7 +384,7 @@ Długość zwrotu $n$ & 1 (wariant $n$-krokowy: 5) \\
 \end{table}
 
 \paragraph{Wstępne przebiegi.} Wstępne uczenie DQN i~Double DQN ($10^6$
-kroków, ziarno~0) dało agentów, którzy utrzymywali wysokość, ale ginęli
+kroków, ziarno~0, wcześniejsza wersja gry, jeszcze bez gwarantowanej luki) dało agentów, którzy utrzymywali wysokość, ale ginęli
 wyłącznie na kolcach bocznych, przy niestabilnym wyniku walidacyjnym.
 Różnica $Q(s, 1) - Q(s, 0)$ wynosiła ok.~1\% wartości $Q$, a~agent skakał
 kilkukrotnie częściej niż heurystyka. Krótkie próby (wyższy współczynnik
@@ -395,11 +394,11 @@ z~p.~5.
 
 \section{Plan eksperymentów}
 
-Eksperymenty dotyczą agenta z~p.~4.4; środowisko, poziom \emph{Medium}
-i~nagroda, według której agent jest oceniany, są wszędzie takie jak
-w~p.~3. Każdy eksperyment buduje na poprzednim i~sprawdza inną możliwą
+Eksperymenty dotyczą agenta z~p.~4.4; środowisko (poziom \emph{Medium})
+i~nagroda, według której agent jest oceniany, są
+wszędzie takie jak w~p.~3. Każdy eksperyment buduje na poprzednim i~sprawdza inną możliwą
 przyczynę tego, że agent nie trafia w~lukę: algorytm (E1), sposób
-przedstawienia zadania i~uczenia (E2) oraz brak wiedzy, którą agent musi
+przedstawienia zadania i~hiperparametry uczenia (E2) oraz brak wiedzy, którą agent musi
 sam odkryć z~nagród (E3).
 
 \begin{center}
@@ -426,20 +425,22 @@ Dla wariantu z~E1:
     \item[(a)] kolce względne, a~przy nich po jednej zmianie: brak nagrody
     za monetę, prioritized replay, powtarzanie akcji ($k = 2$);
     $10^6$ kroków,
-    \item[(b)] konfiguracja końcowa ze zmian wybranych w~(a);
-    $5 \cdot 10^6$ kroków.
+    \item[(b)] konfiguracja końcowa ze zmian wybranych w~(a), a~przy
+    niej po jednej zmianie hiperparametru: $\gamma = 0{,}995$,
+    $\alpha = 0{,}4$ w~prioritized replay, skala nagrody 0{,}1;
+    $2 \cdot 10^6$ kroków.
 \end{itemize}
 &
-Które zmiany poprawiają wynik; ile daje ich połączenie przy dłuższym
-uczeniu. \\
+Które zmiany poprawiają wynik; czy wynik konfiguracji końcowej ogranicza
+brak strojenia hiperparametrów. \\
 \midrule
 E3 &
 Konfiguracja końcowa z~E2 (decyzja w~każdej klatce) z~demonstracjami
-planera (DQfD) i~bez nich; $5 \cdot 10^6$ kroków. Odniesienie: PPO
-i~planer.
+heurystyki (DQfD) i~bez nich; $5 \cdot 10^6$ kroków. Odniesienie: PPO
+i~heurystyka.
 &
 Czy demonstracje przyspieszają uczenie i~podnoszą wynik końcowy; jak
-daleko agent jest od planera. \\
+daleko agent jest od heurystyki. \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -451,29 +452,38 @@ w~E2 kolce są opisywane względem niego: element $j$ wektora 14~slotów
 opisuje slot $k - 7 + j$, gdzie $k$ to slot ptaka, a~sloty poza ścianą
 mają wartość~1. Pozostałe zmiany w~E2 to brak nagrody za monetę (0 zamiast
 $+10$, tylko w~uczeniu), prioritized replay ($\alpha = 0{,}6$, $\beta$ od 0{,}4 do 1)
-i~decyzja co 2~klatki. W~E3 ekspertem jest planer z~p.~4.3; demonstracje
-są wykorzystywane metodą DQfD \cite{hester2018}. Oczekiwana jest niewielka
-różnica w~E1, największa poprawa od kolców względnych w~E2 oraz szybszy
+i~decyzja co 2~klatki. W~E2(b) dłuższy horyzont ($\gamma = 0{,}995$)
+ma lepiej łączyć karę za śmierć z~decyzjami z~początku przelotu, mniejsze
+$\alpha$ -- osłabić nadreprezentację rzadkich przejść ze śmiercią, a~skala
+nagrody 0{,}1 (nagrody mnożone przez 0{,}1 tylko w~uczeniu) -- zmniejszyć
+błędy TD zdominowane przez karę $-100$. W~E3 ekspertem jest heurystyka z~p.~4.3 (20~epizodów,
+ok.~$1{,}7 \cdot 10^5$ przejść); demonstracje są wykorzystywane metodą DQfD
+\cite{hester2018}, a~strata marginesowa premiuje akcję eksperta. Oczekiwana jest niewielka
+różnica w~E1, największa poprawa od kolców względnych w~E2(a), niewielki
+wpływ hiperparametrów w~E2(b) oraz szybszy
 początek uczenia z~demonstracjami w~E3.
 
 \paragraph{Wybór konfiguracji.} Decyzje opierają się na średnim (po
 ziarnach) zwrocie walidacyjnym najlepszego checkpointu, nigdy na wynikach
 testowych. Do E2 przechodzi najlepszy wariant z~E1, a~zmiana z~E2(a)
 trafia do konfiguracji końcowej, jeśli podnosi zwrot walidacyjny o~co
-najmniej 20 (dwie kolizje mniej na epizod). W~E3 agent decyduje w~każdej
-klatce, jak planer.
+najmniej 20 (dwie kolizje mniej na epizod). W~E2(b) i~E3 agent decyduje
+w~każdej klatce, jak ekspert (demonstracje w~E3 są zapisane co klatkę),
+więc konfiguracja końcowa nie powtarza akcji. E2(b) sprawdza
+wrażliwość na hiperparametry; E3 używa wartości z~tabeli~\ref{tab:hiperparametry},
+żeby porównanie z~demonstracjami dotyczyło tej samej konfiguracji.
 
 \paragraph{Liczba kroków uczenia.} Uczenie jest ograniczone liczbą kroków,
 a~nie epizodów, bo długość epizodu rośnie z~umiejętnościami agenta:
-$10^6$ kroków w~E1 i~E2(a) oraz $5 \cdot 10^6$ w~E2(b) i~E3.
+$10^6$ kroków w~E1 i~E2(a), $2 \cdot 10^6$ w~E2(b) i~$5 \cdot 10^6$ w~E3.
 
 \paragraph{Powtórzenia.} Każda konfiguracja jest uczona dla trzech ziaren
-(0, 1, 2): 9~przebiegów w~E1, 12 w~E2(a), 3 w~E2(b) i~6 w~E3.
+(0, 1, 2): 9~przebiegów w~E1, 12 w~E2(a), 12 w~E2(b) i~6 w~E3.
 Raportowana jest średnia i~odchylenie standardowe między ziarnami.
 
 \paragraph{Parametry uczenia.} Hiperparametry z~tabeli~\ref{tab:hiperparametry},
-o~ile zmiana nie mówi inaczej. Hiperparametry nie są strojone (każdy
-przebieg trwa kilka godzin).
+o~ile zmiana nie mówi inaczej. Poza trzema zmianami z~E2(b)
+hiperparametry nie są strojone (każdy przebieg trwa kilka godzin).
 
 \paragraph{Metryki.} Checkpoint wybrany na walidacji (20~epizodów co
 25\,000 kroków) jest oceniany przy $\epsilon = 0$ na 200~ziarnach
@@ -481,12 +491,12 @@ testowych (20\,000--20\,199): średni zwrot (główna miara), wynik (liczba
 odbić), długość epizodu, monety oraz przyczyny śmierci.
 
 \paragraph{Warianty środowiska i~nagrody.} Wszystkie eksperymenty używają
-poziomu \emph{Medium}; wariant nagrody (brak nagrody za monetę) bada E2(a).
+poziomu \emph{Medium}; wariant nagrody (brak nagrody za monetę) bada E2(a), a~skalę nagrody
+w~uczeniu -- E2(b).
 
 \paragraph{Porównanie z~agentem bazowym.} Agenci z~p.~4.3 są oceniani na
 tych samych ziarnach i~metrykami: agent losowy to dolna granica,
-heurystyka -- poziom prostej reguły, planer -- górna granica przy tej
-samej obserwacji. W~E3 dodatkowym odniesieniem jest PPO
+a~heurystyka -- poziom dobrej gry przy tej samej obserwacji. W~E3 dodatkowym odniesieniem jest PPO
 (Stable-Baselines3, kolce względne, $5 \cdot 10^6$ kroków). Agent jest
 uznawany za skuteczny, jeśli wyraźnie przewyższa agenta losowego.
 

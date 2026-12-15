@@ -13,6 +13,7 @@ import torch.nn.functional as F
 from torch import nn
 
 from .env import OBS_DIM, REWARD_ALIVE, REWARD_COIN, REWARD_DEATH, DTTSEnv, relative_obs
+from .demos import Demos, acceptable_actions
 from .evaluation import eval_row, evaluate, summarize, write_json
 from .seeds import TRAIN_SEED_OFFSET, VALIDATION_SEEDS
 
@@ -50,6 +51,12 @@ class DQNConfig:
     seed: int = 0
     device: str = "cpu"
     log_every_episodes: int = 50
+    demos: str = ""
+    demo_ratio: float = 0.25
+    demo_margin: float = 0.8
+    demo_lambda: float = 1.0
+    demo_delta: float = 20.0
+    demo_pretrain_steps: int = 50_000
 
     def epsilon(self, step: int) -> float:
         frac = min(1.0, step / self.eps_decay_steps)
@@ -58,7 +65,7 @@ class DQNConfig:
     @property
     def algo(self) -> str:
         return algo_name(self.double, self.n_step, self.dueling, self.relative_spikes, self.coin_reward,
-                         self.prioritized, self.action_repeat)
+                         self.prioritized, self.action_repeat, bool(self.demos))
 
 
 def variant_label(algo: str) -> str:
@@ -75,18 +82,22 @@ def variant_label(algo: str) -> str:
             label += " + względne kolce"
         elif part.startswith("r") and part[1:].isdigit():
             label += f" + powtarzanie akcji (k = {part[1:]})"
+        elif part == "dqfd":
+            label += " + demonstracje (DQfD)"
         elif part.startswith("c") and part[1:].isdigit():
             label += f" + nagroda za monetę {part[1:]}"
     return label
 
 
 def algo_name(double: bool, n_step: int = 1, dueling: bool = False, relative_spikes: bool = False,
-              coin_reward: float = REWARD_COIN, prioritized: bool = False, action_repeat: int = 1) -> str:
+              coin_reward: float = REWARD_COIN, prioritized: bool = False, action_repeat: int = 1, dqfd: bool = False) -> str:
     name = "ddqn" if double else "dqn"
     if n_step > 1:
         name += f"_n{n_step}"
     if dueling:
         name += "_dueling"
+    if dqfd:
+        name += "_dqfd"
     if prioritized:
         name += "_per"
     if relative_spikes:
@@ -288,7 +299,7 @@ class DQNAgent:
         net = QNetwork(obs_dim=OBS_DIM, hidden=cfg["hidden"], dueling=cfg["dueling"])
         net.load_state_dict(ckpt["state_dict"])
         name = algo_name(cfg["double"], cfg["n_step"], cfg["dueling"], rel, cfg.get("coin_reward", REWARD_COIN),
-                         cfg.get("prioritized", False), repeat)
+                         cfg.get("prioritized", False), repeat, bool(cfg.get("demos", "")))
         return cls(net, name=name, device=device, relative_spikes=rel, action_repeat=repeat)
 
     def reset(self, seed: int | None = None) -> None:
@@ -307,6 +318,38 @@ class DQNAgent:
 
 def training_reward(cfg: DQNConfig, terminated: bool, coin: bool) -> float:
     return REWARD_DEATH if terminated else REWARD_ALIVE + cfg.coin_reward * coin
+
+
+class DemoBuffer(ReplayBuffer):
+    def __init__(self, demos: Demos, cfg: DQNConfig, prep, obs_dim: int) -> None:
+        if cfg.action_repeat != 1:
+            raise ValueError("demonstracje wymagają action_repeat = 1")
+        super().__init__(len(demos), obs_dim=obs_dim, seed=cfg.seed + 7)
+        nstep = NStepAccumulator(cfg.n_step, cfg.gamma)
+        for i in range(len(demos)):
+            o, o2 = demos.obs[i], demos.next_obs[i]
+            r = training_reward(cfg, bool(demos.terminated[i]), bool(demos.coin[i]))
+            # i-te przejście w buforze zaczyna się w i-tym kroku demonstracji
+            for t in nstep.push(prep(o), int(demos.action[i]), r * cfg.reward_scale, prep(o2),
+                                bool(demos.terminated[i]), bool(demos.truncated[i])):
+                self.add(*t)
+        assert self.size == len(demos)
+        self.ok = acceptable_actions(demos.q, cfg.demo_delta)
+
+    def sample(self, batch_size: int, device: torch.device) -> tuple[torch.Tensor, ...]:
+        idx = self.rng.integers(0, self.size, size=batch_size)
+
+        def to(a: np.ndarray) -> torch.Tensor:
+            return torch.as_tensor(a[idx], device=device)
+
+        return (to(self.obs), to(self.actions), to(self.rewards), to(self.next_obs), to(self.dones),
+                to(self.discounts), to(self.ok))
+
+
+def margin_loss(q: torch.Tensor, ok: torch.Tensor, margin: float) -> torch.Tensor:
+    best_ok = q.masked_fill(~ok, -torch.inf).max(dim=1).values
+    augmented = (q + margin * (~ok).float()).max(dim=1).values
+    return (augmented - best_ok).mean()
 
 
 @dataclass
@@ -348,24 +391,59 @@ def train(cfg: DQNConfig, out_dir: str | Path, verbose: bool = True) -> TrainRes
 
     eval_log: list[dict] = []
 
+    demo_buf = DemoBuffer(Demos.load(cfg.demos), cfg, prep, dim) if cfg.demos else None
+    n_demo = int(round(cfg.batch_size * cfg.demo_ratio)) if demo_buf is not None else 0
+
     def learn_step(step: int) -> float:
+        # step = 0: pretrening, minipaczka tylko z demonstracji
         online.train()
-        if cfg.prioritized:
-            beta = cfg.per_beta_start + (1.0 - cfg.per_beta_start) * step / cfg.total_steps
-            o, a, r, o2, d, disc, idx, w = buffer.sample(cfg.batch_size, device, beta)
-        else:
-            o, a, r, o2, d, disc = buffer.sample(cfg.batch_size, device)
-            idx, w = None, torch.ones(cfg.batch_size, device=device)
-        q = online(o).gather(1, a.unsqueeze(1)).squeeze(1)
+        n_agent = 0 if step == 0 else cfg.batch_size - n_demo
+        parts, weights, per = [], [], None
+        if n_agent:
+            if cfg.prioritized:
+                beta = cfg.per_beta_start + (1.0 - cfg.per_beta_start) * step / cfg.total_steps
+                *batch, idx, w = buffer.sample(n_agent, device, beta)
+                per = idx
+            else:
+                batch = buffer.sample(n_agent, device)
+                w = torch.ones(n_agent, device=device)
+            parts.append(batch)
+            weights.append(w)
+        nd = cfg.batch_size if step == 0 else n_demo
+        ok = None
+        if nd:
+            *batch, ok = demo_buf.sample(nd, device)
+            parts.append(batch)
+            weights.append(torch.ones(nd, device=device))
+        o, a, r, o2, d, disc = (torch.cat(x) for x in zip(*parts))
+        q_all = online(o)
+        q = q_all.gather(1, a.unsqueeze(1)).squeeze(1)
         y = td_targets(online, target, r, o2, d, disc, cfg.double)
-        loss = (w * F.huber_loss(q, y, delta=cfg.huber_delta, reduction="none")).mean()
-        if idx is not None:
-            buffer.update(idx, (q - y).detach().cpu().numpy())
+        loss = (torch.cat(weights) * F.huber_loss(q, y, delta=cfg.huber_delta, reduction="none")).mean()
+        if ok is not None:
+            loss = loss + cfg.demo_lambda * margin_loss(q_all[-nd:], ok, cfg.demo_margin)
+        if per is not None:
+            buffer.update(per, (q[:n_agent] - y[:n_agent]).detach().cpu().numpy())
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         nn.utils.clip_grad_norm_(online.parameters(), cfg.max_grad_norm)
         optimizer.step()
         return float(loss.item())
+
+    if demo_buf is not None:
+        target_every = max(1, cfg.target_update_interval // cfg.train_freq)
+        for k in range(1, cfg.demo_pretrain_steps + 1):
+            learn_step(0)
+            if k % target_every == 0:
+                target.load_state_dict(online.state_dict())
+        target.load_state_dict(online.state_dict())
+        online.eval()
+        s0 = summarize(evaluate(greedy, val_seeds, level=cfg.level))
+        eval_log.append(eval_row(0, 0, s0, False))
+        write_json(out / "eval_log.json", eval_log)
+        if verbose:
+            print(f"[{cfg.algo}] po pretreningu na {len(demo_buf)} przejściach eksperta: "
+                  f"zwrot {s0['return']['mean']:.1f}  wynik {s0['score']['mean']:.1f}", flush=True)
 
     env = DTTSEnv(level=cfg.level)
     episode = 0

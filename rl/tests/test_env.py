@@ -185,3 +185,31 @@ def test_gymnasium_env_checker() -> None:
     from gymnasium.utils.env_checker import check_env
 
     check_env(DTTSEnv(), skip_render_check=True)
+
+
+def _longest_free_run(game) -> int:
+    from dtts_rl.config import SPIKE_SLOTS
+
+    wall = game.spikes_left or game.spikes_right
+    taken = {round((s.y - WALL_MARGIN) / SPIKE_HEIGHT) for s in wall}
+    best = run = 0
+    for i in range(SPIKE_SLOTS):
+        run = 0 if i in taken else run + 1
+        best = max(best, run)
+    return best
+
+
+def test_spikes_always_leave_gap_and_grow_with_score() -> None:
+    import random
+
+    from dtts_rl.config import GAP_SLOTS
+    from dtts_rl.game import Game
+
+    for score in (0, 5, 20, 40, 100):
+        for seed in range(50):
+            g = Game(2, rng=random.Random(seed).random)
+            g.score = score
+            g._generate_spikes()
+            wall = g.spikes_left or g.spikes_right
+            assert len(wall) == g.spike_count()  # liczba kolców rośnie z wynikiem
+            assert _longest_free_run(g) >= GAP_SLOTS

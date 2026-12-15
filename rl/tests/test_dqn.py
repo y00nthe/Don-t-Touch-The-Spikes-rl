@@ -185,3 +185,28 @@ def test_action_repeat_agent_decides_every_k_frames() -> None:
     assert [agent.act(np.zeros(19, np.float32)) for _ in range(9)] == [1, 0, 0, 0, 1, 0, 0, 0, 1]
     agent.reset()
     assert agent.act(np.zeros(19, np.float32)) == 1
+
+
+def test_margin_loss_zero_when_both_actions_acceptable() -> None:
+    from dtts_rl.dqn import margin_loss
+
+    q = torch.tensor([[1.0, 2.0], [1.0, 2.0], [5.0, 1.0]])
+    ok = torch.tensor([[True, True], [True, False], [False, True]])
+    per_row = [margin_loss(q[i:i + 1], ok[i:i + 1], 0.8).item() for i in range(3)]
+    assert per_row == pytest.approx([0.0, 2.0 + 0.8 - 1.0, 5.0 + 0.8 - 1.0])
+
+
+def test_dqfd_short_run(tmp_path) -> None:
+    from dtts_rl.demos import Demos, collect_episode
+
+    demos = Demos.concat([collect_episode(seed=930, max_steps=300), collect_episode(seed=931, max_steps=300)])
+    assert len(demos) == 600 and not demos.terminated.any()
+    demos.save(tmp_path / "d.npz")
+    cfg = DQNConfig(double=True, n_step=5, dueling=True, relative_spikes=True, demos=str(tmp_path / "d.npz"),
+                    demo_pretrain_steps=50, total_steps=600, learning_starts=200, eval_interval=600,
+                    val_episodes=1, hidden=(16, 16), batch_size=32, eps_start=0.1)
+    assert cfg.algo == "ddqn_n5_dueling_dqfd_rel"
+    result = train(cfg, tmp_path / "run", verbose=False)
+    rows = json.loads((tmp_path / "run" / "eval_log.json").read_text(encoding="utf-8"))
+    assert [int(r["step"]) for r in rows] == [0, 600]
+    assert (tmp_path / "run" / "best_model.pt").exists() and result.best_step == 600

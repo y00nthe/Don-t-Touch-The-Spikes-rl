@@ -1,6 +1,8 @@
 {
   "env": {
     "level": 2,
+    "max_spikes": 0,
+    "min_gap": 3,
     "dt": "1/60",
     "max_episode_steps": 10000,
     "reward": {
@@ -36,122 +38,122 @@
     "selection_metric": "średni zwrot na seedach strojenia",
     "success": "epizod obcięty po 10 000 krokach (przetrwanie)"
   },
-  "random_best_p": 0.04,
+  "random_best_p": 0.05,
   "random_tuning": [
     {
       "p": 0.01,
       "episodes": 200,
       "return": {
-        "mean": -95.15799999999999,
-        "std": 3.507011784738033,
+        "mean": -94.57400000000001,
+        "std": 4.075286961564234,
         "median": -97.0,
         "min": -97.0,
-        "max": -80.4
+        "max": -79.4
       },
       "length": {
-        "mean": 41.42,
-        "std": 19.374220036173078,
+        "mean": 41.76,
+        "std": 20.40451226084601,
         "median": 31.0,
         "min": 31.0,
-        "max": 121.0
+        "max": 125.0
       },
       "score": {
-        "mean": 0.15,
-        "std": 0.3579674615346874,
+        "mean": 0.13,
+        "std": 0.33714735904132886,
         "median": 0.0,
         "min": 0.0,
         "max": 1.0
       },
       "coins": {
-        "mean": 0.08,
-        "std": 0.2719739863410307,
+        "mean": 0.135,
+        "std": 0.3425810984938109,
         "median": 0.0,
         "min": 0.0,
         "max": 1.0
       },
-      "jump_rate": 0.009536455818445196,
+      "jump_rate": 0.009698275862068966,
       "success_rate": 0.0,
       "death_causes": {
-        "side_spike": 20,
+        "side_spike": 25,
         "ceiling": 0,
-        "floor": 180
+        "floor": 175
       }
     },
     {
       "p": 0.02,
       "episodes": 200,
       "return": {
-        "mean": -93.31299999999999,
-        "std": 5.378454224890856,
+        "mean": -93.14299999999999,
+        "std": 5.131090669369083,
         "median": -94.7,
         "min": -97.0,
-        "max": -63.8999999999999
+        "max": -63.899999999999835
       },
       "length": {
-        "mean": 56.37,
-        "std": 34.58400449390109,
+        "mean": 56.07,
+        "std": 33.56213917392109,
         "median": 54.0,
         "min": 31.0,
         "max": 262.0
       },
       "score": {
-        "mean": 0.31,
-        "std": 0.4848457248284469,
+        "mean": 0.285,
+        "std": 0.46351833429882333,
         "median": 0.0,
         "min": 0.0,
         "max": 2.0
       },
       "coins": {
-        "mean": 0.115,
-        "std": 0.3198225010233083,
+        "mean": 0.135,
+        "std": 0.3425810984938109,
         "median": 0.0,
         "min": 0.0,
         "max": 1.0
       },
-      "jump_rate": 0.022174915735320207,
+      "jump_rate": 0.02291778134474764,
       "success_rate": 0.0,
       "death_causes": {
-        "side_spike": 36,
-        "ceiling": 12,
-        "floor": 152
+        "side_spike": 43,
+        "ceiling": 14,
+        "floor": 143
       }
     },
     {
       "p": 0.03,
       "episodes": 200,
       "return": {
-        "mean": -93.27,
-        "std": 5.385976579840754,
-        "median": -94.7,
+        "mean": -92.7625,
+        "std": 5.246146587744241,
+        "median": -94.60000000000001,
         "min": -97.0,
-        "max": -59.599999999999675
+        "max": -72.19999999999999
       },
       "length": {
-        "mean": 59.8,
-        "std": 37.31194050867112,
+        "mean": 60.375,
+        "std": 33.31280670331249,
         "median": 54.0,
         "min": 31.0,
-        "max": 305.0
+        "max": 196.0
       },
       "score": {
-        "mean": 0.345,
-        "std": 0.5266515062593348,
+        "mean": 0.35,
+        "std": 0.5087179669023361,
         "median": 0.0,
         "min": 0.0,
-        "max": 3.0
+        "max": 2.0
       },
       "coins": {
-        "mean": 0.085,
-        "std": 0.2795815250436421,
+        "mean": 0.13,
+        "std": 0.33714735904132886,
         "median": 0.0,
         "min": 0.0,
         "max": 1.0
       },
-      "jump_rate": 0.03160535117056856,
+      "jump_rate": 0.03064182194616977,
       "success_rate": 0.0,
       "death_causes": {
-        "side_spike": 44,
-        "ceiling": 33,
+        "side_spike": 42,
+        "ceiling": 35,
         "floor": 123
       }
     },
@@ -159,259 +161,142 @@
       "p": 0.04,
       "episodes": 200,
       "return": {
-        "mean": -92.13900000000001,
-        "std": 5.701025121606286,
+        "mean": -92.027,
+        "std": 5.670719203188171,
         "median": -94.5,
         "min": -97.0,
-        "max": -71.79999999999997
+        "max": -72.29999999999998
       },
       "length": {
-        "mean": 67.11,
-        "std": 40.19947623349384,
-        "median": 54.5,
+        "mean": 67.23,
+        "std": 38.32008932963434,
+        "median": 55.0,
         "min": 31.0,
-        "max": 240.0
+        "max": 200.0
       },
       "score": {
-        "mean": 0.385,
-        "std": 0.5368575978804901,
+        "mean": 0.4,
+        "std": 0.5209191721559094,
         "median": 0.0,
         "min": 0.0,
         "max": 2.0
       },
       "coins": {
-        "mean": 0.125,
-        "std": 0.3315488246330816,
+        "mean": 0.135,
+        "std": 0.3425810984938109,
         "median": 0.0,
         "min": 0.0,
         "max": 1.0
       },
-      "jump_rate": 0.041797049620026824,
+      "jump_rate": 0.04090435817343448,
       "success_rate": 0.0,
       "death_causes": {
-        "side_spike": 55,
-        "ceiling": 58,
-        "floor": 87
+        "side_spike": 54,
+        "ceiling": 61,
+        "floor": 85
       }
     },
     {
       "p": 0.05,
       "episodes": 200,
       "return": {
-        "mean": -92.19150000000002,
-        "std": 5.461494057186499,
+        "mean": -91.7275,
+        "std": 5.72603976645598,
         "median": -94.5,
         "min": -97.0,
-        "max": -66.5999999999998
+        "max": -72.69999999999986
       },
       "length": {
-        "mean": 68.585,
-        "std": 42.37203940829484,
-        "median": 54.5,
+        "mean": 67.725,
+        "std": 38.976340910272334,
+        "median": 54.0,
         "min": 31.0,
-        "max": 335.0
+        "max": 250.0
       },
       "score": {
-        "mean": 0.395,
-        "std": 0.5661959814827691,
+        "mean": 0.39,
+        "std": 0.5091129343274412,
         "median": 0.0,
         "min": 0.0,
-        "max": 3.0
+        "max": 2.0
       },
       "coins": {
-        "mean": 0.105,
-        "std": 0.30732269063787737,
+        "mean": 0.16,
+        "std": 0.3675260220507142,
         "median": 0.0,
         "min": 0.0,
         "max": 1.0
       },
-      "jump_rate": 0.05059415324050448,
+      "jump_rate": 0.05219638242894057,
       "success_rate": 0.0,
       "death_causes": {
-        "side_spike": 49,
-        "ceiling": 85,
-        "floor": 66
+        "side_spike": 51,
+        "ceiling": 94,
+        "floor": 55
       }
     },
     {
       "p": 0.06,
       "episodes": 200,
       "return": {
-        "mean": -92.46950000000001,
-        "std": 5.415594433238766,
-        "median": -94.7,
+        "mean": -91.83150000000002,
+        "std": 5.829577826754788,
+        "median": -94.45,
         "min": -97.1,
-        "max": -66.59999999999985
+        "max": -70.69999999999999
       },
       "length": {
-        "mean": 65.805,
-        "std": 38.65004664327895,
+        "mean": 66.685,
+        "std": 37.71522192463039,
         "median": 54.0,
         "min": 30.0,
-        "max": 238.0
+        "max": 274.0
       },
       "score": {
-        "mean": 0.34,
-        "std": 0.5251465457111585,
+        "mean": 0.41,
+        "std": 0.5227488227230086,
         "median": 0.0,
         "min": 0.0,
         "max": 2.0
       },
       "coins": {
-        "mean": 0.105,
-        "std": 0.3073226906378774,
+        "mean": 0.16,
+        "std": 0.3675260220507142,
         "median": 0.0,
         "min": 0.0,
         "max": 1.0
       },
-      "jump_rate": 0.06025378010789453,
+      "jump_rate": 0.060583339581615055,
       "success_rate": 0.0,
       "death_causes": {
-        "side_spike": 46,
-        "ceiling": 107,
-        "floor": 47
+        "side_spike": 39,
+        "ceiling": 118,
+        "floor": 43
       }
     },
     {
       "p": 0.07,
       "episodes": 200,
       "return": {
-        "mean": -92.462,
-        "std": 5.742397727281838,
-        "median": -94.7,
+        "mean": -92.16150000000002,
+        "std": 5.346869440529708,
+        "median": -94.5,
         "min": -97.2,
-        "max": -68.2999999999998
+        "max": -61.6999999999997
       },
       "length": {
-        "mean": 62.88,
-        "std": 36.506151474476006,
+        "mean": 64.885,
+        "std": 37.12699616480043,
         "median": 54.0,
         "min": 29.0,
-        "max": 218.0
+        "max": 284.0
       },
       "score": {
-        "mean": 0.28,
-        "std": 0.5127519603710176,
+        "mean": 0.405,
+        "std": 0.5218588730845586,
         "median": 0.0,
         "min": 0.0,
         "max": 2.0
-      },
-      "coins": {
-        "mean": 0.135,
-        "std": 0.3425810984938109,
-        "median": 0.0,
-        "min": 0.0,
-        "max": 1.0
-      },
-      "jump_rate": 0.07228053435114504,
-      "success_rate": 0.0,
-      "death_causes": {
-        "side_spike": 54,
-        "ceiling": 122,
-        "floor": 24
-      }
-    },
-    {
-      "p": 0.08,
-      "episodes": 200,
-      "return": {
-        "mean": -92.7175,
-        "std": 5.359446059090589,
-        "median": -94.7,
-        "min": -97.2,
-        "max": -68.29999999999981
-      },
-      "length": {
-        "mean": 60.325,
-        "std": 35.31664909808953,
-        "median": 54.0,
-        "min": 29.0,
-        "max": 318.0
-      },
-      "score": {
-        "mean": 0.235,
-        "std": 0.4908970355354445,
-        "median": 0.0,
-        "min": 0.0,
-        "max": 3.0
-      },
-      "coins": {
-        "mean": 0.135,
-        "std": 0.34258109849381085,
-        "median": 0.0,
-        "min": 0.0,
-        "max": 1.0
-      },
-      "jump_rate": 0.08222130128470784,
-      "success_rate": 0.0,
-      "death_causes": {
-        "side_spike": 52,
-        "ceiling": 133,
-        "floor": 15
-      }
-    },
-    {
-      "p": 0.1,
-      "episodes": 200,
-      "return": {
-        "mean": -93.6225,
-        "std": 3.779173788358117,
-        "median": -94.75,
-        "min": -97.2,
-        "max": -80.19999999999999
-      },
-      "length": {
-        "mean": 51.275,
-        "std": 20.068960883782044,
-        "median": 48.0,
-        "min": 29.0,
-        "max": 181.0
-      },
-      "score": {
-        "mean": 0.135,
-        "std": 0.35694825997826013,
-        "median": 0.0,
-        "min": 0.0,
-        "max": 2.0
-      },
-      "coins": {
-        "mean": 0.135,
-        "std": 0.3425810984938109,
-        "median": 0.0,
-        "min": 0.0,
-        "max": 1.0
-      },
-      "jump_rate": 0.09975621647976597,
-      "success_rate": 0.0,
-      "death_causes": {
-        "side_spike": 41,
-        "ceiling": 154,
-        "floor": 5
-      }
-    },
-    {
-      "p": 0.12,
-      "episodes": 200,
-      "return": {
-        "mean": -93.9825,
-        "std": 3.6076055548238584,
-        "median": -95.25,
-        "min": -97.2,
-        "max": -81.99999999999999
-      },
-      "length": {
-        "mean": 46.675,
-        "std": 13.292207828074448,
-        "median": 44.0,
-        "min": 28.0,
-        "max": 122.0
-      },
-      "score": {
-        "mean": 0.075,
-        "std": 0.2640523018086611,
-        "median": 0.0,
-        "min": 0.0,
-        "max": 1.0
       },
       "coins": {
         "mean": 0.145,
@@ -420,11 +305,128 @@
         "min": 0.0,
         "max": 1.0
       },
-      "jump_rate": 0.12040707016604178,
+      "jump_rate": 0.0716652539107652,
       "success_rate": 0.0,
       "death_causes": {
-        "side_spike": 37,
-        "ceiling": 162,
+        "side_spike": 34,
+        "ceiling": 141,
+        "floor": 25
+      }
+    },
+    {
+      "p": 0.08,
+      "episodes": 200,
+      "return": {
+        "mean": -92.15799999999999,
+        "std": 5.522074113280524,
+        "median": -94.5,
+        "min": -97.2,
+        "max": -63.299999999999834
+      },
+      "length": {
+        "mean": 63.42,
+        "std": 34.99495441018397,
+        "median": 54.0,
+        "min": 29.0,
+        "max": 268.0
+      },
+      "score": {
+        "mean": 0.405,
+        "std": 0.5218588730845586,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "coins": {
+        "mean": 0.16,
+        "std": 0.3675260220507142,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.08136234626300852,
+      "success_rate": 0.0,
+      "death_causes": {
+        "side_spike": 21,
+        "ceiling": 164,
+        "floor": 15
+      }
+    },
+    {
+      "p": 0.1,
+      "episodes": 200,
+      "return": {
+        "mean": -93.38550000000001,
+        "std": 4.050403509894392,
+        "median": -94.9,
+        "min": -97.2,
+        "max": -80.49999999999997
+      },
+      "length": {
+        "mean": 54.145,
+        "std": 21.198842648791967,
+        "median": 48.0,
+        "min": 29.0,
+        "max": 157.0
+      },
+      "score": {
+        "mean": 0.285,
+        "std": 0.4525472295516506,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "coins": {
+        "mean": 0.13,
+        "std": 0.33714735904132886,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.09797765259950134,
+      "success_rate": 0.0,
+      "death_causes": {
+        "side_spike": 12,
+        "ceiling": 182,
+        "floor": 6
+      }
+    },
+    {
+      "p": 0.12,
+      "episodes": 200,
+      "return": {
+        "mean": -94.06700000000001,
+        "std": 3.6050510349819045,
+        "median": -95.4,
+        "min": -97.3,
+        "max": -80.49999999999997
+      },
+      "length": {
+        "mean": 48.83,
+        "std": 15.675128332527489,
+        "median": 44.0,
+        "min": 28.0,
+        "max": 122.0
+      },
+      "score": {
+        "mean": 0.23,
+        "std": 0.4218885513364207,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "coins": {
+        "mean": 0.115,
+        "std": 0.3198225010233083,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "jump_rate": 0.11959860741347532,
+      "success_rate": 0.0,
+      "death_causes": {
+        "side_spike": 9,
+        "ceiling": 190,
         "floor": 1
       }
     },
@@ -432,38 +434,38 @@
       "p": 0.15,
       "episodes": 200,
       "return": {
-        "mean": -94.32900000000001,
-        "std": 3.607579820434192,
-        "median": -95.85,
-        "min": -97.3,
-        "max": -83.70000000000002
+        "mean": -94.50200000000001,
+        "std": 3.5633105266798895,
+        "median": -96.0,
+        "min": -97.4,
+        "max": -81.69999999999999
       },
       "length": {
-        "mean": 42.21,
-        "std": 10.643416348042997,
+        "mean": 42.98,
+        "std": 11.981962993847446,
         "median": 40.0,
         "min": 27.0,
         "max": 84.0
       },
       "score": {
-        "mean": 0.045,
-        "std": 0.2078243363368914,
+        "mean": 0.105,
+        "std": 0.30732269063787737,
         "median": 0.0,
         "min": 0.0,
         "max": 1.0
       },
       "coins": {
-        "mean": 0.155,
-        "std": 0.3628128523483501,
+        "mean": 0.13,
+        "std": 0.33714735904132886,
         "median": 0.0,
         "min": 0.0,
         "max": 1.0
       },
-      "jump_rate": 0.14877990997393983,
+      "jump_rate": 0.14855746859004187,
       "success_rate": 0.0,
       "death_causes": {
-        "side_spike": 19,
-        "ceiling": 181,
+        "side_spike": 7,
+        "ceiling": 193,
         "floor": 0
       }
     },
@@ -471,11 +473,11 @@
       "p": 0.2,
       "episodes": 200,
       "return": {
-        "mean": -94.7595,
-        "std": 3.6513107373246796,
-        "median": -96.39999999999999,
-        "min": -97.3,
-        "max": -85.3
+        "mean": -95.10950000000001,
+        "std": 3.4351508053179205,
+        "median": -96.5,
+        "min": -97.4,
+        "max": -85.20000000000002
       },
       "length": {
         "mean": 36.905,
@@ -492,8 +494,8 @@
         "max": 1.0
       },
       "coins": {
-        "mean": 0.165,
-        "std": 0.37211199481260626,
+        "mean": 0.13,
+        "std": 0.33714735904132886,
         "median": 0.0,
         "min": 0.0,
         "max": 1.0
@@ -510,11 +512,11 @@
       "p": 0.3,
       "episodes": 200,
       "return": {
-        "mean": -95.35349999999998,
-        "std": 3.6604895394389114,
+        "mean": -95.55349999999999,
+        "std": 3.543099706138422,
         "median": -97.0,
         "min": -97.4,
-        "max": -86.1
+        "max": -85.70000000000002
       },
       "length": {
         "mean": 31.465,
@@ -531,8 +533,8 @@
         "max": 0.0
       },
       "coins": {
-        "mean": 0.16,
-        "std": 0.3675260220507143,
+        "mean": 0.14,
+        "std": 0.34785776565376275,
         "median": 0.0,
         "min": 0.0,
         "max": 1.0
@@ -550,86 +552,81 @@
     "random": {
       "episodes": 200,
       "return": {
-        "mean": -90.781,
-        "std": 7.224124783977128,
-        "median": -94.4,
+        "mean": -92.72150000000002,
+        "std": 5.031966932128051,
+        "median": -94.60000000000001,
         "min": -97.0,
-        "max": -57.39999999999975
+        "max": -65.89999999999992
       },
       "length": {
-        "mean": 74.69,
-        "std": 52.18332489392492,
-        "median": 55.0,
+        "mean": 63.285,
+        "std": 34.490458588837896,
+        "median": 54.0,
         "min": 31.0,
-        "max": 327.0
+        "max": 242.0
       },
       "score": {
-        "mean": 0.445,
-        "std": 0.5989731581808199,
+        "mean": 0.39,
+        "std": 0.5379095961854015,
         "median": 0.0,
         "min": 0.0,
-        "max": 3.0
+        "max": 2.0
       },
       "coins": {
-        "mean": 0.185,
-        "std": 0.3892719657470634,
+        "mean": 0.105,
+        "std": 0.3073226906378774,
         "median": 0.0,
         "min": 0.0,
         "max": 1.0
       },
-      "jump_rate": 0.04063462310884991,
+      "jump_rate": 0.051512996760685784,
       "success_rate": 0.0,
       "death_causes": {
-        "side_spike": 58,
-        "ceiling": 54,
-        "floor": 88
+        "side_spike": 51,
+        "ceiling": 90,
+        "floor": 59
       },
       "wall_time_s": 0.1
     },
     "heuristic": {
       "episodes": 200,
       "return": {
-        "mean": 494.4155000000534,
-        "std": 217.94669029100936,
-        "median": 465.0000000000505,
-        "min": -26.800000000000026,
-        "max": 1170.0000000000261
+        "mean": 917.4325000000588,
+        "std": 327.7815691571876,
+        "median": 1110.0000000000814,
+        "min": 73.69999999999547,
+        "max": 1229.9999999999745
       },
       "length": {
-        "mean": 5153.625,
-        "std": 1821.0350760256042,
-        "median": 4943.5,
-        "min": 633.0,
+        "mean": 8370.215,
+        "std": 2510.3613283288214,
+        "median": 10000.0,
+        "min": 1438.0,
         "max": 10000.0
       },
       "score": {
-        "mean": 44.335,
-        "std": 15.880292612774385,
-        "median": 42.5,
-        "min": 5.0,
+        "mean": 72.615,
+        "std": 22.04761350592242,
+        "median": 87.0,
+        "min": 12.0,
         "max": 87.0
       },
       "coins": {
-        "mean": 7.615,
-        "std": 3.6569992091987658,
-        "median": 7.0,
+        "mean": 11.945,
+        "std": 4.964393316914478,
+        "median": 12.0,
         "min": 0.0,
-        "max": 18.0
+        "max": 23.0
       },
-      "jump_rate": 0.03201241844332872,
-      "success_rate": 0.03,
+      "jump_rate": 0.03134686504468523,
+      "success_rate": 0.61,
       "death_causes": {
-        "side_spike": 194,
+        "side_spike": 78,
         "ceiling": 0,
         "floor": 0
       },
-      "wall_time_s": 435.9
+      "wall_time_s": 665.5
     }
-  },
-  "software": {
-    "python": "3.13.14",
-    "numpy": "2.5.5",
-    "gymnasium": "1.4.0"
   },
   "test_episodes": {
     "random": [
@@ -645,21 +642,21 @@
       },
       {
         "seed": 20001,
-        "ret": -84.90000000000003,
-        "length": 152,
-        "score": 1,
+        "ret": -95.3,
+        "length": 48,
+        "score": 0,
         "coins": 0,
-        "jumps": 9,
+        "jumps": 6,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20002,
-        "ret": -93.10000000000001,
-        "length": 70,
+        "ret": -93.4,
+        "length": 67,
         "score": 1,
         "coins": 0,
-        "jumps": 4,
+        "jumps": 5,
         "truncated": false,
         "death_cause": "ceiling"
       },
@@ -685,13 +682,13 @@
       },
       {
         "seed": 20005,
-        "ret": -94.4,
-        "length": 57,
-        "score": 0,
+        "ret": -88.40000000000002,
+        "length": 117,
+        "score": 1,
         "coins": 0,
-        "jumps": 4,
+        "jumps": 8,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20006,
@@ -705,13 +702,13 @@
       },
       {
         "seed": 20007,
-        "ret": -77.99999999999996,
-        "length": 221,
-        "score": 2,
+        "ret": -83.20000000000003,
+        "length": 169,
+        "score": 1,
         "coins": 0,
-        "jumps": 10,
+        "jumps": 6,
         "truncated": false,
-        "death_cause": "ceiling"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20008,
@@ -725,31 +722,31 @@
       },
       {
         "seed": 20009,
-        "ret": -94.2,
-        "length": 59,
-        "score": 1,
-        "coins": 0,
+        "ret": -84.80000000000001,
+        "length": 53,
+        "score": 0,
+        "coins": 1,
         "jumps": 4,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20010,
-        "ret": -87.40000000000003,
-        "length": 127,
-        "score": 1,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 2,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20011,
-        "ret": -78.49999999999997,
-        "length": 216,
-        "score": 2,
+        "ret": -96.7,
+        "length": 34,
+        "score": 0,
         "coins": 0,
-        "jumps": 10,
+        "jumps": 4,
         "truncated": false,
         "death_cause": "ceiling"
       },
@@ -765,40 +762,40 @@
       },
       {
         "seed": 20013,
-        "ret": -82.80000000000001,
-        "length": 73,
+        "ret": -94.2,
+        "length": 59,
         "score": 1,
-        "coins": 1,
+        "coins": 0,
         "jumps": 4,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20014,
-        "ret": -94.60000000000001,
-        "length": 55,
-        "score": 0,
+        "ret": -93.2,
+        "length": 69,
+        "score": 1,
         "coins": 0,
         "jumps": 2,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20015,
-        "ret": -97.0,
-        "length": 31,
-        "score": 0,
-        "coins": 0,
-        "jumps": 0,
         "truncated": false,
         "death_cause": "floor"
       },
       {
+        "seed": 20015,
+        "ret": -94.60000000000001,
+        "length": 55,
+        "score": 0,
+        "coins": 0,
+        "jumps": 5,
+        "truncated": false,
+        "death_cause": "ceiling"
+      },
+      {
         "seed": 20016,
-        "ret": -82.9,
+        "ret": -92.9,
         "length": 72,
         "score": 1,
-        "coins": 1,
+        "coins": 0,
         "jumps": 5,
         "truncated": false,
         "death_cause": "ceiling"
@@ -815,58 +812,58 @@
       },
       {
         "seed": 20018,
-        "ret": -87.0,
+        "ret": -97.0,
         "length": 31,
         "score": 0,
-        "coins": 1,
+        "coins": 0,
         "jumps": 0,
         "truncated": false,
         "death_cause": "floor"
       },
       {
         "seed": 20019,
-        "ret": -88.50000000000003,
-        "length": 116,
-        "score": 1,
-        "coins": 0,
-        "jumps": 3,
-        "truncated": false,
-        "death_cause": "floor"
-      },
-      {
-        "seed": 20020,
         "ret": -94.7,
         "length": 54,
         "score": 0,
         "coins": 0,
-        "jumps": 4,
+        "jumps": 1,
         "truncated": false,
         "death_cause": "side_spike"
+      },
+      {
+        "seed": 20020,
+        "ret": -89.80000000000003,
+        "length": 103,
+        "score": 1,
+        "coins": 0,
+        "jumps": 4,
+        "truncated": false,
+        "death_cause": "floor"
       },
       {
         "seed": 20021,
-        "ret": -84.60000000000001,
-        "length": 55,
+        "ret": -95.6,
+        "length": 45,
         "score": 0,
-        "coins": 1,
-        "jumps": 4,
+        "coins": 0,
+        "jumps": 5,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20022,
-        "ret": -89.10000000000002,
-        "length": 110,
-        "score": 1,
+        "ret": -96.0,
+        "length": 41,
+        "score": 0,
         "coins": 0,
-        "jumps": 6,
+        "jumps": 5,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20023,
-        "ret": -94.5,
-        "length": 56,
+        "ret": -94.7,
+        "length": 54,
         "score": 0,
         "coins": 0,
         "jumps": 1,
@@ -875,19 +872,19 @@
       },
       {
         "seed": 20024,
-        "ret": -94.4,
-        "length": 57,
-        "score": 0,
+        "ret": -93.60000000000001,
+        "length": 65,
+        "score": 1,
         "coins": 0,
         "jumps": 4,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20025,
-        "ret": -93.7,
-        "length": 64,
-        "score": 1,
+        "ret": -95.5,
+        "length": 46,
+        "score": 0,
         "coins": 0,
         "jumps": 4,
         "truncated": false,
@@ -905,43 +902,43 @@
       },
       {
         "seed": 20027,
-        "ret": -84.7,
-        "length": 54,
-        "score": 0,
-        "coins": 1,
-        "jumps": 2,
+        "ret": -81.60000000000001,
+        "length": 185,
+        "score": 2,
+        "coins": 0,
+        "jumps": 5,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "floor"
       },
       {
         "seed": 20028,
-        "ret": -94.5,
-        "length": 56,
+        "ret": -95.9,
+        "length": 42,
         "score": 0,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 4,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20029,
-        "ret": -93.5,
-        "length": 66,
+        "ret": -90.10000000000002,
+        "length": 100,
         "score": 1,
         "coins": 0,
-        "jumps": 1,
+        "jumps": 3,
         "truncated": false,
         "death_cause": "floor"
       },
       {
         "seed": 20030,
-        "ret": -86.80000000000003,
-        "length": 133,
-        "score": 1,
-        "coins": 0,
+        "ret": -84.70000000000002,
+        "length": 54,
+        "score": 0,
+        "coins": 1,
         "jumps": 3,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20031,
@@ -965,38 +962,8 @@
       },
       {
         "seed": 20033,
-        "ret": -88.70000000000002,
-        "length": 114,
-        "score": 1,
-        "coins": 0,
-        "jumps": 6,
-        "truncated": false,
-        "death_cause": "ceiling"
-      },
-      {
-        "seed": 20034,
-        "ret": -90.90000000000002,
-        "length": 92,
-        "score": 1,
-        "coins": 0,
-        "jumps": 4,
-        "truncated": false,
-        "death_cause": "ceiling"
-      },
-      {
-        "seed": 20035,
-        "ret": -97.0,
-        "length": 31,
-        "score": 0,
-        "coins": 0,
-        "jumps": 0,
-        "truncated": false,
-        "death_cause": "floor"
-      },
-      {
-        "seed": 20036,
-        "ret": -94.7,
-        "length": 54,
+        "ret": -94.60000000000001,
+        "length": 55,
         "score": 0,
         "coins": 0,
         "jumps": 3,
@@ -1004,14 +971,44 @@
         "death_cause": "side_spike"
       },
       {
-        "seed": 20037,
-        "ret": -94.30000000000001,
-        "length": 58,
+        "seed": 20034,
+        "ret": -95.7,
+        "length": 44,
+        "score": 0,
+        "coins": 0,
+        "jumps": 3,
+        "truncated": false,
+        "death_cause": "ceiling"
+      },
+      {
+        "seed": 20035,
+        "ret": -94.7,
+        "length": 54,
         "score": 0,
         "coins": 0,
         "jumps": 1,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20036,
+        "ret": -91.30000000000001,
+        "length": 88,
+        "score": 1,
+        "coins": 0,
+        "jumps": 4,
+        "truncated": false,
+        "death_cause": "ceiling"
+      },
+      {
+        "seed": 20037,
+        "ret": -91.30000000000001,
+        "length": 88,
+        "score": 1,
+        "coins": 0,
+        "jumps": 6,
+        "truncated": false,
+        "death_cause": "ceiling"
       },
       {
         "seed": 20038,
@@ -1025,18 +1022,18 @@
       },
       {
         "seed": 20039,
-        "ret": -89.80000000000003,
-        "length": 103,
-        "score": 1,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 4,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20040,
-        "ret": -94.8,
-        "length": 53,
+        "ret": -96.5,
+        "length": 36,
         "score": 0,
         "coins": 0,
         "jumps": 4,
@@ -1045,43 +1042,43 @@
       },
       {
         "seed": 20041,
-        "ret": -93.5,
-        "length": 66,
+        "ret": -92.30000000000001,
+        "length": 78,
         "score": 1,
         "coins": 0,
-        "jumps": 1,
+        "jumps": 2,
         "truncated": false,
         "death_cause": "floor"
       },
       {
         "seed": 20042,
-        "ret": -97.0,
-        "length": 31,
+        "ret": -94.7,
+        "length": 54,
         "score": 0,
         "coins": 0,
-        "jumps": 0,
+        "jumps": 1,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20043,
-        "ret": -97.0,
-        "length": 31,
-        "score": 0,
-        "coins": 0,
-        "jumps": 0,
-        "truncated": false,
-        "death_cause": "floor"
-      },
-      {
-        "seed": 20044,
-        "ret": -83.20000000000003,
-        "length": 169,
+        "ret": -92.9,
+        "length": 72,
         "score": 1,
         "coins": 0,
         "jumps": 5,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
+      },
+      {
+        "seed": 20044,
+        "ret": -84.30000000000004,
+        "length": 158,
+        "score": 1,
+        "coins": 0,
+        "jumps": 6,
+        "truncated": false,
+        "death_cause": "ceiling"
       },
       {
         "seed": 20045,
@@ -1115,21 +1112,21 @@
       },
       {
         "seed": 20048,
-        "ret": -83.00000000000003,
-        "length": 171,
+        "ret": -92.10000000000001,
+        "length": 80,
         "score": 1,
         "coins": 0,
-        "jumps": 5,
+        "jumps": 4,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20049,
-        "ret": -82.8,
-        "length": 73,
-        "score": 1,
-        "coins": 1,
-        "jumps": 3,
+        "ret": -96.1,
+        "length": 40,
+        "score": 0,
+        "coins": 0,
+        "jumps": 4,
         "truncated": false,
         "death_cause": "ceiling"
       },
@@ -1155,23 +1152,23 @@
       },
       {
         "seed": 20052,
-        "ret": -71.89999999999984,
-        "length": 182,
-        "score": 2,
-        "coins": 1,
-        "jumps": 8,
+        "ret": -94.0,
+        "length": 61,
+        "score": 1,
+        "coins": 0,
+        "jumps": 4,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20053,
-        "ret": -97.0,
-        "length": 31,
+        "ret": -94.7,
+        "length": 54,
         "score": 0,
         "coins": 0,
-        "jumps": 0,
+        "jumps": 1,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20054,
@@ -1185,31 +1182,31 @@
       },
       {
         "seed": 20055,
-        "ret": -94.7,
-        "length": 54,
+        "ret": -94.60000000000001,
+        "length": 55,
         "score": 0,
         "coins": 0,
         "jumps": 5,
+        "truncated": false,
+        "death_cause": "ceiling"
+      },
+      {
+        "seed": 20056,
+        "ret": -94.60000000000001,
+        "length": 55,
+        "score": 0,
+        "coins": 0,
+        "jumps": 4,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
-        "seed": 20056,
-        "ret": -97.0,
-        "length": 31,
+        "seed": 20057,
+        "ret": -94.7,
+        "length": 54,
         "score": 0,
         "coins": 0,
-        "jumps": 0,
-        "truncated": false,
-        "death_cause": "floor"
-      },
-      {
-        "seed": 20057,
-        "ret": -82.80000000000003,
-        "length": 173,
-        "score": 1,
-        "coins": 0,
-        "jumps": 5,
+        "jumps": 2,
         "truncated": false,
         "death_cause": "side_spike"
       },
@@ -1235,63 +1232,63 @@
       },
       {
         "seed": 20060,
-        "ret": -97.0,
-        "length": 31,
-        "score": 0,
-        "coins": 0,
-        "jumps": 0,
+        "ret": -75.9999999999999,
+        "length": 141,
+        "score": 1,
+        "coins": 1,
+        "jumps": 7,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20061,
-        "ret": -57.39999999999975,
-        "length": 327,
-        "score": 3,
-        "coins": 1,
-        "jumps": 17,
+        "ret": -90.80000000000001,
+        "length": 93,
+        "score": 1,
+        "coins": 0,
+        "jumps": 7,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20062,
-        "ret": -93.00000000000001,
-        "length": 71,
-        "score": 1,
+        "ret": -95.5,
+        "length": 46,
+        "score": 0,
         "coins": 0,
-        "jumps": 6,
+        "jumps": 3,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20063,
-        "ret": -93.7,
-        "length": 64,
+        "ret": -92.50000000000001,
+        "length": 76,
         "score": 1,
         "coins": 0,
-        "jumps": 1,
+        "jumps": 4,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20064,
-        "ret": -94.7,
-        "length": 54,
+        "ret": -95.8,
+        "length": 43,
         "score": 0,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 5,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20065,
-        "ret": -89.70000000000002,
-        "length": 104,
-        "score": 1,
+        "ret": -96.1,
+        "length": 40,
+        "score": 0,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 5,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20066,
@@ -1305,71 +1302,71 @@
       },
       {
         "seed": 20067,
-        "ret": -97.0,
-        "length": 31,
+        "ret": -94.7,
+        "length": 54,
         "score": 0,
         "coins": 0,
-        "jumps": 0,
+        "jumps": 3,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20068,
-        "ret": -96.0,
-        "length": 41,
+        "ret": -96.2,
+        "length": 39,
         "score": 0,
         "coins": 0,
-        "jumps": 4,
+        "jumps": 5,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20069,
-        "ret": -86.40000000000003,
-        "length": 137,
-        "score": 1,
-        "coins": 0,
-        "jumps": 6,
+        "ret": -84.70000000000002,
+        "length": 54,
+        "score": 0,
+        "coins": 1,
+        "jumps": 2,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20070,
-        "ret": -74.59999999999994,
-        "length": 155,
-        "score": 1,
-        "coins": 1,
-        "jumps": 6,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
+        "coins": 0,
+        "jumps": 2,
         "truncated": false,
-        "death_cause": "ceiling"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20071,
-        "ret": -96.5,
-        "length": 36,
+        "ret": -96.7,
+        "length": 34,
         "score": 0,
         "coins": 0,
-        "jumps": 4,
+        "jumps": 6,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20072,
-        "ret": -94.5,
-        "length": 56,
-        "score": 0,
+        "ret": -91.50000000000001,
+        "length": 86,
+        "score": 1,
         "coins": 0,
-        "jumps": 1,
+        "jumps": 6,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20073,
-        "ret": -72.79999999999987,
-        "length": 173,
-        "score": 1,
-        "coins": 1,
-        "jumps": 6,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
+        "coins": 0,
+        "jumps": 3,
         "truncated": false,
         "death_cause": "side_spike"
       },
@@ -1385,10 +1382,10 @@
       },
       {
         "seed": 20075,
-        "ret": -87.0,
+        "ret": -97.0,
         "length": 31,
         "score": 0,
-        "coins": 1,
+        "coins": 0,
         "jumps": 0,
         "truncated": false,
         "death_cause": "floor"
@@ -1405,8 +1402,38 @@
       },
       {
         "seed": 20077,
-        "ret": -86.50000000000003,
-        "length": 136,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
+        "coins": 0,
+        "jumps": 2,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20078,
+        "ret": -94.60000000000001,
+        "length": 55,
+        "score": 0,
+        "coins": 0,
+        "jumps": 2,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20079,
+        "ret": -91.30000000000001,
+        "length": 88,
+        "score": 1,
+        "coins": 0,
+        "jumps": 2,
+        "truncated": false,
+        "death_cause": "floor"
+      },
+      {
+        "seed": 20080,
+        "ret": -93.30000000000001,
+        "length": 68,
         "score": 1,
         "coins": 0,
         "jumps": 8,
@@ -1414,84 +1441,54 @@
         "death_cause": "ceiling"
       },
       {
-        "seed": 20078,
-        "ret": -87.30000000000003,
-        "length": 128,
+        "seed": 20081,
+        "ret": -82.80000000000001,
+        "length": 73,
         "score": 1,
-        "coins": 0,
-        "jumps": 5,
-        "truncated": false,
-        "death_cause": "ceiling"
-      },
-      {
-        "seed": 20079,
-        "ret": -84.7,
-        "length": 54,
-        "score": 0,
         "coins": 1,
         "jumps": 2,
         "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20080,
-        "ret": -81.9,
-        "length": 82,
-        "score": 1,
-        "coins": 1,
-        "jumps": 6,
-        "truncated": false,
-        "death_cause": "ceiling"
-      },
-      {
-        "seed": 20081,
-        "ret": -94.5,
-        "length": 56,
-        "score": 0,
-        "coins": 0,
-        "jumps": 1,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "floor"
       },
       {
         "seed": 20082,
-        "ret": -93.10000000000001,
-        "length": 70,
+        "ret": -93.2,
+        "length": 69,
         "score": 1,
         "coins": 0,
-        "jumps": 5,
+        "jumps": 6,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20083,
-        "ret": -95.0,
-        "length": 51,
+        "ret": -95.3,
+        "length": 48,
         "score": 0,
         "coins": 0,
-        "jumps": 6,
+        "jumps": 8,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20084,
-        "ret": -97.0,
+        "ret": -87.0,
         "length": 31,
         "score": 0,
-        "coins": 0,
+        "coins": 1,
         "jumps": 0,
         "truncated": false,
         "death_cause": "floor"
       },
       {
         "seed": 20085,
-        "ret": -94.7,
-        "length": 54,
-        "score": 0,
+        "ret": -93.60000000000001,
+        "length": 65,
+        "score": 1,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 5,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20086,
@@ -1535,11 +1532,11 @@
       },
       {
         "seed": 20090,
-        "ret": -92.60000000000001,
-        "length": 75,
+        "ret": -92.70000000000002,
+        "length": 74,
         "score": 1,
         "coins": 0,
-        "jumps": 5,
+        "jumps": 6,
         "truncated": false,
         "death_cause": "ceiling"
       },
@@ -1549,29 +1546,29 @@
         "length": 55,
         "score": 0,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 4,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20092,
-        "ret": -78.99999999999997,
-        "length": 211,
-        "score": 2,
+        "ret": -95.5,
+        "length": 46,
+        "score": 0,
         "coins": 0,
-        "jumps": 10,
+        "jumps": 4,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20093,
-        "ret": -94.7,
-        "length": 54,
+        "ret": -84.40000000000002,
+        "length": 57,
         "score": 0,
-        "coins": 0,
+        "coins": 1,
         "jumps": 4,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20094,
@@ -1585,90 +1582,90 @@
       },
       {
         "seed": 20095,
-        "ret": -94.7,
-        "length": 54,
+        "ret": -95.2,
+        "length": 49,
         "score": 0,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 5,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20096,
-        "ret": -66.09999999999994,
-        "length": 240,
-        "score": 2,
+        "ret": -80.69999999999997,
+        "length": 94,
+        "score": 1,
         "coins": 1,
-        "jumps": 9,
+        "jumps": 6,
+        "truncated": false,
+        "death_cause": "ceiling"
+      },
+      {
+        "seed": 20097,
+        "ret": -91.50000000000001,
+        "length": 86,
+        "score": 1,
+        "coins": 0,
+        "jumps": 3,
         "truncated": false,
         "death_cause": "floor"
       },
       {
-        "seed": 20097,
+        "seed": 20098,
         "ret": -94.7,
         "length": 54,
         "score": 0,
         "coins": 0,
         "jumps": 2,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20098,
-        "ret": -94.5,
-        "length": 56,
-        "score": 0,
-        "coins": 0,
-        "jumps": 3,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20099,
-        "ret": -84.70000000000002,
-        "length": 54,
-        "score": 0,
-        "coins": 1,
-        "jumps": 2,
+        "ret": -91.60000000000001,
+        "length": 85,
+        "score": 1,
+        "coins": 0,
+        "jumps": 6,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20100,
-        "ret": -91.80000000000001,
-        "length": 83,
+        "ret": -92.80000000000001,
+        "length": 73,
         "score": 1,
         "coins": 0,
-        "jumps": 5,
+        "jumps": 6,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20101,
-        "ret": -86.20000000000003,
-        "length": 139,
-        "score": 1,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
         "coins": 0,
-        "jumps": 4,
+        "jumps": 2,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20102,
-        "ret": -89.00000000000003,
-        "length": 111,
+        "ret": -79.6,
+        "length": 105,
         "score": 1,
-        "coins": 0,
-        "jumps": 5,
+        "coins": 1,
+        "jumps": 6,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20103,
-        "ret": -81.49999999999999,
-        "length": 86,
+        "ret": -93.10000000000001,
+        "length": 70,
         "score": 1,
-        "coins": 1,
+        "coins": 0,
         "jumps": 4,
         "truncated": false,
         "death_cause": "ceiling"
@@ -1695,31 +1692,31 @@
       },
       {
         "seed": 20106,
-        "ret": -97.0,
-        "length": 31,
+        "ret": -94.5,
+        "length": 56,
         "score": 0,
         "coins": 0,
-        "jumps": 0,
+        "jumps": 2,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20107,
-        "ret": -81.69999999999999,
-        "length": 84,
-        "score": 1,
-        "coins": 1,
-        "jumps": 5,
+        "ret": -94.5,
+        "length": 56,
+        "score": 0,
+        "coins": 0,
+        "jumps": 2,
         "truncated": false,
-        "death_cause": "ceiling"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20108,
-        "ret": -80.69999999999996,
-        "length": 94,
+        "ret": -75.29999999999994,
+        "length": 148,
         "score": 1,
         "coins": 1,
-        "jumps": 2,
+        "jumps": 5,
         "truncated": false,
         "death_cause": "floor"
       },
@@ -1745,13 +1742,13 @@
       },
       {
         "seed": 20111,
-        "ret": -89.80000000000003,
-        "length": 103,
+        "ret": -93.00000000000001,
+        "length": 71,
         "score": 1,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 4,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20112,
@@ -1765,13 +1762,13 @@
       },
       {
         "seed": 20113,
-        "ret": -87.60000000000002,
-        "length": 125,
-        "score": 1,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 1,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20114,
@@ -1785,11 +1782,11 @@
       },
       {
         "seed": 20115,
-        "ret": -84.20000000000005,
-        "length": 159,
+        "ret": -93.7,
+        "length": 64,
         "score": 1,
         "coins": 0,
-        "jumps": 7,
+        "jumps": 5,
         "truncated": false,
         "death_cause": "ceiling"
       },
@@ -1805,160 +1802,160 @@
       },
       {
         "seed": 20117,
-        "ret": -73.09999999999997,
-        "length": 170,
-        "score": 1,
-        "coins": 1,
-        "jumps": 8,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
+        "coins": 0,
+        "jumps": 5,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20118,
-        "ret": -97.0,
-        "length": 31,
+        "ret": -94.30000000000001,
+        "length": 58,
         "score": 0,
         "coins": 0,
-        "jumps": 0,
+        "jumps": 5,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20119,
-        "ret": -96.39999999999999,
-        "length": 37,
+        "ret": -96.5,
+        "length": 36,
         "score": 0,
         "coins": 0,
-        "jumps": 4,
+        "jumps": 5,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20120,
-        "ret": -97.0,
+        "ret": -87.00000000000001,
         "length": 31,
         "score": 0,
-        "coins": 0,
+        "coins": 1,
         "jumps": 0,
         "truncated": false,
         "death_cause": "floor"
       },
       {
         "seed": 20121,
-        "ret": -94.4,
-        "length": 57,
-        "score": 0,
+        "ret": -94.10000000000001,
+        "length": 60,
+        "score": 1,
         "coins": 0,
-        "jumps": 4,
+        "jumps": 5,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20122,
-        "ret": -94.7,
-        "length": 54,
+        "ret": -94.60000000000001,
+        "length": 55,
         "score": 0,
         "coins": 0,
-        "jumps": 2,
+        "jumps": 3,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20123,
-        "ret": -93.5,
-        "length": 66,
-        "score": 1,
-        "coins": 0,
-        "jumps": 1,
-        "truncated": false,
-        "death_cause": "floor"
-      },
-      {
-        "seed": 20124,
-        "ret": -94.30000000000001,
-        "length": 58,
-        "score": 0,
-        "coins": 0,
-        "jumps": 4,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20125,
         "ret": -94.7,
         "length": 54,
         "score": 0,
         "coins": 0,
-        "jumps": 2,
+        "jumps": 1,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
+        "seed": 20124,
+        "ret": -93.30000000000001,
+        "length": 68,
+        "score": 1,
+        "coins": 0,
+        "jumps": 5,
+        "truncated": false,
+        "death_cause": "ceiling"
+      },
+      {
+        "seed": 20125,
+        "ret": -86.30000000000004,
+        "length": 138,
+        "score": 1,
+        "coins": 0,
+        "jumps": 7,
+        "truncated": false,
+        "death_cause": "ceiling"
+      },
+      {
         "seed": 20126,
-        "ret": -84.70000000000002,
+        "ret": -94.7,
         "length": 54,
         "score": 0,
-        "coins": 1,
+        "coins": 0,
         "jumps": 1,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20127,
-        "ret": -85.70000000000002,
+        "ret": -95.7,
         "length": 44,
         "score": 0,
-        "coins": 1,
+        "coins": 0,
         "jumps": 4,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20128,
-        "ret": -83.20000000000003,
-        "length": 169,
-        "score": 1,
+        "ret": -81.80000000000001,
+        "length": 183,
+        "score": 2,
         "coins": 0,
-        "jumps": 9,
+        "jumps": 14,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20129,
-        "ret": -87.0,
+        "ret": -97.0,
         "length": 31,
         "score": 0,
-        "coins": 1,
+        "coins": 0,
         "jumps": 0,
         "truncated": false,
         "death_cause": "floor"
       },
       {
         "seed": 20130,
-        "ret": -84.70000000000002,
-        "length": 54,
-        "score": 0,
-        "coins": 1,
-        "jumps": 3,
+        "ret": -81.2,
+        "length": 189,
+        "score": 2,
+        "coins": 0,
+        "jumps": 6,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "floor"
       },
       {
         "seed": 20131,
-        "ret": -67.19999999999982,
-        "length": 229,
-        "score": 2,
-        "coins": 1,
-        "jumps": 9,
+        "ret": -92.30000000000001,
+        "length": 78,
+        "score": 1,
+        "coins": 0,
+        "jumps": 5,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20132,
-        "ret": -97.0,
+        "ret": -87.00000000000001,
         "length": 31,
         "score": 0,
-        "coins": 0,
+        "coins": 1,
         "jumps": 0,
         "truncated": false,
         "death_cause": "floor"
@@ -1975,21 +1972,21 @@
       },
       {
         "seed": 20134,
-        "ret": -97.0,
-        "length": 31,
-        "score": 0,
+        "ret": -93.2,
+        "length": 69,
+        "score": 1,
         "coins": 0,
-        "jumps": 0,
+        "jumps": 1,
         "truncated": false,
         "death_cause": "floor"
       },
       {
         "seed": 20135,
-        "ret": -95.9,
-        "length": 42,
+        "ret": -96.39999999999999,
+        "length": 37,
         "score": 0,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 4,
         "truncated": false,
         "death_cause": "ceiling"
       },
@@ -2005,13 +2002,13 @@
       },
       {
         "seed": 20137,
-        "ret": -94.7,
-        "length": 54,
-        "score": 0,
+        "ret": -94.10000000000001,
+        "length": 60,
+        "score": 1,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 5,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20138,
@@ -2025,33 +2022,33 @@
       },
       {
         "seed": 20139,
+        "ret": -88.60000000000002,
+        "length": 115,
+        "score": 1,
+        "coins": 0,
+        "jumps": 6,
+        "truncated": false,
+        "death_cause": "ceiling"
+      },
+      {
+        "seed": 20140,
         "ret": -94.7,
         "length": 54,
         "score": 0,
         "coins": 0,
-        "jumps": 2,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20140,
-        "ret": -82.90000000000003,
-        "length": 172,
-        "score": 1,
-        "coins": 0,
-        "jumps": 8,
+        "jumps": 5,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20141,
-        "ret": -85.00000000000004,
-        "length": 151,
-        "score": 1,
-        "coins": 0,
-        "jumps": 7,
+        "ret": -84.4,
+        "length": 57,
+        "score": 0,
+        "coins": 1,
+        "jumps": 4,
         "truncated": false,
-        "death_cause": "ceiling"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20142,
@@ -2065,33 +2062,33 @@
       },
       {
         "seed": 20143,
-        "ret": -97.0,
-        "length": 31,
-        "score": 0,
+        "ret": -90.10000000000002,
+        "length": 100,
+        "score": 1,
         "coins": 0,
-        "jumps": 0,
+        "jumps": 3,
         "truncated": false,
         "death_cause": "floor"
       },
       {
         "seed": 20144,
-        "ret": -97.0,
+        "ret": -87.00000000000001,
         "length": 31,
         "score": 0,
-        "coins": 0,
+        "coins": 1,
         "jumps": 0,
         "truncated": false,
         "death_cause": "floor"
       },
       {
         "seed": 20145,
-        "ret": -70.19999999999992,
-        "length": 199,
-        "score": 2,
-        "coins": 1,
-        "jumps": 10,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
+        "coins": 0,
+        "jumps": 2,
         "truncated": false,
-        "death_cause": "ceiling"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20146,
@@ -2105,33 +2102,33 @@
       },
       {
         "seed": 20147,
-        "ret": -85.40000000000003,
-        "length": 147,
-        "score": 1,
-        "coins": 0,
-        "jumps": 9,
-        "truncated": false,
-        "death_cause": "ceiling"
-      },
-      {
-        "seed": 20148,
-        "ret": -94.7,
-        "length": 54,
+        "ret": -84.4,
+        "length": 57,
         "score": 0,
-        "coins": 0,
-        "jumps": 3,
+        "coins": 1,
+        "jumps": 2,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
-        "seed": 20149,
-        "ret": -83.10000000000002,
-        "length": 170,
+        "seed": 20148,
+        "ret": -94.2,
+        "length": 59,
         "score": 1,
         "coins": 0,
-        "jumps": 10,
+        "jumps": 6,
         "truncated": false,
         "death_cause": "ceiling"
+      },
+      {
+        "seed": 20149,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
+        "coins": 0,
+        "jumps": 1,
+        "truncated": false,
+        "death_cause": "side_spike"
       },
       {
         "seed": 20150,
@@ -2145,43 +2142,43 @@
       },
       {
         "seed": 20151,
-        "ret": -85.50000000000001,
+        "ret": -95.5,
         "length": 46,
         "score": 0,
-        "coins": 1,
+        "coins": 0,
         "jumps": 5,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20152,
-        "ret": -94.7,
-        "length": 54,
-        "score": 0,
-        "coins": 0,
-        "jumps": 3,
+        "ret": -65.89999999999992,
+        "length": 242,
+        "score": 2,
+        "coins": 1,
+        "jumps": 14,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20153,
-        "ret": -87.0,
-        "length": 31,
+        "ret": -94.60000000000001,
+        "length": 55,
         "score": 0,
-        "coins": 1,
-        "jumps": 0,
+        "coins": 0,
+        "jumps": 1,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20154,
-        "ret": -84.60000000000002,
-        "length": 55,
-        "score": 0,
-        "coins": 1,
-        "jumps": 2,
+        "ret": -89.10000000000002,
+        "length": 110,
+        "score": 1,
+        "coins": 0,
+        "jumps": 3,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "floor"
       },
       {
         "seed": 20155,
@@ -2195,43 +2192,43 @@
       },
       {
         "seed": 20156,
-        "ret": -77.39999999999992,
-        "length": 127,
-        "score": 1,
+        "ret": -84.60000000000002,
+        "length": 55,
+        "score": 0,
         "coins": 1,
-        "jumps": 4,
+        "jumps": 2,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20157,
-        "ret": -83.00000000000003,
+        "ret": -72.99999999999996,
         "length": 171,
         "score": 1,
-        "coins": 0,
-        "jumps": 10,
+        "coins": 1,
+        "jumps": 11,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20158,
-        "ret": -83.20000000000003,
-        "length": 169,
+        "ret": -92.4,
+        "length": 77,
         "score": 1,
         "coins": 0,
         "jumps": 5,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20159,
-        "ret": -97.0,
-        "length": 31,
-        "score": 0,
+        "ret": -88.80000000000003,
+        "length": 113,
+        "score": 1,
         "coins": 0,
-        "jumps": 0,
+        "jumps": 5,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20160,
@@ -2245,13 +2242,13 @@
       },
       {
         "seed": 20161,
-        "ret": -94.5,
-        "length": 56,
-        "score": 0,
+        "ret": -94.2,
+        "length": 59,
+        "score": 1,
         "coins": 0,
-        "jumps": 4,
+        "jumps": 6,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20162,
@@ -2285,23 +2282,23 @@
       },
       {
         "seed": 20165,
-        "ret": -80.8,
-        "length": 193,
-        "score": 2,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
         "coins": 0,
-        "jumps": 6,
+        "jumps": 3,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20166,
-        "ret": -89.90000000000002,
-        "length": 102,
-        "score": 1,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
         "coins": 0,
-        "jumps": 2,
+        "jumps": 1,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20167,
@@ -2325,53 +2322,53 @@
       },
       {
         "seed": 20169,
-        "ret": -94.60000000000001,
-        "length": 55,
-        "score": 0,
+        "ret": -81.60000000000001,
+        "length": 185,
+        "score": 2,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 10,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20170,
-        "ret": -74.5,
-        "length": 156,
+        "ret": -91.70000000000002,
+        "length": 84,
         "score": 1,
-        "coins": 1,
-        "jumps": 7,
+        "coins": 0,
+        "jumps": 5,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20171,
-        "ret": -93.30000000000001,
+        "ret": -83.30000000000001,
         "length": 68,
         "score": 1,
-        "coins": 0,
+        "coins": 1,
         "jumps": 1,
         "truncated": false,
         "death_cause": "floor"
       },
       {
         "seed": 20172,
-        "ret": -88.50000000000003,
-        "length": 116,
-        "score": 1,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 2,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20173,
-        "ret": -97.0,
-        "length": 31,
+        "ret": -94.30000000000001,
+        "length": 58,
         "score": 0,
         "coins": 0,
-        "jumps": 0,
+        "jumps": 2,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20174,
@@ -2385,13 +2382,13 @@
       },
       {
         "seed": 20175,
-        "ret": -94.60000000000001,
-        "length": 55,
-        "score": 0,
+        "ret": -89.90000000000002,
+        "length": 102,
+        "score": 1,
         "coins": 0,
-        "jumps": 1,
+        "jumps": 2,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "floor"
       },
       {
         "seed": 20176,
@@ -2405,28 +2402,8 @@
       },
       {
         "seed": 20177,
-        "ret": -97.0,
-        "length": 31,
-        "score": 0,
-        "coins": 0,
-        "jumps": 0,
-        "truncated": false,
-        "death_cause": "floor"
-      },
-      {
-        "seed": 20178,
-        "ret": -76.79999999999998,
-        "length": 133,
-        "score": 1,
-        "coins": 1,
-        "jumps": 6,
-        "truncated": false,
-        "death_cause": "ceiling"
-      },
-      {
-        "seed": 20179,
-        "ret": -94.7,
-        "length": 54,
+        "ret": -94.5,
+        "length": 56,
         "score": 0,
         "coins": 0,
         "jumps": 2,
@@ -2434,24 +2411,44 @@
         "death_cause": "side_spike"
       },
       {
+        "seed": 20178,
+        "ret": -92.50000000000001,
+        "length": 76,
+        "score": 1,
+        "coins": 0,
+        "jumps": 5,
+        "truncated": false,
+        "death_cause": "ceiling"
+      },
+      {
+        "seed": 20179,
+        "ret": -89.40000000000002,
+        "length": 107,
+        "score": 1,
+        "coins": 0,
+        "jumps": 6,
+        "truncated": false,
+        "death_cause": "ceiling"
+      },
+      {
         "seed": 20180,
-        "ret": -84.70000000000002,
-        "length": 54,
+        "ret": -94.4,
+        "length": 57,
         "score": 0,
-        "coins": 1,
+        "coins": 0,
         "jumps": 1,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20181,
-        "ret": -84.70000000000002,
-        "length": 54,
+        "ret": -95.1,
+        "length": 50,
         "score": 0,
-        "coins": 1,
-        "jumps": 4,
+        "coins": 0,
+        "jumps": 5,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20182,
@@ -2465,63 +2462,63 @@
       },
       {
         "seed": 20183,
-        "ret": -93.80000000000001,
-        "length": 63,
-        "score": 1,
+        "ret": -94.4,
+        "length": 57,
+        "score": 0,
         "coins": 0,
         "jumps": 2,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20184,
-        "ret": -83.5,
+        "ret": -93.5,
         "length": 66,
         "score": 1,
-        "coins": 1,
+        "coins": 0,
         "jumps": 2,
         "truncated": false,
         "death_cause": "floor"
       },
       {
         "seed": 20185,
-        "ret": -91.50000000000001,
-        "length": 86,
-        "score": 1,
+        "ret": -96.1,
+        "length": 40,
+        "score": 0,
         "coins": 0,
-        "jumps": 2,
+        "jumps": 3,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20186,
-        "ret": -97.0,
-        "length": 31,
-        "score": 0,
+        "ret": -92.30000000000001,
+        "length": 78,
+        "score": 1,
         "coins": 0,
-        "jumps": 0,
+        "jumps": 4,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20187,
-        "ret": -84.5,
-        "length": 56,
-        "score": 0,
-        "coins": 1,
-        "jumps": 4,
+        "ret": -92.70000000000002,
+        "length": 74,
+        "score": 1,
+        "coins": 0,
+        "jumps": 5,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20188,
-        "ret": -92.60000000000001,
-        "length": 75,
-        "score": 1,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
         "coins": 0,
-        "jumps": 2,
+        "jumps": 3,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20189,
@@ -2535,13 +2532,13 @@
       },
       {
         "seed": 20190,
-        "ret": -93.30000000000001,
-        "length": 68,
-        "score": 1,
+        "ret": -94.7,
+        "length": 54,
+        "score": 0,
         "coins": 0,
         "jumps": 1,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "side_spike"
       },
       {
         "seed": 20191,
@@ -2555,23 +2552,23 @@
       },
       {
         "seed": 20192,
-        "ret": -94.60000000000001,
-        "length": 55,
+        "ret": -84.30000000000001,
+        "length": 58,
         "score": 0,
-        "coins": 0,
+        "coins": 1,
         "jumps": 5,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20193,
-        "ret": -94.7,
-        "length": 54,
-        "score": 0,
+        "ret": -91.00000000000001,
+        "length": 91,
+        "score": 1,
         "coins": 0,
-        "jumps": 2,
+        "jumps": 5,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20194,
@@ -2585,43 +2582,43 @@
       },
       {
         "seed": 20195,
-        "ret": -84.70000000000005,
-        "length": 154,
-        "score": 1,
+        "ret": -95.8,
+        "length": 43,
+        "score": 0,
         "coins": 0,
         "jumps": 4,
         "truncated": false,
-        "death_cause": "floor"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20196,
-        "ret": -94.7,
-        "length": 54,
+        "ret": -94.8,
+        "length": 53,
         "score": 0,
         "coins": 0,
-        "jumps": 3,
+        "jumps": 4,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20197,
-        "ret": -75.5,
-        "length": 146,
+        "ret": -92.9,
+        "length": 72,
         "score": 1,
-        "coins": 1,
-        "jumps": 7,
+        "coins": 0,
+        "jumps": 6,
         "truncated": false,
         "death_cause": "ceiling"
       },
       {
         "seed": 20198,
-        "ret": -94.7,
-        "length": 54,
+        "ret": -95.7,
+        "length": 44,
         "score": 0,
         "coins": 0,
         "jumps": 4,
         "truncated": false,
-        "death_cause": "side_spike"
+        "death_cause": "ceiling"
       },
       {
         "seed": 20199,
@@ -2637,317 +2634,427 @@
     "heuristic": [
       {
         "seed": 20000,
-        "ret": 669.6000000000895,
-        "length": 6497,
-        "score": 56,
-        "coins": 12,
-        "jumps": 207,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1130.0000000000496,
+        "length": 10000,
+        "score": 87,
+        "coins": 13,
+        "jumps": 318,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20001,
-        "ret": 412.3000000000434,
-        "length": 4424,
-        "score": 38,
-        "coins": 7,
-        "jumps": 148,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1140.0000000000375,
+        "length": 10000,
+        "score": 87,
+        "coins": 14,
+        "jumps": 315,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20002,
-        "ret": 359.3000000000325,
-        "length": 4194,
-        "score": 36,
-        "coins": 4,
-        "jumps": 133,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1180.0000000000177,
+        "length": 10000,
+        "score": 87,
+        "coins": 18,
+        "jumps": 321,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20003,
-        "ret": 603.7000000000766,
-        "length": 6038,
-        "score": 52,
-        "coins": 10,
-        "jumps": 189,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1130.000000000066,
+        "length": 10000,
+        "score": 87,
+        "coins": 13,
+        "jumps": 315,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20004,
-        "ret": 781.3000000001084,
-        "length": 7414,
-        "score": 64,
-        "coins": 14,
-        "jumps": 248,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1180.000000000026,
+        "length": 10000,
+        "score": 87,
+        "coins": 18,
+        "jumps": 309,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20005,
-        "ret": 377.80000000003776,
-        "length": 4079,
-        "score": 35,
-        "coins": 7,
-        "jumps": 139,
+        "ret": 651.2000000000922,
+        "length": 6613,
+        "score": 57,
+        "coins": 9,
+        "jumps": 214,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20006,
-        "ret": 938.2000000001256,
-        "length": 8683,
-        "score": 75,
-        "coins": 17,
-        "jumps": 279,
+        "ret": 174.19999999999544,
+        "length": 2243,
+        "score": 19,
+        "coins": 5,
+        "jumps": 71,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20007,
-        "ret": 255.8000000000112,
-        "length": 3159,
-        "score": 27,
-        "coins": 4,
-        "jumps": 101,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1140.0000000000553,
+        "length": 10000,
+        "score": 87,
+        "coins": 14,
+        "jumps": 312,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20008,
-        "ret": 210.20000000000147,
-        "length": 2703,
-        "score": 23,
-        "coins": 4,
-        "jumps": 89,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1170.0000000000439,
+        "length": 10000,
+        "score": 87,
+        "coins": 17,
+        "jumps": 312,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20009,
-        "ret": 577.7000000000689,
-        "length": 5578,
-        "score": 48,
-        "coins": 12,
-        "jumps": 175,
+        "ret": 731.7000000001109,
+        "length": 7418,
+        "score": 64,
+        "coins": 9,
+        "jumps": 241,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20010,
-        "ret": 1028.7000000000614,
-        "length": 9488,
-        "score": 82,
-        "coins": 18,
-        "jumps": 307,
+        "ret": 434.20000000004393,
+        "length": 4543,
+        "score": 39,
+        "coins": 8,
+        "jumps": 142,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20011,
-        "ret": 514.3000000000636,
-        "length": 5344,
-        "score": 46,
-        "coins": 8,
-        "jumps": 171,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1130.0000000000525,
+        "length": 10000,
+        "score": 87,
+        "coins": 13,
+        "jumps": 312,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20012,
-        "ret": 332.20000000002454,
-        "length": 3623,
-        "score": 31,
-        "coins": 7,
-        "jumps": 113,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20013,
-        "ret": 514.7000000000587,
-        "length": 5348,
-        "score": 46,
-        "coins": 8,
-        "jumps": 171,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20014,
-        "ret": 622.2000000000768,
-        "length": 5923,
-        "score": 51,
-        "coins": 13,
-        "jumps": 188,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20015,
-        "ret": 287.7000000000188,
-        "length": 3278,
-        "score": 28,
-        "coins": 6,
-        "jumps": 107,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20016,
-        "ret": 465.3000000000451,
-        "length": 4654,
-        "score": 40,
-        "coins": 10,
-        "jumps": 149,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20017,
-        "ret": 606.7000000000825,
-        "length": 6268,
-        "score": 54,
-        "coins": 8,
-        "jumps": 197,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20018,
-        "ret": 568.8000000000698,
-        "length": 5689,
-        "score": 49,
-        "coins": 10,
-        "jumps": 180,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20019,
-        "ret": 128.19999999999274,
-        "length": 1783,
-        "score": 15,
-        "coins": 5,
-        "jumps": 57,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20020,
-        "ret": 576.2000000000685,
-        "length": 5463,
-        "score": 47,
-        "coins": 13,
-        "jumps": 177,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20021,
-        "ret": 646.7000000000847,
-        "length": 6268,
-        "score": 54,
-        "coins": 12,
-        "jumps": 202,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20022,
-        "ret": 613.7000000000817,
-        "length": 6038,
-        "score": 52,
-        "coins": 11,
-        "jumps": 189,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20023,
-        "ret": 221.7000000000055,
-        "length": 2818,
-        "score": 24,
-        "coins": 4,
-        "jumps": 91,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20024,
-        "ret": 543.2000000000662,
-        "length": 5233,
-        "score": 45,
-        "coins": 12,
-        "jumps": 165,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20025,
-        "ret": 339.7000000000313,
-        "length": 4198,
-        "score": 36,
-        "coins": 2,
-        "jumps": 135,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20026,
-        "ret": 581.8000000000774,
-        "length": 5919,
-        "score": 51,
-        "coins": 9,
-        "jumps": 189,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20027,
-        "ret": 288.8000000000192,
-        "length": 3389,
-        "score": 29,
-        "coins": 5,
-        "jumps": 113,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20028,
-        "ret": 708.7000000001049,
-        "length": 7188,
-        "score": 62,
-        "coins": 9,
-        "jumps": 225,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20029,
-        "ret": 378.2000000000355,
-        "length": 4083,
-        "score": 35,
-        "coins": 7,
-        "jumps": 131,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20030,
-        "ret": 1160.000000000016,
+        "ret": 1120.0000000000553,
         "length": 10000,
         "score": 87,
-        "coins": 16,
+        "coins": 12,
         "jumps": 313,
         "truncated": true,
         "death_cause": ""
       },
       {
+        "seed": 20013,
+        "ret": 728.7000000001077,
+        "length": 7188,
+        "score": 62,
+        "coins": 11,
+        "jumps": 224,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20014,
+        "ret": 639.7000000000899,
+        "length": 6498,
+        "score": 56,
+        "coins": 9,
+        "jumps": 196,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20015,
+        "ret": 1170.0000000000377,
+        "length": 10000,
+        "score": 87,
+        "coins": 17,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20016,
+        "ret": 299.20000000001966,
+        "length": 3393,
+        "score": 29,
+        "coins": 6,
+        "jumps": 108,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20017,
+        "ret": 1160.0000000000455,
+        "length": 10000,
+        "score": 87,
+        "coins": 16,
+        "jumps": 322,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20018,
+        "ret": 1060.0000000001223,
+        "length": 10000,
+        "score": 87,
+        "coins": 6,
+        "jumps": 310,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20019,
+        "ret": 1160.0000000000227,
+        "length": 10000,
+        "score": 87,
+        "coins": 16,
+        "jumps": 305,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20020,
+        "ret": 826.7000000001403,
+        "length": 8568,
+        "score": 74,
+        "coins": 7,
+        "jumps": 270,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20021,
+        "ret": 1120.0000000000598,
+        "length": 10000,
+        "score": 87,
+        "coins": 12,
+        "jumps": 309,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20022,
+        "ret": 501.7000000000585,
+        "length": 5118,
+        "score": 44,
+        "coins": 9,
+        "jumps": 162,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20023,
+        "ret": 1110.0000000000803,
+        "length": 10000,
+        "score": 87,
+        "coins": 11,
+        "jumps": 318,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20024,
+        "ret": 1150.0000000000512,
+        "length": 10000,
+        "score": 87,
+        "coins": 15,
+        "jumps": 309,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20025,
+        "ret": 1180.000000000014,
+        "length": 10000,
+        "score": 87,
+        "coins": 18,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20026,
+        "ret": 1100.0000000000944,
+        "length": 10000,
+        "score": 87,
+        "coins": 10,
+        "jumps": 308,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20027,
+        "ret": 155.6999999999909,
+        "length": 2358,
+        "score": 20,
+        "coins": 2,
+        "jumps": 77,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20028,
+        "ret": 388.20000000003665,
+        "length": 4083,
+        "score": 35,
+        "coins": 8,
+        "jumps": 131,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20029,
+        "ret": 1120.0000000000603,
+        "length": 10000,
+        "score": 87,
+        "coins": 12,
+        "jumps": 319,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20030,
+        "ret": 1199.9999999999807,
+        "length": 10000,
+        "score": 87,
+        "coins": 20,
+        "jumps": 310,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
         "seed": 20031,
-        "ret": 1170.0000000000261,
+        "ret": 1140.0000000000439,
+        "length": 10000,
+        "score": 87,
+        "coins": 14,
+        "jumps": 306,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20032,
+        "ret": 899.7000000001422,
+        "length": 8798,
+        "score": 76,
+        "coins": 12,
+        "jumps": 278,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20033,
+        "ret": 1200.0000000000177,
+        "length": 10000,
+        "score": 87,
+        "coins": 20,
+        "jumps": 312,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20034,
+        "ret": 1160.000000000029,
+        "length": 10000,
+        "score": 87,
+        "coins": 16,
+        "jumps": 322,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20035,
+        "ret": 430.100000000048,
+        "length": 5002,
+        "score": 43,
+        "coins": 3,
+        "jumps": 155,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20036,
+        "ret": 398.20000000003995,
+        "length": 4083,
+        "score": 35,
+        "coins": 9,
+        "jumps": 133,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20037,
+        "ret": 792.2000000001234,
+        "length": 8223,
+        "score": 71,
+        "coins": 7,
+        "jumps": 260,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20038,
+        "ret": 771.7000000001108,
+        "length": 7418,
+        "score": 64,
+        "coins": 13,
+        "jumps": 230,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20039,
+        "ret": 371.2000000000324,
+        "length": 4313,
+        "score": 37,
+        "coins": 4,
+        "jumps": 139,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20040,
+        "ret": 497.20000000005405,
+        "length": 4773,
+        "score": 41,
+        "coins": 12,
+        "jumps": 157,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20041,
+        "ret": 287.70000000001625,
+        "length": 3278,
+        "score": 28,
+        "coins": 6,
+        "jumps": 105,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20042,
+        "ret": 1170.0000000000348,
         "length": 10000,
         "score": 87,
         "coins": 17,
@@ -2956,228 +3063,818 @@
         "death_cause": ""
       },
       {
-        "seed": 20032,
-        "ret": 425.3000000000401,
-        "length": 4654,
-        "score": 40,
-        "coins": 6,
-        "jumps": 147,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20033,
-        "ret": 447.2000000000478,
-        "length": 4773,
-        "score": 41,
-        "coins": 7,
-        "jumps": 154,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20034,
-        "ret": 311.80000000001877,
-        "length": 3619,
-        "score": 31,
-        "coins": 5,
-        "jumps": 118,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20035,
-        "ret": 445.70000000005143,
-        "length": 4658,
-        "score": 40,
-        "coins": 8,
-        "jumps": 149,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20036,
-        "ret": 773.2000000001141,
-        "length": 7533,
-        "score": 65,
-        "coins": 12,
-        "jumps": 230,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20037,
-        "ret": 688.7000000001027,
-        "length": 7188,
-        "score": 62,
-        "coins": 7,
-        "jumps": 233,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20038,
-        "ret": 779.2000000001217,
-        "length": 7993,
-        "score": 69,
-        "coins": 8,
-        "jumps": 256,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20039,
-        "ret": 420.8000000000379,
-        "length": 4309,
-        "score": 37,
-        "coins": 9,
-        "jumps": 147,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20040,
-        "ret": 456.80000000005055,
-        "length": 4769,
-        "score": 41,
-        "coins": 8,
-        "jumps": 151,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20041,
-        "ret": 649.3000000000899,
-        "length": 6494,
-        "score": 56,
-        "coins": 10,
-        "jumps": 208,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20042,
-        "ret": 347.8000000000299,
-        "length": 4079,
-        "score": 35,
-        "coins": 4,
-        "jumps": 133,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
         "seed": 20043,
-        "ret": 919.6000000001422,
-        "length": 8797,
-        "score": 76,
-        "coins": 14,
-        "jumps": 273,
+        "ret": 448.7000000000437,
+        "length": 4888,
+        "score": 42,
+        "coins": 6,
+        "jumps": 156,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20044,
-        "ret": 458.7000000000511,
-        "length": 4888,
-        "score": 42,
-        "coins": 7,
-        "jumps": 155,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1160.0000000000352,
+        "length": 10000,
+        "score": 87,
+        "coins": 16,
+        "jumps": 310,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20045,
-        "ret": 493.20000000006405,
+        "ret": 1120.0000000000935,
+        "length": 10000,
+        "score": 87,
+        "coins": 12,
+        "jumps": 316,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20046,
+        "ret": 1140.0000000000348,
+        "length": 10000,
+        "score": 87,
+        "coins": 14,
+        "jumps": 309,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20047,
+        "ret": 473.2000000000561,
         "length": 5233,
         "score": 45,
-        "coins": 7,
+        "coins": 5,
         "jumps": 163,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
-        "seed": 20046,
-        "ret": 200.2000000000009,
-        "length": 2703,
-        "score": 23,
-        "coins": 3,
-        "jumps": 83,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20047,
-        "ret": 332.2000000000275,
-        "length": 3623,
-        "score": 31,
-        "coins": 7,
-        "jumps": 115,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
         "seed": 20048,
-        "ret": 402.7000000000458,
-        "length": 4428,
-        "score": 38,
-        "coins": 6,
-        "jumps": 152,
+        "ret": 896.7000000001342,
+        "length": 8568,
+        "score": 74,
+        "coins": 14,
+        "jumps": 269,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20049,
-        "ret": 279.20000000001374,
-        "length": 3393,
-        "score": 29,
-        "coins": 4,
-        "jumps": 109,
+        "ret": 757.2000000001065,
+        "length": 7073,
+        "score": 61,
+        "coins": 15,
+        "jumps": 218,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20050,
-        "ret": 312.20000000002454,
-        "length": 3623,
-        "score": 31,
-        "coins": 5,
-        "jumps": 117,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1130.0000000000493,
+        "length": 10000,
+        "score": 87,
+        "coins": 13,
+        "jumps": 315,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20051,
-        "ret": 395.30000000004526,
-        "length": 4654,
-        "score": 40,
-        "coins": 3,
-        "jumps": 147,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1150.0000000000325,
+        "length": 10000,
+        "score": 87,
+        "coins": 15,
+        "jumps": 315,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20052,
-        "ret": 557.7000000000663,
-        "length": 5578,
-        "score": 48,
-        "coins": 10,
-        "jumps": 181,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1190.000000000018,
+        "length": 10000,
+        "score": 87,
+        "coins": 19,
+        "jumps": 304,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20053,
-        "ret": 628.2000000000822,
-        "length": 6383,
-        "score": 55,
-        "coins": 9,
-        "jumps": 205,
+        "ret": 1170.0000000000405,
+        "length": 10000,
+        "score": 87,
+        "coins": 17,
+        "jumps": 308,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20054,
+        "ret": 951.200000000116,
+        "length": 8913,
+        "score": 77,
+        "coins": 16,
+        "jumps": 280,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
-        "seed": 20054,
-        "ret": 1160.0000000000286,
+        "seed": 20055,
+        "ret": 1080.000000000098,
+        "length": 10000,
+        "score": 87,
+        "coins": 8,
+        "jumps": 321,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20056,
+        "ret": 1110.0000000000823,
+        "length": 10000,
+        "score": 87,
+        "coins": 11,
+        "jumps": 314,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20057,
+        "ret": 1140.0000000000518,
+        "length": 10000,
+        "score": 87,
+        "coins": 14,
+        "jumps": 319,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20058,
+        "ret": 330.7000000000241,
+        "length": 3508,
+        "score": 30,
+        "coins": 8,
+        "jumps": 110,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20059,
+        "ret": 869.7000000001393,
+        "length": 8798,
+        "score": 76,
+        "coins": 9,
+        "jumps": 273,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20060,
+        "ret": 1130.0000000000455,
+        "length": 10000,
+        "score": 87,
+        "coins": 13,
+        "jumps": 310,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20061,
+        "ret": 1170.0000000000375,
+        "length": 10000,
+        "score": 87,
+        "coins": 17,
+        "jumps": 314,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20062,
+        "ret": 1120.0000000000525,
+        "length": 10000,
+        "score": 87,
+        "coins": 12,
+        "jumps": 310,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20063,
+        "ret": 1160.0000000000496,
+        "length": 10000,
+        "score": 87,
+        "coins": 16,
+        "jumps": 309,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20064,
+        "ret": 1120.0000000000578,
+        "length": 10000,
+        "score": 87,
+        "coins": 12,
+        "jumps": 316,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20065,
+        "ret": 1160.0000000000516,
+        "length": 10000,
+        "score": 87,
+        "coins": 16,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20066,
+        "ret": 1150.0000000000405,
+        "length": 10000,
+        "score": 87,
+        "coins": 15,
+        "jumps": 318,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20067,
+        "ret": 668.7000000000949,
+        "length": 7188,
+        "score": 62,
+        "coins": 5,
+        "jumps": 229,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20068,
+        "ret": 1140.0000000000632,
+        "length": 10000,
+        "score": 87,
+        "coins": 14,
+        "jumps": 313,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20069,
+        "ret": 549.200000000071,
+        "length": 5693,
+        "score": 49,
+        "coins": 8,
+        "jumps": 176,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20070,
+        "ret": 1190.0000000000261,
+        "length": 10000,
+        "score": 87,
+        "coins": 19,
+        "jumps": 321,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20071,
+        "ret": 1090.0000000000894,
+        "length": 10000,
+        "score": 87,
+        "coins": 9,
+        "jumps": 317,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20072,
+        "ret": 358.2000000000266,
+        "length": 4083,
+        "score": 35,
+        "coins": 5,
+        "jumps": 133,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20073,
+        "ret": 218.70000000000312,
+        "length": 2588,
+        "score": 22,
+        "coins": 6,
+        "jumps": 79,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20074,
+        "ret": 1170.0000000000286,
+        "length": 10000,
+        "score": 87,
+        "coins": 17,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20075,
+        "ret": 1180.0000000000173,
+        "length": 10000,
+        "score": 87,
+        "coins": 18,
+        "jumps": 314,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20076,
+        "ret": 748.6000000001056,
+        "length": 7187,
+        "score": 62,
+        "coins": 13,
+        "jumps": 234,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20077,
+        "ret": 241.70000000000834,
+        "length": 2818,
+        "score": 24,
+        "coins": 6,
+        "jumps": 87,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20078,
+        "ret": 1070.000000000117,
+        "length": 10000,
+        "score": 87,
+        "coins": 7,
+        "jumps": 309,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20079,
+        "ret": 333.70000000002716,
+        "length": 3738,
+        "score": 32,
+        "coins": 6,
+        "jumps": 119,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20080,
+        "ret": 1220.0000000000066,
+        "length": 10000,
+        "score": 87,
+        "coins": 22,
+        "jumps": 317,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20081,
+        "ret": 373.7000000000322,
+        "length": 3738,
+        "score": 32,
+        "coins": 10,
+        "jumps": 119,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20082,
+        "ret": 73.69999999999547,
+        "length": 1438,
+        "score": 12,
+        "coins": 3,
+        "jumps": 48,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20083,
+        "ret": 947.2000000001374,
+        "length": 9373,
+        "score": 81,
+        "coins": 11,
+        "jumps": 298,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20084,
+        "ret": 771.700000000113,
+        "length": 7418,
+        "score": 64,
+        "coins": 13,
+        "jumps": 234,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20085,
+        "ret": 1180.000000000012,
+        "length": 10000,
+        "score": 87,
+        "coins": 18,
+        "jumps": 313,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20086,
+        "ret": 1120.0000000000782,
+        "length": 10000,
+        "score": 87,
+        "coins": 12,
+        "jumps": 310,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20087,
+        "ret": 1120.000000000078,
+        "length": 10000,
+        "score": 87,
+        "coins": 12,
+        "jumps": 307,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20088,
+        "ret": 918.2000000001424,
+        "length": 8683,
+        "score": 75,
+        "coins": 15,
+        "jumps": 268,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20089,
+        "ret": 689.7000000000952,
+        "length": 6498,
+        "score": 56,
+        "coins": 14,
+        "jumps": 200,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20090,
+        "ret": 1130.0000000000575,
+        "length": 10000,
+        "score": 87,
+        "coins": 13,
+        "jumps": 315,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20091,
+        "ret": 1120.000000000078,
+        "length": 10000,
+        "score": 87,
+        "coins": 12,
+        "jumps": 303,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20092,
+        "ret": 1120.000000000069,
+        "length": 10000,
+        "score": 87,
+        "coins": 12,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20093,
+        "ret": 1190.0000000000093,
+        "length": 10000,
+        "score": 87,
+        "coins": 19,
+        "jumps": 308,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20094,
+        "ret": 1180.0000000000234,
+        "length": 10000,
+        "score": 87,
+        "coins": 18,
+        "jumps": 314,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20095,
+        "ret": 1100.0000000001023,
+        "length": 10000,
+        "score": 87,
+        "coins": 10,
+        "jumps": 326,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20096,
+        "ret": 266.20000000001335,
+        "length": 3163,
+        "score": 27,
+        "coins": 5,
+        "jumps": 102,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20097,
+        "ret": 243.20000000000886,
+        "length": 2933,
+        "score": 25,
+        "coins": 5,
+        "jumps": 96,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20098,
+        "ret": 1190.0000000000064,
+        "length": 10000,
+        "score": 87,
+        "coins": 19,
+        "jumps": 318,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20099,
+        "ret": 1030.0000000001605,
+        "length": 10000,
+        "score": 87,
+        "coins": 3,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20100,
+        "ret": 1160.0000000000177,
+        "length": 10000,
+        "score": 87,
+        "coins": 16,
+        "jumps": 310,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20101,
+        "ret": 913.5000000001339,
+        "length": 8336,
+        "score": 72,
+        "coins": 18,
+        "jumps": 259,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20102,
+        "ret": 1180.0000000000264,
+        "length": 10000,
+        "score": 87,
+        "coins": 18,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20103,
+        "ret": 1170.0000000000312,
+        "length": 10000,
+        "score": 87,
+        "coins": 17,
+        "jumps": 313,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20104,
+        "ret": 1070.000000000117,
+        "length": 10000,
+        "score": 87,
+        "coins": 7,
+        "jumps": 322,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20105,
+        "ret": 1020.2000000000569,
+        "length": 9603,
+        "score": 83,
+        "coins": 16,
+        "jumps": 301,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20106,
+        "ret": 1150.0000000000634,
+        "length": 10000,
+        "score": 87,
+        "coins": 15,
+        "jumps": 316,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20107,
+        "ret": 1189.999999999992,
+        "length": 10000,
+        "score": 87,
+        "coins": 19,
+        "jumps": 321,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20108,
+        "ret": 645.2000000000871,
+        "length": 6153,
+        "score": 53,
+        "coins": 13,
+        "jumps": 194,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20109,
+        "ret": 1120.0000000000728,
+        "length": 10000,
+        "score": 87,
+        "coins": 12,
+        "jumps": 313,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20110,
+        "ret": 1150.0000000000489,
+        "length": 10000,
+        "score": 87,
+        "coins": 15,
+        "jumps": 306,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20111,
+        "ret": 751.700000000111,
+        "length": 7418,
+        "score": 64,
+        "coins": 11,
+        "jumps": 225,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20112,
+        "ret": 1130.0000000000498,
+        "length": 10000,
+        "score": 87,
+        "coins": 13,
+        "jumps": 309,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20113,
+        "ret": 1160.0000000000284,
+        "length": 10000,
+        "score": 87,
+        "coins": 16,
+        "jumps": 313,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20114,
+        "ret": 1150.0000000000355,
+        "length": 10000,
+        "score": 87,
+        "coins": 15,
+        "jumps": 312,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20115,
+        "ret": 621.2000000000861,
+        "length": 6613,
+        "score": 57,
+        "coins": 6,
+        "jumps": 207,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20116,
+        "ret": 947.2000000001451,
+        "length": 9373,
+        "score": 81,
+        "coins": 11,
+        "jumps": 287,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20117,
+        "ret": 1090.0000000000916,
+        "length": 10000,
+        "score": 87,
+        "coins": 9,
+        "jumps": 307,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20118,
+        "ret": 319.2000000000224,
+        "length": 3393,
+        "score": 29,
+        "coins": 8,
+        "jumps": 109,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20119,
+        "ret": 1130.0000000000637,
+        "length": 10000,
+        "score": 87,
+        "coins": 13,
+        "jumps": 309,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20120,
+        "ret": 431.7000000000522,
+        "length": 5118,
+        "score": 44,
+        "coins": 2,
+        "jumps": 159,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20121,
+        "ret": 1160.0000000000462,
+        "length": 10000,
+        "score": 87,
+        "coins": 16,
+        "jumps": 318,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20122,
+        "ret": 1100.0000000000855,
+        "length": 10000,
+        "score": 87,
+        "coins": 10,
+        "jumps": 309,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20123,
+        "ret": 1070.0000000001069,
+        "length": 10000,
+        "score": 87,
+        "coins": 7,
+        "jumps": 308,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20124,
+        "ret": 1160.0000000000346,
         "length": 10000,
         "score": 87,
         "coins": 16,
@@ -3186,1455 +3883,760 @@
         "death_cause": ""
       },
       {
-        "seed": 20055,
-        "ret": 717.2000000001058,
-        "length": 7073,
-        "score": 61,
-        "coins": 11,
-        "jumps": 231,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20056,
-        "ret": 177.19999999999624,
-        "length": 2473,
-        "score": 21,
-        "coins": 3,
-        "jumps": 77,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20057,
-        "ret": 184.199999999996,
-        "length": 2243,
-        "score": 19,
-        "coins": 6,
-        "jumps": 75,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20058,
-        "ret": 583.7000000000766,
-        "length": 6038,
-        "score": 52,
-        "coins": 8,
-        "jumps": 198,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20059,
-        "ret": 558.8000000000651,
-        "length": 5689,
-        "score": 49,
-        "coins": 9,
-        "jumps": 181,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20060,
-        "ret": 656.7000000000875,
-        "length": 6268,
-        "score": 54,
-        "coins": 13,
-        "jumps": 198,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20061,
-        "ret": 547.7000000000685,
-        "length": 5578,
-        "score": 48,
-        "coins": 9,
-        "jumps": 179,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20062,
-        "ret": 425.7000000000487,
-        "length": 4658,
-        "score": 40,
-        "coins": 6,
-        "jumps": 144,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20063,
-        "ret": 492.80000000006316,
-        "length": 5229,
-        "score": 45,
-        "coins": 7,
-        "jumps": 163,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20064,
-        "ret": 639.7000000000842,
-        "length": 6498,
-        "score": 56,
-        "coins": 9,
-        "jumps": 207,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20065,
-        "ret": 174.19999999999624,
-        "length": 2243,
-        "score": 19,
-        "coins": 5,
-        "jumps": 74,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20066,
-        "ret": 261.70000000000897,
-        "length": 2818,
-        "score": 24,
-        "coins": 8,
-        "jumps": 92,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20067,
-        "ret": 649.7000000000921,
-        "length": 6498,
-        "score": 56,
-        "coins": 10,
-        "jumps": 207,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20068,
-        "ret": 549.2000000000722,
-        "length": 5693,
-        "score": 49,
-        "coins": 8,
-        "jumps": 181,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20069,
-        "ret": 442.30000000004554,
-        "length": 4424,
-        "score": 38,
-        "coins": 10,
-        "jumps": 141,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20070,
-        "ret": 246.20000000000846,
-        "length": 3163,
-        "score": 27,
-        "coins": 3,
-        "jumps": 107,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20071,
-        "ret": 421.20000000004245,
-        "length": 4313,
-        "score": 37,
-        "coins": 9,
-        "jumps": 137,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20072,
-        "ret": 598.2000000000895,
-        "length": 6383,
-        "score": 55,
-        "coins": 6,
-        "jumps": 207,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20073,
-        "ret": 411.20000000004023,
-        "length": 4313,
-        "score": 37,
-        "coins": 8,
-        "jumps": 137,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20074,
-        "ret": 236.20000000000624,
-        "length": 3163,
-        "score": 27,
-        "coins": 2,
-        "jumps": 102,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20075,
-        "ret": 399.700000000039,
-        "length": 4198,
-        "score": 36,
-        "coins": 8,
-        "jumps": 131,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20076,
-        "ret": 395.70000000003967,
-        "length": 4658,
-        "score": 40,
-        "coins": 3,
-        "jumps": 144,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20077,
-        "ret": 522.2000000000746,
-        "length": 5923,
-        "score": 51,
-        "coins": 3,
-        "jumps": 189,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20078,
-        "ret": 286.2000000000169,
-        "length": 3163,
-        "score": 27,
-        "coins": 7,
-        "jumps": 101,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20079,
-        "ret": 451.7000000000502,
-        "length": 5118,
-        "score": 44,
-        "coins": 4,
-        "jumps": 165,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20080,
-        "ret": 401.20000000003466,
-        "length": 4313,
-        "score": 37,
-        "coins": 7,
-        "jumps": 146,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20081,
-        "ret": 329.7000000000292,
-        "length": 4198,
-        "score": 36,
-        "coins": 1,
-        "jumps": 137,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20082,
-        "ret": 582.2000000000758,
-        "length": 5923,
-        "score": 51,
-        "coins": 9,
-        "jumps": 185,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20083,
-        "ret": 374.2000000000348,
-        "length": 4543,
-        "score": 39,
-        "coins": 2,
-        "jumps": 148,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20084,
-        "ret": 224.70000000000442,
-        "length": 3048,
-        "score": 26,
-        "coins": 2,
-        "jumps": 95,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20085,
-        "ret": 266.2000000000141,
-        "length": 3163,
-        "score": 27,
-        "coins": 5,
-        "jumps": 105,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20086,
-        "ret": 371.2000000000381,
-        "length": 4313,
-        "score": 37,
-        "coins": 4,
-        "jumps": 140,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20087,
-        "ret": 491.30000000006055,
-        "length": 5114,
-        "score": 44,
-        "coins": 8,
-        "jumps": 160,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20088,
-        "ret": 185.6999999999976,
-        "length": 2358,
-        "score": 20,
-        "coins": 5,
-        "jumps": 81,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20089,
-        "ret": 399.7000000000398,
-        "length": 4198,
-        "score": 36,
-        "coins": 8,
-        "jumps": 135,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20090,
-        "ret": 531.7000000000635,
-        "length": 5118,
-        "score": 44,
-        "coins": 12,
-        "jumps": 160,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20091,
-        "ret": 352.2000000000274,
-        "length": 3623,
-        "score": 31,
-        "coins": 9,
-        "jumps": 116,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20092,
-        "ret": 723.2000000001135,
-        "length": 7533,
-        "score": 65,
-        "coins": 7,
-        "jumps": 250,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20093,
-        "ret": 527.700000000069,
-        "length": 5578,
-        "score": 48,
-        "coins": 7,
-        "jumps": 179,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20094,
-        "ret": 483.2000000000554,
-        "length": 5233,
-        "score": 45,
-        "coins": 6,
-        "jumps": 164,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20095,
-        "ret": -26.800000000000026,
-        "length": 633,
-        "score": 5,
-        "coins": 1,
-        "jumps": 20,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20096,
-        "ret": 400.800000000043,
-        "length": 4309,
-        "score": 37,
-        "coins": 7,
-        "jumps": 136,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20097,
-        "ret": 888.2000000001367,
-        "length": 8683,
-        "score": 75,
-        "coins": 12,
-        "jumps": 273,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20098,
-        "ret": 489.8000000000501,
-        "length": 4999,
-        "score": 43,
-        "coins": 9,
-        "jumps": 156,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20099,
-        "ret": 254.70000000000806,
-        "length": 3048,
-        "score": 26,
-        "coins": 5,
-        "jumps": 98,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20100,
-        "ret": 509.8000000000567,
-        "length": 4999,
-        "score": 43,
-        "coins": 11,
-        "jumps": 155,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20101,
-        "ret": 455.70000000004586,
-        "length": 4658,
-        "score": 40,
-        "coins": 9,
-        "jumps": 150,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20102,
-        "ret": 468.7000000000527,
-        "length": 4888,
-        "score": 42,
-        "coins": 8,
-        "jumps": 158,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20103,
-        "ret": 424.2000000000427,
-        "length": 4543,
-        "score": 39,
-        "coins": 7,
-        "jumps": 144,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20104,
-        "ret": 378.2000000000372,
-        "length": 4083,
-        "score": 35,
-        "coins": 7,
-        "jumps": 130,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20105,
-        "ret": 717.2000000001059,
-        "length": 7073,
-        "score": 61,
-        "coins": 11,
-        "jumps": 228,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20106,
-        "ret": 791.7000000001132,
-        "length": 7418,
-        "score": 64,
-        "coins": 15,
-        "jumps": 244,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20107,
-        "ret": 619.7000000000792,
-        "length": 6498,
-        "score": 56,
-        "coins": 7,
-        "jumps": 199,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20108,
-        "ret": 455.70000000004734,
-        "length": 4658,
-        "score": 40,
-        "coins": 9,
-        "jumps": 146,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20109,
-        "ret": 175.69999999999294,
-        "length": 2358,
-        "score": 20,
-        "coins": 4,
-        "jumps": 80,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20110,
-        "ret": 486.20000000005564,
-        "length": 5463,
-        "score": 47,
-        "coins": 4,
-        "jumps": 172,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20111,
-        "ret": 534.7000000000602,
-        "length": 5348,
-        "score": 46,
-        "coins": 10,
-        "jumps": 167,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20112,
-        "ret": 464.60000000006085,
-        "length": 5347,
-        "score": 46,
-        "coins": 3,
-        "jumps": 167,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20113,
-        "ret": 416.80000000003986,
-        "length": 4769,
-        "score": 41,
-        "coins": 4,
-        "jumps": 157,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20114,
-        "ret": 359.7000000000376,
-        "length": 4198,
-        "score": 36,
-        "coins": 4,
-        "jumps": 139,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20115,
-        "ret": 521.3000000000605,
-        "length": 5114,
-        "score": 44,
-        "coins": 11,
-        "jumps": 168,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20116,
-        "ret": 325.2000000000248,
-        "length": 3853,
-        "score": 33,
-        "coins": 4,
-        "jumps": 120,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20117,
-        "ret": 695.7000000001041,
-        "length": 6958,
-        "score": 60,
-        "coins": 10,
-        "jumps": 223,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20118,
-        "ret": 1090.000000000103,
-        "length": 10000,
-        "score": 87,
-        "coins": 9,
-        "jumps": 319,
-        "truncated": true,
-        "death_cause": ""
-      },
-      {
-        "seed": 20119,
-        "ret": 389.70000000003546,
-        "length": 4198,
-        "score": 36,
-        "coins": 7,
-        "jumps": 131,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20120,
-        "ret": 280.70000000001625,
-        "length": 3508,
-        "score": 30,
-        "coins": 3,
-        "jumps": 113,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20121,
-        "ret": 569.2000000000716,
-        "length": 5693,
-        "score": 49,
-        "coins": 10,
-        "jumps": 183,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20122,
-        "ret": 518.8000000000716,
-        "length": 5689,
-        "score": 49,
-        "coins": 5,
-        "jumps": 174,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20123,
-        "ret": 122.69999999999155,
-        "length": 2128,
-        "score": 18,
-        "coins": 1,
-        "jumps": 69,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20124,
-        "ret": 332.2000000000274,
-        "length": 3623,
-        "score": 31,
-        "coins": 7,
-        "jumps": 125,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
         "seed": 20125,
-        "ret": 1150.0000000000432,
-        "length": 10000,
-        "score": 87,
-        "coins": 15,
-        "jumps": 310,
-        "truncated": true,
-        "death_cause": ""
+        "ret": 922.7000000001474,
+        "length": 9028,
+        "score": 78,
+        "coins": 12,
+        "jumps": 290,
+        "truncated": false,
+        "death_cause": "side_spike"
       },
       {
         "seed": 20126,
-        "ret": 377.8000000000322,
-        "length": 4079,
-        "score": 35,
-        "coins": 7,
-        "jumps": 137,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1120.0000000000564,
+        "length": 10000,
+        "score": 87,
+        "coins": 12,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20127,
-        "ret": 293.70000000002153,
-        "length": 3738,
-        "score": 32,
-        "coins": 2,
-        "jumps": 120,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1070.000000000112,
+        "length": 10000,
+        "score": 87,
+        "coins": 7,
+        "jumps": 309,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20128,
-        "ret": 1041.3000000000416,
-        "length": 9714,
-        "score": 84,
-        "coins": 17,
-        "jumps": 310,
+        "ret": 172.69999999999578,
+        "length": 2128,
+        "score": 18,
+        "coins": 6,
+        "jumps": 66,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20129,
-        "ret": 381.2000000000375,
-        "length": 4313,
-        "score": 37,
-        "coins": 5,
-        "jumps": 142,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1219.9999999999836,
+        "length": 10000,
+        "score": 87,
+        "coins": 22,
+        "jumps": 314,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20130,
-        "ret": 840.3000000001236,
-        "length": 8104,
-        "score": 70,
-        "coins": 13,
-        "jumps": 267,
+        "ret": 639.7000000000814,
+        "length": 6498,
+        "score": 56,
+        "coins": 9,
+        "jumps": 203,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20131,
-        "ret": 661.1000000000925,
-        "length": 6612,
-        "score": 57,
-        "coins": 10,
-        "jumps": 215,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1130.000000000074,
+        "length": 10000,
+        "score": 87,
+        "coins": 13,
+        "jumps": 314,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20132,
-        "ret": 687.2000000001008,
-        "length": 7073,
-        "score": 61,
-        "coins": 8,
-        "jumps": 225,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1150.0000000000264,
+        "length": 10000,
+        "score": 87,
+        "coins": 15,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20133,
-        "ret": 445.7000000000503,
-        "length": 4658,
-        "score": 40,
-        "coins": 8,
-        "jumps": 143,
+        "ret": 1200.0000000000184,
+        "length": 10000,
+        "score": 87,
+        "coins": 20,
+        "jumps": 312,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20134,
+        "ret": 1150.0000000000582,
+        "length": 10000,
+        "score": 87,
+        "coins": 15,
+        "jumps": 320,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20135,
+        "ret": 741.7000000001103,
+        "length": 7418,
+        "score": 64,
+        "coins": 10,
+        "jumps": 228,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
-        "seed": 20134,
-        "ret": 112.6999999999922,
-        "length": 2128,
-        "score": 18,
+        "seed": 20136,
+        "ret": 1050.00000000014,
+        "length": 10000,
+        "score": 87,
+        "coins": 5,
+        "jumps": 321,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20137,
+        "ret": 1219.9999999999793,
+        "length": 10000,
+        "score": 87,
+        "coins": 22,
+        "jumps": 313,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20138,
+        "ret": 1179.999999999995,
+        "length": 10000,
+        "score": 87,
+        "coins": 18,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20139,
+        "ret": 1160.0000000000264,
+        "length": 10000,
+        "score": 87,
+        "coins": 16,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20140,
+        "ret": 1180.000000000012,
+        "length": 10000,
+        "score": 87,
+        "coins": 18,
+        "jumps": 320,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20141,
+        "ret": 1120.0000000000691,
+        "length": 10000,
+        "score": 87,
+        "coins": 12,
+        "jumps": 308,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20142,
+        "ret": 1150.000000000052,
+        "length": 10000,
+        "score": 87,
+        "coins": 15,
+        "jumps": 316,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20143,
+        "ret": 88.19999999999348,
+        "length": 1783,
+        "score": 15,
+        "coins": 1,
+        "jumps": 58,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20144,
+        "ret": 1170.000000000034,
+        "length": 10000,
+        "score": 87,
+        "coins": 17,
+        "jumps": 306,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20145,
+        "ret": 1054.7000000000312,
+        "length": 9948,
+        "score": 86,
+        "coins": 16,
+        "jumps": 310,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20146,
+        "ret": 372.70000000003216,
+        "length": 4428,
+        "score": 38,
+        "coins": 3,
+        "jumps": 141,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20147,
+        "ret": 1130.000000000066,
+        "length": 10000,
+        "score": 87,
+        "coins": 13,
+        "jumps": 318,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20148,
+        "ret": 1219.9999999999914,
+        "length": 10000,
+        "score": 87,
+        "coins": 22,
+        "jumps": 317,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20149,
+        "ret": 1130.0000000000623,
+        "length": 10000,
+        "score": 87,
+        "coins": 13,
+        "jumps": 305,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20150,
+        "ret": 101.19999999999285,
+        "length": 2013,
+        "score": 17,
         "coins": 0,
         "jumps": 64,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
-        "seed": 20135,
-        "ret": 172.6999999999934,
-        "length": 2128,
-        "score": 18,
-        "coins": 6,
-        "jumps": 70,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20136,
-        "ret": 554.7000000000666,
-        "length": 5348,
-        "score": 46,
-        "coins": 12,
-        "jumps": 172,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20137,
-        "ret": 285.2000000000191,
-        "length": 3853,
-        "score": 33,
-        "coins": 0,
-        "jumps": 124,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20138,
-        "ret": 490.20000000005587,
-        "length": 5003,
-        "score": 43,
-        "coins": 9,
-        "jumps": 160,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20139,
-        "ret": 626.3000000000895,
-        "length": 6264,
-        "score": 54,
-        "coins": 10,
-        "jumps": 203,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20140,
-        "ret": 434.2000000000479,
-        "length": 4543,
-        "score": 39,
-        "coins": 8,
-        "jumps": 144,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20141,
-        "ret": 476.20000000006064,
+        "seed": 20151,
+        "ret": 536.2000000000642,
         "length": 5463,
         "score": 47,
-        "coins": 3,
-        "jumps": 175,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20142,
-        "ret": 1140.0000000000439,
-        "length": 10000,
-        "score": 87,
-        "coins": 14,
-        "jumps": 321,
-        "truncated": true,
-        "death_cause": ""
-      },
-      {
-        "seed": 20143,
-        "ret": 390.8000000000373,
-        "length": 4309,
-        "score": 37,
-        "coins": 6,
-        "jumps": 139,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20144,
-        "ret": 486.8000000000477,
-        "length": 4769,
-        "score": 41,
-        "coins": 11,
-        "jumps": 162,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20145,
-        "ret": 402.70000000004,
-        "length": 4428,
-        "score": 38,
-        "coins": 6,
-        "jumps": 140,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20146,
-        "ret": 226.20000000000624,
-        "length": 3163,
-        "score": 27,
-        "coins": 1,
-        "jumps": 99,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20147,
-        "ret": 369.7000000000376,
-        "length": 4198,
-        "score": 36,
-        "coins": 5,
-        "jumps": 134,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20148,
-        "ret": 471.30000000005623,
-        "length": 5114,
-        "score": 44,
-        "coins": 6,
-        "jumps": 165,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20149,
-        "ret": 458.70000000004825,
-        "length": 4888,
-        "score": 42,
-        "coins": 7,
-        "jumps": 151,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20150,
-        "ret": 431.20000000004234,
-        "length": 4313,
-        "score": 37,
-        "coins": 10,
-        "jumps": 142,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20151,
-        "ret": 589.2000000000738,
-        "length": 5693,
-        "score": 49,
-        "coins": 12,
-        "jumps": 183,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20152,
-        "ret": 493.2000000000577,
-        "length": 5233,
-        "score": 45,
-        "coins": 7,
+        "coins": 9,
         "jumps": 174,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
+        "seed": 20152,
+        "ret": 1219.9999999999764,
+        "length": 10000,
+        "score": 87,
+        "coins": 22,
+        "jumps": 317,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
         "seed": 20153,
-        "ret": 440.20000000005086,
-        "length": 5003,
-        "score": 43,
-        "coins": 4,
-        "jumps": 167,
+        "ret": 758.3000000001113,
+        "length": 7184,
+        "score": 62,
+        "coins": 14,
+        "jumps": 222,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20154,
-        "ret": 389.70000000003705,
-        "length": 4198,
-        "score": 36,
-        "coins": 7,
-        "jumps": 137,
+        "ret": 910.2000000001526,
+        "length": 9603,
+        "score": 83,
+        "coins": 5,
+        "jumps": 301,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20155,
-        "ret": 734.7000000001075,
-        "length": 7648,
-        "score": 66,
-        "coins": 7,
-        "jumps": 245,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20156,
-        "ret": 322.2000000000275,
-        "length": 3623,
-        "score": 31,
-        "coins": 6,
-        "jumps": 115,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20157,
-        "ret": 399.3000000000401,
-        "length": 4194,
-        "score": 36,
-        "coins": 8,
-        "jumps": 135,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20158,
-        "ret": 772.8000000001111,
-        "length": 7529,
-        "score": 65,
-        "coins": 12,
-        "jumps": 239,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20159,
-        "ret": 730.2000000001076,
-        "length": 7303,
-        "score": 63,
-        "coins": 10,
-        "jumps": 234,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20160,
-        "ret": 389.70000000003955,
-        "length": 4198,
-        "score": 36,
-        "coins": 7,
-        "jumps": 136,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20161,
-        "ret": 510.3000000000634,
-        "length": 5804,
-        "score": 50,
-        "coins": 3,
-        "jumps": 189,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20162,
-        "ret": 771.3000000001085,
-        "length": 7414,
-        "score": 64,
-        "coins": 13,
-        "jumps": 238,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20163,
-        "ret": 604.8000000000784,
-        "length": 6149,
-        "score": 53,
+        "ret": 559.2000000000744,
+        "length": 5693,
+        "score": 49,
         "coins": 9,
-        "jumps": 191,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20164,
-        "ret": 734.7000000001138,
-        "length": 7648,
-        "score": 66,
-        "coins": 7,
-        "jumps": 243,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20165,
-        "ret": 580.700000000077,
-        "length": 5808,
-        "score": 50,
-        "coins": 10,
-        "jumps": 185,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20166,
-        "ret": 554.300000000066,
-        "length": 5344,
-        "score": 46,
-        "coins": 12,
         "jumps": 176,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
-        "seed": 20167,
-        "ret": 244.70000000000647,
-        "length": 3048,
-        "score": 26,
-        "coins": 4,
-        "jumps": 94,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20168,
-        "ret": 566.3000000000792,
-        "length": 6264,
-        "score": 54,
-        "coins": 4,
-        "jumps": 199,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20169,
-        "ret": 608.2000000000816,
-        "length": 6383,
-        "score": 55,
-        "coins": 7,
-        "jumps": 205,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20170,
-        "ret": 464.70000000005587,
-        "length": 5348,
-        "score": 46,
+        "seed": 20156,
+        "ret": 246.20000000000852,
+        "length": 3163,
+        "score": 27,
         "coins": 3,
-        "jumps": 179,
+        "jumps": 99,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
-        "seed": 20171,
-        "ret": 470.200000000053,
-        "length": 5003,
-        "score": 43,
+        "seed": 20157,
+        "ret": 1110.0000000000691,
+        "length": 10000,
+        "score": 87,
+        "coins": 11,
+        "jumps": 313,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20158,
+        "ret": 1070.0000000001064,
+        "length": 10000,
+        "score": 87,
         "coins": 7,
-        "jumps": 156,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "jumps": 315,
+        "truncated": true,
+        "death_cause": ""
       },
       {
-        "seed": 20172,
-        "ret": 603.3000000000817,
-        "length": 6034,
-        "score": 52,
-        "coins": 10,
-        "jumps": 194,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20173,
-        "ret": 461.3000000000584,
-        "length": 5114,
-        "score": 44,
-        "coins": 5,
-        "jumps": 164,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20174,
-        "ret": 6.199999999998013,
-        "length": 863,
-        "score": 7,
-        "coins": 2,
-        "jumps": 29,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20175,
-        "ret": 600.8000000000867,
-        "length": 6609,
-        "score": 57,
-        "coins": 4,
-        "jumps": 207,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20176,
-        "ret": 536.2000000000663,
-        "length": 5463,
-        "score": 47,
-        "coins": 9,
-        "jumps": 169,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20177,
-        "ret": 612.7000000000901,
-        "length": 6728,
-        "score": 58,
-        "coins": 4,
-        "jumps": 207,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20178,
-        "ret": 870.6000000001266,
-        "length": 8107,
-        "score": 70,
-        "coins": 16,
-        "jumps": 259,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20179,
-        "ret": 257.7000000000111,
-        "length": 3278,
-        "score": 28,
-        "coins": 3,
-        "jumps": 106,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20180,
-        "ret": 488.70000000005336,
-        "length": 4888,
-        "score": 42,
-        "coins": 10,
-        "jumps": 157,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20181,
-        "ret": 465.7000000000538,
-        "length": 4658,
-        "score": 40,
-        "coins": 10,
-        "jumps": 153,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20182,
-        "ret": 827.7000000001241,
-        "length": 7878,
-        "score": 68,
-        "coins": 14,
-        "jumps": 254,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20183,
-        "ret": 267.70000000001613,
-        "length": 3278,
-        "score": 28,
-        "coins": 4,
-        "jumps": 108,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20184,
-        "ret": 430.80000000003974,
-        "length": 4309,
-        "score": 37,
-        "coins": 10,
-        "jumps": 139,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20185,
-        "ret": 574.8000000000762,
-        "length": 6149,
-        "score": 53,
-        "coins": 6,
-        "jumps": 195,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20186,
-        "ret": 299.2000000000159,
-        "length": 3393,
-        "score": 29,
-        "coins": 6,
-        "jumps": 114,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20187,
-        "ret": 455.7000000000503,
-        "length": 4658,
-        "score": 40,
-        "coins": 9,
-        "jumps": 148,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20188,
-        "ret": 391.2000000000409,
-        "length": 4313,
-        "score": 37,
-        "coins": 6,
-        "jumps": 135,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20189,
-        "ret": 432.7000000000429,
-        "length": 4428,
-        "score": 38,
-        "coins": 9,
-        "jumps": 141,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20190,
-        "ret": 610.3000000000762,
-        "length": 5804,
+        "seed": 20159,
+        "ret": 580.7000000000714,
+        "length": 5808,
         "score": 50,
+        "coins": 10,
+        "jumps": 186,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20160,
+        "ret": 708.7000000001028,
+        "length": 7188,
+        "score": 62,
+        "coins": 9,
+        "jumps": 228,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20161,
+        "ret": 287.70000000001596,
+        "length": 3278,
+        "score": 28,
+        "coins": 6,
+        "jumps": 103,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20162,
+        "ret": 1100.0000000001094,
+        "length": 10000,
+        "score": 87,
+        "coins": 10,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20163,
+        "ret": 1130.000000000078,
+        "length": 10000,
+        "score": 87,
         "coins": 13,
-        "jumps": 184,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "jumps": 314,
+        "truncated": true,
+        "death_cause": ""
       },
       {
-        "seed": 20191,
-        "ret": 329.6000000000269,
-        "length": 4197,
-        "score": 36,
-        "coins": 1,
-        "jumps": 131,
-        "truncated": false,
-        "death_cause": "side_spike"
-      },
-      {
-        "seed": 20192,
-        "ret": 217.2000000000034,
-        "length": 2473,
-        "score": 21,
+        "seed": 20164,
+        "ret": 527.7000000000661,
+        "length": 5578,
+        "score": 48,
         "coins": 7,
+        "jumps": 178,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20165,
+        "ret": 1060.000000000125,
+        "length": 10000,
+        "score": 87,
+        "coins": 6,
+        "jumps": 322,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20166,
+        "ret": 168.69999999999317,
+        "length": 2588,
+        "score": 22,
+        "coins": 1,
         "jumps": 81,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
-        "seed": 20193,
-        "ret": 615.2000000000844,
-        "length": 6153,
-        "score": 53,
+        "seed": 20167,
+        "ret": 822.2000000001312,
+        "length": 8223,
+        "score": 71,
         "coins": 10,
-        "jumps": 195,
+        "jumps": 260,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20168,
+        "ret": 570.7000000000743,
+        "length": 5808,
+        "score": 50,
+        "coins": 9,
+        "jumps": 181,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20169,
+        "ret": 152.69999999999078,
+        "length": 2128,
+        "score": 18,
+        "coins": 4,
+        "jumps": 68,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20170,
+        "ret": 1210.0000000000125,
+        "length": 10000,
+        "score": 87,
+        "coins": 21,
+        "jumps": 306,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20171,
+        "ret": 838.2000000001368,
+        "length": 8683,
+        "score": 75,
+        "coins": 7,
+        "jumps": 272,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20172,
+        "ret": 1190.000000000006,
+        "length": 10000,
+        "score": 87,
+        "coins": 19,
+        "jumps": 313,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20173,
+        "ret": 588.2000000000794,
+        "length": 6383,
+        "score": 55,
+        "coins": 5,
+        "jumps": 197,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20174,
+        "ret": 856.7000000001291,
+        "length": 8568,
+        "score": 74,
+        "coins": 10,
+        "jumps": 268,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20175,
+        "ret": 478.7000000000561,
+        "length": 4888,
+        "score": 42,
+        "coins": 9,
+        "jumps": 153,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20176,
+        "ret": 1160.000000000034,
+        "length": 10000,
+        "score": 87,
+        "coins": 16,
+        "jumps": 309,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20177,
+        "ret": 1040.0000000001457,
+        "length": 10000,
+        "score": 87,
+        "coins": 4,
+        "jumps": 314,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20178,
+        "ret": 688.7000000001005,
+        "length": 7188,
+        "score": 62,
+        "coins": 7,
+        "jumps": 223,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20179,
+        "ret": 1120.0000000000716,
+        "length": 10000,
+        "score": 87,
+        "coins": 12,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20180,
+        "ret": 719.8000000001047,
+        "length": 7299,
+        "score": 63,
+        "coins": 9,
+        "jumps": 233,
+        "truncated": false,
+        "death_cause": "side_spike"
+      },
+      {
+        "seed": 20181,
+        "ret": 1180.0000000000148,
+        "length": 10000,
+        "score": 87,
+        "coins": 18,
+        "jumps": 315,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20182,
+        "ret": 1130.0000000000532,
+        "length": 10000,
+        "score": 87,
+        "coins": 13,
+        "jumps": 306,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20183,
+        "ret": 1229.9999999999745,
+        "length": 10000,
+        "score": 87,
+        "coins": 23,
+        "jumps": 312,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20184,
+        "ret": 1140.0000000000462,
+        "length": 10000,
+        "score": 87,
+        "coins": 14,
+        "jumps": 310,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20185,
+        "ret": 1140.0000000000523,
+        "length": 10000,
+        "score": 87,
+        "coins": 14,
+        "jumps": 320,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20186,
+        "ret": 1110.0000000000923,
+        "length": 10000,
+        "score": 87,
+        "coins": 11,
+        "jumps": 317,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20187,
+        "ret": 1160.0000000000284,
+        "length": 10000,
+        "score": 87,
+        "coins": 16,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20188,
+        "ret": 1130.0000000000575,
+        "length": 10000,
+        "score": 87,
+        "coins": 13,
+        "jumps": 307,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20189,
+        "ret": 1090.0000000000966,
+        "length": 10000,
+        "score": 87,
+        "coins": 9,
+        "jumps": 308,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20190,
+        "ret": 1180.000000000019,
+        "length": 10000,
+        "score": 87,
+        "coins": 18,
+        "jumps": 323,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20191,
+        "ret": 1150.0000000000462,
+        "length": 10000,
+        "score": 87,
+        "coins": 15,
+        "jumps": 317,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20192,
+        "ret": 1170.0000000000398,
+        "length": 10000,
+        "score": 87,
+        "coins": 17,
+        "jumps": 315,
+        "truncated": true,
+        "death_cause": ""
+      },
+      {
+        "seed": 20193,
+        "ret": 343.70000000002364,
+        "length": 3738,
+        "score": 32,
+        "coins": 7,
+        "jumps": 120,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20194,
-        "ret": 409.30000000004,
-        "length": 4194,
-        "score": 36,
-        "coins": 9,
-        "jumps": 137,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1160.0000000000462,
+        "length": 10000,
+        "score": 87,
+        "coins": 16,
+        "jumps": 311,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20195,
-        "ret": 961.7000000001294,
-        "length": 9718,
-        "score": 84,
-        "coins": 9,
-        "jumps": 307,
+        "ret": 930.8000000001334,
+        "length": 8909,
+        "score": 77,
+        "coins": 14,
+        "jumps": 277,
         "truncated": false,
         "death_cause": "side_spike"
       },
       {
         "seed": 20196,
-        "ret": 484.70000000005984,
-        "length": 5348,
-        "score": 46,
-        "coins": 5,
-        "jumps": 172,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1110.000000000089,
+        "length": 10000,
+        "score": 87,
+        "coins": 11,
+        "jumps": 313,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20197,
-        "ret": 348.20000000002716,
-        "length": 4083,
-        "score": 35,
-        "coins": 4,
-        "jumps": 133,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1090.0000000000866,
+        "length": 10000,
+        "score": 87,
+        "coins": 9,
+        "jumps": 309,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20198,
-        "ret": 662.3000000000943,
-        "length": 6724,
-        "score": 58,
-        "coins": 9,
-        "jumps": 212,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1150.0000000000425,
+        "length": 10000,
+        "score": 87,
+        "coins": 15,
+        "jumps": 321,
+        "truncated": true,
+        "death_cause": ""
       },
       {
         "seed": 20199,
-        "ret": 129.69999999999214,
-        "length": 1898,
-        "score": 16,
-        "coins": 4,
-        "jumps": 61,
-        "truncated": false,
-        "death_cause": "side_spike"
+        "ret": 1080.0000000001094,
+        "length": 10000,
+        "score": 87,
+        "coins": 8,
+        "jumps": 308,
+        "truncated": true,
+        "death_cause": ""
       }
     ]
+  },
+  "software": {
+    "python": "3.13.14",
+    "numpy": "2.5.5",
+    "gymnasium": "1.4.0"
   }
 }

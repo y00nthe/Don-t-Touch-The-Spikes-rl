@@ -21,6 +21,7 @@ export const STORAGE_KEYS = {
 export const SPIKE_SLOTS = Math.floor((HEIGHT - 2 * WALL_MARGIN) / SPIKE_HEIGHT);
 
 export const MIN_FREE_SLOTS = 4;
+export const GAP_SLOTS = 3; // tyle sąsiednich miejsc na każdej ścianie zawsze zostaje wolnych
 
 export interface StepEvents {
   bounced: boolean;
@@ -122,9 +123,13 @@ export class GamePanel {
 
   private generateSpikes(): void {
     const leftSide = this.bird.getVelocityX() < 0;
-    const slots = Array.from({ length: SPIKE_SLOTS }, (_, i) => i);
+    // losowe okno GAP_SLOTS sąsiednich miejsc zostaje wolne
+    const gap = Math.floor(this.rng() * (SPIKE_SLOTS - GAP_SLOTS + 1));
+    const slots = Array.from({ length: SPIKE_SLOTS }, (_, i) => i).filter(
+      (i) => i < gap || i >= gap + GAP_SLOTS,
+    );
 
-    const count = this.getSpikeCount();
+    const count = Math.min(this.getSpikeCount(), slots.length);
     for (let i = 0; i < count; i++) {
       const j = i + Math.floor(this.rng() * (slots.length - i));
       [slots[i], slots[j]] = [slots[j], slots[i]];

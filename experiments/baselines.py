@@ -10,9 +10,10 @@ import gymnasium
 import numpy as np
 
 from dtts_rl.agents import HeuristicAgent, RandomAgent
+from dtts_rl.config import GAP_SLOTS
 from dtts_rl.env import MAX_EPISODE_STEPS
 from dtts_rl.evaluation import death_causes_cell, evaluate, summarize, to_rows, write_json
-from dtts_rl.seeds import TEST_SEEDS, TUNE_SEEDS
+from dtts_rl.seeds import TEST_SEEDS, TUNE_SEEDS, VALIDATION_SEEDS
 
 ROOT = Path(__file__).resolve().parents[1]
 LEVEL = 2
@@ -58,6 +59,7 @@ def main() -> None:
     summary = {
         "env": {
             "level": LEVEL,
+            "gap_slots": GAP_SLOTS,
             "dt": "1/60",
             "max_episode_steps": MAX_EPISODE_STEPS,
             "reward": {"death": -100, "alive": 0.1, "coin": 10},
@@ -80,6 +82,14 @@ def main() -> None:
         },
     }
     write_json(out / "summary.json", summary)
+
+    # poziomy odniesienia do krzywych uczenia (te same ziarna co walidacja agentów uczących się)
+    val_seeds = VALIDATION_SEEDS[:20]
+    validation = {"episodes": len(val_seeds), "seeds": [val_seeds.start, val_seeds.stop - 1], "random_p": best_p}
+    for name, agent in (("random", RandomAgent(best_p)), ("heuristic", HeuristicAgent(LEVEL))):
+        s = summarize(evaluate(agent, val_seeds, level=LEVEL))
+        validation[name] = {k: s[k] for k in ("return", "score", "length")}
+    write_json(out / "validation.json", validation)
 
     lines = [
         "# Agenci bazowi — wyniki na seedach testowych",
